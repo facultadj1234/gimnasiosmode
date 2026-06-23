@@ -5,10 +5,10 @@ import logoAsset from "@/assets/pb-logo.png.asset.json";
 
 const NAV = [
   { label: "Inicio", to: "/", hash: "" },
-  { label: "Nosotros", to: "/", hash: "#nosotros" },
+  { label: "Instalaciones", to: "/", hash: "#instalaciones" },
   { label: "Actividades", to: "/", hash: "#actividades" },
   { label: "Membresías", to: "/", hash: "#membresias" },
-  { label: "Galería", to: "/", hash: "#galeria" },
+  { label: "Clase de Prueba", to: "/", hash: "#prueba" },
   { label: "Contacto", to: "/", hash: "#contacto" },
 ];
 
