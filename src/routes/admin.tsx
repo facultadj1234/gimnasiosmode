@@ -46,6 +46,7 @@ const GROWTH = [
 const PLANES = [
   { name: "Full Pass", value: 95, color: "var(--color-chart-1)" },
   { name: "Gym", value: 78, color: "var(--color-chart-2)" },
+  { name: "Funcional", value: 52, color: "var(--color-chart-3)" },
   { name: "Boxeo", value: 47, color: "var(--color-chart-4)" },
 ];
 const ALUMNOS = [
