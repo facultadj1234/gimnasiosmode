@@ -312,16 +312,20 @@ function PagosView() {
 
 function MembresiasView() {
   const planes = [
-    { n: "Plan Boxeo", precio: "$25.000", activos: 47, color: "bg-card" },
-    { n: "Plan Full Pass", precio: "$45.000", activos: 95, color: "bg-gradient-to-br from-primary/15 to-card border-primary/40" },
-    { n: "Plan Gym", precio: "$30.000", activos: 78, color: "bg-card" },
+    { n: "Plan Gym", precio: "$45.000", activos: 78, featured: false },
+    { n: "Plan Boxeo", precio: "$36.000", activos: 47, featured: false },
+    { n: "Plan Funcional", precio: "$45.000", activos: 52, featured: false },
+    { n: "Plan Full Pass", precio: "$53.000", activos: 95, featured: true },
   ];
   return (
-    <div className="grid gap-6 lg:grid-cols-3">
+    <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
       {planes.map((p) => (
-        <Card key={p.n} className={`p-6 border-border ${p.color}`}>
+        <Card
+          key={p.n}
+          className={`p-6 ${p.featured ? "border-primary bg-gradient-to-br from-primary/20 to-card shadow-red" : "border-border bg-card"}`}
+        >
           <div className="text-xs uppercase tracking-widest text-muted-foreground">{p.n}</div>
-          <div className="mt-2 font-display text-5xl">{p.precio}</div>
+          <div className="mt-2 font-display text-4xl">{p.precio}</div>
           <div className="mt-1 text-sm text-muted-foreground">Por mes</div>
           <div className="mt-6 flex items-end justify-between border-t border-border pt-4">
             <div>
