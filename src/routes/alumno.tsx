@@ -71,7 +71,7 @@ function AlumnoPage() {
           <Card className="flex flex-col justify-between border-border bg-card p-6">
             <div>
               <div className="text-xs uppercase tracking-widest text-muted-foreground">Saldo del mes</div>
-              <div className="mt-2 font-display text-5xl">$45.000</div>
+              <div className="mt-2 font-display text-5xl">$53.000</div>
               <div className="mt-1 text-sm text-muted-foreground">Vence en 24 días</div>
             </div>
             <Button className="mt-6 h-12 w-full bg-gradient-red font-bold uppercase tracking-widest text-primary-foreground shadow-red hover:brightness-110">
