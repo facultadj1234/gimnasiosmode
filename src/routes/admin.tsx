@@ -270,11 +270,12 @@ function AlumnosView() {
 
 function PagosView() {
   const pagos = [
-    { n: "Juan Pérez", m: "Junio 2026", v: "$45.000", e: "Pagado" },
-    { n: "Ana Gómez", m: "Junio 2026", v: "$25.000", e: "Pagado" },
-    { n: "Pedro Ruiz", m: "Junio 2026", v: "$30.000", e: "Pendiente" },
-    { n: "Lucía Fernández", m: "Junio 2026", v: "$45.000", e: "Pagado" },
-    { n: "Diego Romero", m: "Junio 2026", v: "$45.000", e: "Pendiente" },
+    { n: "Juan Pérez", m: "Junio 2026", v: "$53.000", e: "Pagado" },
+    { n: "Ana Gómez", m: "Junio 2026", v: "$36.000", e: "Pagado" },
+    { n: "Pedro Ruiz", m: "Junio 2026", v: "$45.000", e: "Pendiente" },
+    { n: "Lucía Fernández", m: "Junio 2026", v: "$53.000", e: "Pagado" },
+    { n: "Mateo Silva", m: "Junio 2026", v: "$45.000", e: "Pagado" },
+    { n: "Diego Romero", m: "Junio 2026", v: "$53.000", e: "Pendiente" },
   ];
   return (
     <Card className="border-border bg-card p-0 overflow-hidden">
