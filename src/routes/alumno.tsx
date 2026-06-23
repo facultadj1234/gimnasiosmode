@@ -17,10 +17,17 @@ export const Route = createFileRoute("/alumno")({
 });
 
 const PAGOS = [
-  { mes: "Junio 2026", monto: "$45.000", estado: "Pagado" },
-  { mes: "Mayo 2026", monto: "$45.000", estado: "Pagado" },
-  { mes: "Abril 2026", monto: "$45.000", estado: "Pagado" },
-  { mes: "Marzo 2026", monto: "$45.000", estado: "Pagado" },
+  { mes: "Junio 2026", monto: "$53.000", estado: "Pagado" },
+  { mes: "Mayo 2026", monto: "$53.000", estado: "Pagado" },
+  { mes: "Abril 2026", monto: "$53.000", estado: "Pagado" },
+  { mes: "Marzo 2026", monto: "$53.000", estado: "Pagado" },
+];
+
+const DATOS = [
+  { icon: User, label: "Nombre", value: "Juan Pérez" },
+  { icon: Mail, label: "Email", value: "juan.perez@email.com" },
+  { icon: Phone, label: "Teléfono", value: "+54 9 261 555-0123" },
+  { icon: MapPin, label: "Dirección", value: "San Martín 1450, Mendoza" },
 ];
 
 function AlumnoPage() {
