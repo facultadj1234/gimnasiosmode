@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { SiteNav } from "@/components/site-nav";
 import { SiteFooter } from "@/components/site-footer";
-import { CalendarDays, Check, CreditCard, Crown, Download, Flame, Trophy, User } from "lucide-react";
+import { CalendarDays, Check, CreditCard, Crown, Download, Flame, Mail, MapPin, Phone, Trophy, User } from "lucide-react";
 
 export const Route = createFileRoute("/alumno")({
   head: () => ({
