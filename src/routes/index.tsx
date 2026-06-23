@@ -6,19 +6,29 @@ import { Textarea } from "@/components/ui/textarea";
 import { SiteNav } from "@/components/site-nav";
 import { SiteFooter } from "@/components/site-footer";
 import {
-  ArrowRight, Award, Calendar, Check, Crown, Dumbbell, Flame, MapPin,
-  MessageCircle, Send, Shield, ShowerHead, Sparkles, Star, Target, Trophy, Users, Zap,
+  ArrowRight, Award, Calendar, Check, Clock, Crown, Dumbbell, Flame, MapPin,
+  MessageCircle, Navigation, Send, Shield, ShowerHead, Sparkles, Target, Trophy, Users, Zap,
 } from "lucide-react";
 
-import heroBoxer from "@/assets/hero-boxer.jpg";
-import aboutTraining from "@/assets/about-training.jpg";
-import personalizado from "@/assets/personalizado.jpg";
-import boxeoImg from "@/assets/boxeo.png.asset.json";
-import funcionalImg from "@/assets/funcional.png.asset.json";
-import pesasImg from "@/assets/pesas.png.asset.json";
-import gimnasioImg from "@/assets/gimnasio.png.asset.json";
-import ringImg from "@/assets/ring.png.asset.json";
-import gymTrainingImg from "@/assets/gym-training.png.asset.json";
+import heroTurco from "@/assets/hero-turco.png.asset.json";
+import boxeoImg from "@/assets/boxeo.jpg.asset.json";
+import funcionalImg from "@/assets/funcional.jpg.asset.json";
+import pesasImg from "@/assets/pesas.jpg.asset.json";
+import gimnasioImg from "@/assets/gimnasio.jpg.asset.json";
+import ringImg from "@/assets/ring.jpg.asset.json";
+import equipoImg from "@/assets/equipo.jpg.asset.json";
+import personalizadoImg from "@/assets/personalizado.jpg.asset.json";
+import aboutImg from "@/assets/about.jpg.asset.json";
+
+// Datos de contacto oficiales
+const WHATSAPP_NUMBER = "5492615550123"; // sin signos ni espacios — formato internacional
+const WHATSAPP_DISPLAY = "+54 9 261 555-0123";
+const WHATSAPP_MSG = encodeURIComponent("Hola! Quiero info sobre Pandolfino Box.");
+const WHATSAPP_URL = `https://wa.me/${WHATSAPP_NUMBER}?text=${WHATSAPP_MSG}`;
+const ADDRESS = "San Martín 1450, Mendoza, Argentina";
+const ADDRESS_QUERY = encodeURIComponent(ADDRESS);
+const MAPS_LINK = `https://www.google.com/maps/search/?api=1&query=${ADDRESS_QUERY}`;
+const MAPS_EMBED = `https://www.google.com/maps?q=${ADDRESS_QUERY}&output=embed`;
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -41,7 +51,7 @@ const INSTALACIONES = [
   { name: "Ring de Boxeo", desc: "Ring profesional para sparring y técnica.", img: ringImg.url, icon: Target },
   { name: "Área de Musculación", desc: "Máquinas de última generación y peso libre.", img: pesasImg.url, icon: Dumbbell },
   { name: "Zona Funcional", desc: "Espacio amplio para entrenamiento de alta intensidad.", img: funcionalImg.url, icon: Zap },
-  { name: "Equipamiento Profesional", desc: "Bolsas, peras, racks y accesorios de competición.", img: gymTrainingImg.url, icon: Award },
+  { name: "Equipamiento Profesional", desc: "Bolsas, peras, racks y accesorios de competición.", img: equipoImg.url, icon: Award },
   { name: "Vestuarios y Comodidades", desc: "Vestuarios amplios, duchas y lockers individuales.", img: gimnasioImg.url, icon: ShowerHead },
 ];
 
@@ -62,35 +72,20 @@ const ACTIVIDADES = [
     benefits: ["Quema de grasa", "Movilidad y core", "Energía explosiva"],
   },
   {
-    name: "Entrenamiento Personalizado", img: personalizado,
+    name: "Entrenamiento Personalizado", img: personalizadoImg.url,
     desc: "1-a-1 con un coach dedicado para resultados garantizados.",
     benefits: ["Plan a medida", "Seguimiento semanal", "Nutrición incluida"],
   },
 ];
 
 const PLANES = [
-  {
-    name: "Plan Gym", price: "$45.000",
-    features: ["Sala de musculación", "Cardio + zona funcional", "Asesoramiento de coaches", "Vestuarios y duchas"],
-  },
-  {
-    name: "Plan Boxeo", price: "$36.000",
-    features: ["Acceso a clases de boxeo", "Uso del ring", "Evaluaciones técnicas", "Vestuarios y duchas"],
-  },
-  {
-    name: "Plan Funcional", price: "$45.000",
-    features: ["Clases funcionales ilimitadas", "Coach especializado", "Plan de movilidad", "Vestuarios y duchas"],
-  },
-  {
-    name: "Plan Full Pass", price: "$53.000", featured: true,
-    features: ["Acceso TOTAL al gimnasio", "Boxeo + Gym + Funcional", "Entrenador personal mensual", "Plan nutricional", "Invitados gratis x2 al mes"],
-  },
+  { name: "Plan Gym", price: "$45.000", features: ["Sala de musculación", "Cardio + zona funcional", "Asesoramiento de coaches", "Vestuarios y duchas"] },
+  { name: "Plan Boxeo", price: "$36.000", features: ["Acceso a clases de boxeo", "Uso del ring", "Evaluaciones técnicas", "Vestuarios y duchas"] },
+  { name: "Plan Funcional", price: "$45.000", features: ["Clases funcionales ilimitadas", "Coach especializado", "Plan de movilidad", "Vestuarios y duchas"] },
+  { name: "Plan Full Pass", price: "$53.000", featured: true, features: ["Acceso TOTAL al gimnasio", "Boxeo + Gym + Funcional", "Entrenador personal mensual", "Plan nutricional", "Invitados gratis x2 al mes"] },
 ];
 
-const GALERIA = [
-  gymTrainingImg.url, ringImg.url, funcionalImg.url,
-  pesasImg.url, boxeoImg.url, gimnasioImg.url,
-];
+const GALERIA = [equipoImg.url, ringImg.url, funcionalImg.url, pesasImg.url, boxeoImg.url, gimnasioImg.url];
 
 function Home() {
   return (
@@ -99,27 +94,32 @@ function Home() {
 
       {/* HERO */}
       <section className="relative isolate overflow-hidden pt-16">
-        <img src={heroBoxer} alt="" className="absolute inset-0 -z-20 h-full w-full object-cover opacity-60" width={1920} height={1280} />
-        <div className="absolute inset-0 -z-10 bg-gradient-to-br from-background via-background/80 to-background/40" />
+        <img
+          src={heroTurco.url}
+          alt="Pandolfino Box — boxeador profesional"
+          className="absolute inset-0 -z-20 h-full w-full object-cover object-[70%_center] opacity-50 sm:object-center sm:opacity-60"
+        />
+        <div className="absolute inset-0 -z-10 bg-gradient-to-br from-background via-background/85 to-background/40" />
+        <div className="absolute inset-0 -z-10 bg-gradient-to-t from-background via-transparent to-background/40 sm:hidden" />
         <div className="absolute inset-0 -z-10 noise-overlay opacity-40" />
-        <div className="mx-auto grid min-h-[calc(100vh-4rem)] max-w-7xl items-center px-6 py-24 lg:py-32">
+        <div className="mx-auto grid min-h-[calc(100vh-4rem)] max-w-7xl items-center px-5 py-16 sm:px-6 sm:py-24 lg:py-32">
           <div className="max-w-3xl animate-slide-up">
-            <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-primary/40 bg-primary/10 px-4 py-1.5 text-xs uppercase tracking-[0.25em] text-primary">
+            <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-primary/40 bg-primary/10 px-3 py-1.5 text-[10px] uppercase tracking-[0.25em] text-primary sm:text-xs">
               <Flame className="h-3.5 w-3.5" /> Mendoza · Argentina
             </div>
-            <h1 className="font-display text-[clamp(3.5rem,9vw,8rem)] leading-[0.85] tracking-tight">
+            <h1 className="font-display leading-[0.85] tracking-tight text-[clamp(3rem,12vw,8rem)]">
               PANDOLFINO<br />
               <span className="text-primary">BOX</span>
             </h1>
-            <p className="mt-6 max-w-xl text-lg text-muted-foreground sm:text-xl">
+            <p className="mt-5 max-w-xl text-base text-muted-foreground sm:mt-6 sm:text-xl">
               Entrená como un campeón. <span className="text-foreground">Superá tus límites.</span>
             </p>
-            <div className="mt-10 flex flex-wrap gap-4">
-              <Button size="lg" className="h-14 bg-gradient-red px-8 text-base font-bold uppercase tracking-widest text-primary-foreground shadow-red hover:brightness-110">
+            <div className="mt-8 flex flex-col gap-3 sm:mt-10 sm:flex-row sm:flex-wrap sm:gap-4">
+              <Button size="lg" className="h-14 w-full bg-gradient-red px-8 text-sm font-bold uppercase tracking-widest text-primary-foreground shadow-red hover:brightness-110 sm:w-auto sm:text-base">
                 Inscribirme <ArrowRight className="ml-1 h-5 w-5" />
               </Button>
-              <Button size="lg" variant="outline" className="h-14 border-foreground/30 bg-transparent px-8 text-base font-bold uppercase tracking-widest hover:bg-foreground/10">
-                Conocer actividades
+              <Button asChild size="lg" variant="outline" className="h-14 w-full border-foreground/30 bg-transparent px-8 text-sm font-bold uppercase tracking-widest hover:bg-foreground/10 sm:w-auto sm:text-base">
+                <a href="#actividades">Conocer actividades</a>
               </Button>
             </div>
           </div>
@@ -132,15 +132,15 @@ function Home() {
           {STATS.map((s, i) => (
             <div
               key={s.label}
-              className="group flex items-center gap-4 px-6 py-8 transition hover:bg-primary/5 animate-slide-up"
+              className="group flex items-center gap-3 px-4 py-6 transition hover:bg-primary/5 animate-slide-up sm:gap-4 sm:px-6 sm:py-8"
               style={{ animationDelay: `${i * 80}ms` }}
             >
-              <div className="grid h-14 w-14 shrink-0 place-items-center rounded-xl bg-primary/15 text-primary transition group-hover:scale-110 group-hover:shadow-red">
-                <s.icon className="h-7 w-7" />
+              <div className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-primary/15 text-primary transition group-hover:scale-110 group-hover:shadow-red sm:h-14 sm:w-14">
+                <s.icon className="h-6 w-6 sm:h-7 sm:w-7" />
               </div>
               <div className="min-w-0">
-                <div className="font-display text-4xl leading-none">{s.value}</div>
-                <div className="mt-1.5 text-xs uppercase tracking-widest text-muted-foreground">{s.label}</div>
+                <div className="font-display text-2xl leading-none sm:text-4xl">{s.value}</div>
+                <div className="mt-1.5 text-[10px] uppercase tracking-widest text-muted-foreground sm:text-xs">{s.label}</div>
               </div>
             </div>
           ))}
@@ -148,10 +148,10 @@ function Home() {
       </section>
 
       {/* NOSOTROS */}
-      <section id="nosotros" className="relative py-24 sm:py-32">
-        <div className="mx-auto grid max-w-7xl gap-16 px-6 lg:grid-cols-2 lg:items-center">
+      <section id="nosotros" className="relative py-20 sm:py-32">
+        <div className="mx-auto grid max-w-7xl gap-12 px-5 sm:px-6 lg:grid-cols-2 lg:items-center lg:gap-16">
           <div className="relative">
-            <img src={aboutTraining} alt="Entrenamiento" loading="lazy" width={1280} height={1280} className="rounded-2xl object-cover shadow-card" />
+            <img src={aboutImg.url} alt="Entrenamiento grupal" loading="lazy" className="aspect-square w-full rounded-2xl object-cover shadow-card" />
             <div className="absolute -bottom-6 -right-6 hidden rounded-2xl border border-primary/30 bg-card p-6 shadow-red sm:block">
               <div className="font-display text-5xl text-primary">10+</div>
               <div className="text-xs uppercase tracking-widest text-muted-foreground">Años formando atletas</div>
@@ -159,23 +159,23 @@ function Home() {
           </div>
           <div>
             <div className="mb-3 text-xs uppercase tracking-[0.3em] text-primary">Sobre Nosotros</div>
-            <h2 className="font-display text-5xl leading-none sm:text-6xl">
+            <h2 className="font-display text-4xl leading-none sm:text-6xl">
               Disciplina.<br />Superación.<br /><span className="text-primary">Resultados.</span>
             </h2>
             <p className="mt-6 max-w-xl text-muted-foreground">
               En Pandolfino Box transformamos atletas. Combinamos boxeo profesional, fuerza y acondicionamiento físico en un espacio diseñado para quienes no se conforman.
             </p>
-            <div className="mt-8 grid grid-cols-2 gap-4">
+            <div className="mt-8 grid grid-cols-2 gap-3 sm:gap-4">
               {[
                 { icon: Target, t: "Disciplina", d: "Metodología profesional" },
                 { icon: Zap, t: "Superación", d: "Superá tu mejor versión" },
                 { icon: Shield, t: "Profesionalismo", d: "Coaches certificados" },
                 { icon: Users, t: "Comunidad", d: "Una familia deportiva" },
               ].map((b) => (
-                <div key={b.t} className="rounded-xl border border-border bg-card p-5 transition hover:border-primary/50">
+                <div key={b.t} className="rounded-xl border border-border bg-card p-4 transition hover:border-primary/50 sm:p-5">
                   <b.icon className="mb-3 h-6 w-6 text-primary" />
-                  <div className="font-display text-xl">{b.t}</div>
-                  <div className="text-sm text-muted-foreground">{b.d}</div>
+                  <div className="font-display text-lg sm:text-xl">{b.t}</div>
+                  <div className="text-xs text-muted-foreground sm:text-sm">{b.d}</div>
                 </div>
               ))}
             </div>
@@ -184,17 +184,17 @@ function Home() {
       </section>
 
       {/* INSTALACIONES */}
-      <section id="instalaciones" className="relative border-y border-border bg-card/40 py-24 sm:py-32">
-        <div className="mx-auto max-w-7xl px-6">
-          <div className="mb-14 text-center">
+      <section id="instalaciones" className="relative border-y border-border bg-card/40 py-20 sm:py-32">
+        <div className="mx-auto max-w-7xl px-5 sm:px-6">
+          <div className="mb-12 text-center sm:mb-14">
             <div className="mb-3 text-xs uppercase tracking-[0.3em] text-primary">Instalaciones</div>
-            <h2 className="font-display text-5xl leading-none sm:text-6xl">Instalaciones de Primer Nivel</h2>
+            <h2 className="font-display text-4xl leading-none sm:text-6xl">Instalaciones de Primer Nivel</h2>
             <p className="mx-auto mt-4 max-w-2xl text-muted-foreground">
               Todo lo que necesitás para entrenar y superar tus límites.
             </p>
           </div>
 
-          <div className="grid auto-rows-[280px] gap-4 md:grid-cols-3 md:grid-rows-2">
+          <div className="grid auto-rows-[240px] gap-4 sm:auto-rows-[280px] md:grid-cols-3 md:grid-rows-2">
             {INSTALACIONES.map((it, i) => (
               <div
                 key={it.name}
@@ -203,21 +203,16 @@ function Home() {
                 }`}
                 style={{ animationDelay: `${i * 90}ms` }}
               >
-                <img
-                  src={it.img}
-                  alt={it.name}
-                  loading="lazy"
-                  className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-110"
-                />
+                <img src={it.img} alt={it.name} loading="lazy" className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-110" />
                 <div className="absolute inset-0 bg-gradient-to-t from-background via-background/70 to-transparent" />
-                <div className="absolute inset-x-0 bottom-0 p-6">
+                <div className="absolute inset-x-0 bottom-0 p-5 sm:p-6">
                   <div className="mb-3 inline-flex h-10 w-10 items-center justify-center rounded-lg bg-primary/20 text-primary backdrop-blur transition group-hover:bg-primary group-hover:text-primary-foreground">
                     <it.icon className="h-5 w-5" />
                   </div>
-                  <h3 className={`font-display tracking-wide ${i === 0 ? "text-4xl sm:text-5xl" : "text-2xl"}`}>
+                  <h3 className={`font-display tracking-wide ${i === 0 ? "text-3xl sm:text-5xl" : "text-xl sm:text-2xl"}`}>
                     {it.name}
                   </h3>
-                  <p className="mt-2 max-w-md text-sm text-muted-foreground">{it.desc}</p>
+                  <p className="mt-2 max-w-md text-xs text-muted-foreground sm:text-sm">{it.desc}</p>
                 </div>
                 <div className="absolute inset-0 ring-0 ring-primary/0 transition group-hover:ring-2 group-hover:ring-primary/60" />
               </div>
@@ -227,18 +222,18 @@ function Home() {
       </section>
 
       {/* ACTIVIDADES */}
-      <section id="actividades" className="relative py-24 sm:py-32">
-        <div className="mx-auto max-w-7xl px-6">
-          <div className="mb-14 flex items-end justify-between gap-6">
+      <section id="actividades" className="relative py-20 sm:py-32">
+        <div className="mx-auto max-w-7xl px-5 sm:px-6">
+          <div className="mb-12 flex flex-col gap-4 sm:mb-14 md:flex-row md:items-end md:justify-between md:gap-6">
             <div>
               <div className="mb-3 text-xs uppercase tracking-[0.3em] text-primary">Nuestras disciplinas</div>
-              <h2 className="font-display text-5xl leading-none sm:text-6xl">Actividades</h2>
+              <h2 className="font-display text-4xl leading-none sm:text-6xl">Actividades</h2>
             </div>
-            <p className="hidden max-w-sm text-muted-foreground md:block">
+            <p className="max-w-sm text-muted-foreground">
               Cada disciplina, dictada por profesionales con trayectoria. Elegí tu camino.
             </p>
           </div>
-          <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-4">
+          <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
             {ACTIVIDADES.map((a, i) => (
               <Card
                 key={a.name}
@@ -248,11 +243,11 @@ function Home() {
                 <div className="relative aspect-[4/5] overflow-hidden">
                   <img src={a.img} alt={a.name} loading="lazy" className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-110" />
                   <div className="absolute inset-0 bg-gradient-to-t from-card via-card/60 to-transparent" />
-                  <div className="absolute bottom-0 p-6">
-                    <h3 className="font-display text-3xl tracking-wide">{a.name.toUpperCase()}</h3>
+                  <div className="absolute bottom-0 p-5 sm:p-6">
+                    <h3 className="font-display text-2xl tracking-wide sm:text-3xl">{a.name.toUpperCase()}</h3>
                   </div>
                 </div>
-                <div className="p-6">
+                <div className="p-5 sm:p-6">
                   <p className="text-sm text-muted-foreground">{a.desc}</p>
                   <ul className="my-5 space-y-2">
                     {a.benefits.map((b) => (
@@ -272,23 +267,16 @@ function Home() {
       </section>
 
       {/* MEMBRESÍAS */}
-      <section id="membresias" className="border-y border-border bg-card/40 py-24 sm:py-32">
-        <div className="mx-auto max-w-7xl px-6">
-          <div className="mb-14 text-center">
+      <section id="membresias" className="border-y border-border bg-card/40 py-20 sm:py-32">
+        <div className="mx-auto max-w-7xl px-5 sm:px-6">
+          <div className="mb-12 text-center sm:mb-14">
             <div className="mb-3 text-xs uppercase tracking-[0.3em] text-primary">Planes</div>
-            <h2 className="font-display text-5xl leading-none sm:text-6xl">Elegí tu Membresía</h2>
+            <h2 className="font-display text-4xl leading-none sm:text-6xl">Elegí tu Membresía</h2>
             <p className="mt-4 text-muted-foreground">Pagá una vez, entrená todo el mes. Sin matrícula.</p>
           </div>
-          <div className="grid items-stretch gap-6 md:grid-cols-2 lg:grid-cols-4">
+          <div className="grid items-stretch gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {PLANES.map((p) => (
-              <Card
-                key={p.name}
-                className={`relative flex flex-col p-7 transition hover:-translate-y-1 ${
-                  p.featured
-                    ? "border-primary bg-gradient-to-b from-primary/20 to-card shadow-red lg:scale-105"
-                    : "border-border bg-card hover:border-primary/40"
-                }`}
-              >
+              <Card key={p.name} className={`relative flex flex-col p-6 transition hover:-translate-y-1 sm:p-7 ${p.featured ? "border-primary bg-gradient-to-b from-primary/20 to-card shadow-red lg:scale-105" : "border-border bg-card hover:border-primary/40"}`}>
                 {p.featured && (
                   <div className="absolute -top-3 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-gradient-red px-4 py-1 text-[10px] font-bold uppercase tracking-widest text-primary-foreground shadow-red">
                     <Crown className="mr-1 inline h-3 w-3" /> Recomendado
@@ -297,7 +285,7 @@ function Home() {
                 <div className="mb-6">
                   <div className="text-xs uppercase tracking-widest text-muted-foreground">{p.name}</div>
                   <div className="mt-3 flex items-baseline gap-1">
-                    <span className="font-display text-5xl">{p.price}</span>
+                    <span className="font-display text-4xl sm:text-5xl">{p.price}</span>
                     <span className="text-sm text-muted-foreground">/mes</span>
                   </div>
                 </div>
@@ -318,22 +306,22 @@ function Home() {
       </section>
 
       {/* CLASE DE PRUEBA */}
-      <section id="prueba" className="relative overflow-hidden py-24 sm:py-32">
+      <section id="prueba" className="relative overflow-hidden py-20 sm:py-32">
         <div className="absolute inset-0 -z-10 bg-gradient-to-br from-primary/20 via-background to-background" />
         <div className="absolute inset-0 -z-10 noise-overlay opacity-30" />
-        <div className="mx-auto max-w-5xl px-6">
-          <Card className="relative overflow-hidden border-primary/40 bg-card/80 p-10 shadow-red backdrop-blur sm:p-14">
+        <div className="mx-auto max-w-5xl px-5 sm:px-6">
+          <Card className="relative overflow-hidden border-primary/40 bg-card/80 p-8 shadow-red backdrop-blur sm:p-14">
             <div className="absolute -right-20 -top-20 h-64 w-64 rounded-full bg-primary/20 blur-3xl" />
             <div className="absolute -left-20 -bottom-20 h-64 w-64 rounded-full bg-primary/10 blur-3xl" />
-            <div className="relative grid gap-10 lg:grid-cols-[1fr_auto] lg:items-center">
+            <div className="relative grid gap-8 lg:grid-cols-[1fr_auto] lg:items-center lg:gap-10">
               <div>
-                <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-primary/40 bg-primary/10 px-4 py-1.5 text-xs uppercase tracking-[0.25em] text-primary">
+                <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-primary/40 bg-primary/10 px-4 py-1.5 text-[10px] uppercase tracking-[0.25em] text-primary sm:text-xs">
                   <Sparkles className="h-3.5 w-3.5" /> Oportunidad especial
                 </div>
-                <h2 className="font-display text-5xl leading-none sm:text-6xl">
+                <h2 className="font-display text-4xl leading-none sm:text-6xl">
                   Probá una <span className="text-primary">Clase</span>
                 </h2>
-                <p className="mt-5 max-w-xl text-lg text-muted-foreground">
+                <p className="mt-5 max-w-xl text-base text-muted-foreground sm:text-lg">
                   Realizá una clase de prueba por <span className="font-bold text-foreground">$12.000</span>. Si decidís continuar,
                   ese valor se descuenta del costo de tu primera membresía.
                 </p>
@@ -341,9 +329,9 @@ function Home() {
               <div className="flex flex-col items-start gap-4 lg:items-end">
                 <div className="rounded-2xl border border-border bg-background/60 p-5 text-center">
                   <div className="text-xs uppercase tracking-widest text-muted-foreground">Costo de prueba</div>
-                  <div className="font-display text-5xl text-primary">$12.000</div>
+                  <div className="font-display text-4xl text-primary sm:text-5xl">$12.000</div>
                 </div>
-                <Button size="lg" className="h-14 bg-gradient-red px-8 text-base font-bold uppercase tracking-widest text-primary-foreground shadow-red hover:brightness-110">
+                <Button size="lg" className="h-14 w-full bg-gradient-red px-8 text-sm font-bold uppercase tracking-widest text-primary-foreground shadow-red hover:brightness-110 sm:w-auto sm:text-base">
                   <Calendar className="mr-2 h-5 w-5" /> Reservar Clase de Prueba
                 </Button>
               </div>
@@ -353,13 +341,13 @@ function Home() {
       </section>
 
       {/* GALERÍA */}
-      <section id="galeria" className="border-y border-border bg-card/40 py-24 sm:py-32">
-        <div className="mx-auto max-w-7xl px-6">
-          <div className="mb-12">
+      <section id="galeria" className="border-y border-border bg-card/40 py-20 sm:py-32">
+        <div className="mx-auto max-w-7xl px-5 sm:px-6">
+          <div className="mb-10 sm:mb-12">
             <div className="mb-3 text-xs uppercase tracking-[0.3em] text-primary">Galería</div>
-            <h2 className="font-display text-5xl leading-none sm:text-6xl">El box por dentro</h2>
+            <h2 className="font-display text-4xl leading-none sm:text-6xl">El box por dentro</h2>
           </div>
-          <div className="grid auto-rows-[220px] grid-cols-2 gap-3 md:grid-cols-4">
+          <div className="grid auto-rows-[160px] grid-cols-2 gap-3 sm:auto-rows-[220px] md:grid-cols-4">
             {GALERIA.map((src, i) => (
               <div key={i} className={`group relative overflow-hidden rounded-xl ${i === 0 ? "col-span-2 row-span-2" : i === 3 ? "md:row-span-2" : ""}`}>
                 <img src={src} alt="" loading="lazy" className="h-full w-full object-cover transition duration-700 group-hover:scale-110" />
@@ -371,64 +359,123 @@ function Home() {
       </section>
 
       {/* CONTACTO */}
-      <section id="contacto" className="py-24 sm:py-32">
-        <div className="mx-auto grid max-w-7xl gap-12 px-6 lg:grid-cols-2">
-          <div>
+      <section id="contacto" className="py-20 sm:py-32">
+        <div className="mx-auto max-w-7xl px-5 sm:px-6">
+          <div className="mb-12 text-center sm:mb-14">
             <div className="mb-3 text-xs uppercase tracking-[0.3em] text-primary">Contacto</div>
-            <h2 className="font-display text-5xl leading-none sm:text-6xl">Sumate al box</h2>
-            <p className="mt-4 max-w-md text-muted-foreground">Escribinos y te asesoramos para empezar tu entrenamiento.</p>
-
-            <div className="mt-10 space-y-4">
-              {[
-                { icon: MessageCircle, t: "WhatsApp", d: "+54 9 261 555-0123" },
-                { icon: MapPin, t: "Dirección", d: "San Martín 1450, Mendoza" },
-                { icon: Star, t: "Horarios", d: "Lun-Vie 06–23h · Sáb 09–18h" },
-              ].map((c) => (
-                <div key={c.t} className="flex items-center gap-4 rounded-xl border border-border bg-card p-4 transition hover:border-primary/50">
-                  <div className="grid h-12 w-12 shrink-0 place-items-center rounded-lg bg-primary/15 text-primary">
-                    <c.icon className="h-5 w-5" />
-                  </div>
-                  <div className="min-w-0">
-                    <div className="text-xs uppercase tracking-widest text-muted-foreground">{c.t}</div>
-                    <div className="font-semibold">{c.d}</div>
-                  </div>
-                </div>
-              ))}
-            </div>
-
-            <a href="https://wa.me/5492615550123" target="_blank" rel="noreferrer" className="mt-8 inline-flex h-14 items-center gap-3 rounded-lg bg-gradient-red px-8 text-base font-bold uppercase tracking-widest text-primary-foreground shadow-red transition hover:brightness-110">
-              <MessageCircle className="h-5 w-5" /> Escribinos por WhatsApp
-            </a>
+            <h2 className="font-display text-4xl leading-none sm:text-6xl">Sumate al box</h2>
+            <p className="mx-auto mt-4 max-w-xl text-muted-foreground">
+              Escribinos, visitanos o reservá una clase. Estamos para ayudarte a empezar.
+            </p>
           </div>
 
-          <Card className="border-border bg-card p-8">
-            <h3 className="font-display text-2xl">Mandanos un mensaje</h3>
-            <form className="mt-6 space-y-4" onSubmit={(e) => e.preventDefault()}>
-              <div className="grid gap-4 sm:grid-cols-2">
-                <div>
-                  <label className="text-xs uppercase tracking-widest text-muted-foreground">Nombre</label>
-                  <Input className="mt-1 h-12 bg-background" placeholder="Tu nombre" />
+          <div className="grid gap-6 lg:grid-cols-3">
+            {/* WhatsApp */}
+            <a
+              href={WHATSAPP_URL}
+              target="_blank"
+              rel="noreferrer"
+              className="group relative overflow-hidden rounded-2xl border border-border bg-card p-6 transition hover:-translate-y-1 hover:border-primary/60 hover:shadow-red"
+            >
+              <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-primary/15 text-primary transition group-hover:scale-110 group-hover:bg-primary group-hover:text-primary-foreground">
+                <MessageCircle className="h-6 w-6" />
+              </div>
+              <div className="text-xs uppercase tracking-widest text-muted-foreground">WhatsApp</div>
+              <div className="mt-1 font-display text-2xl">{WHATSAPP_DISPLAY}</div>
+              <p className="mt-2 text-sm text-muted-foreground">Respondemos al instante.</p>
+              <div className="mt-5 inline-flex items-center gap-2 text-sm font-bold uppercase tracking-widest text-primary">
+                Chatear ahora <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
+              </div>
+            </a>
+
+            {/* Dirección */}
+            <a
+              href={MAPS_LINK}
+              target="_blank"
+              rel="noreferrer"
+              className="group relative overflow-hidden rounded-2xl border border-border bg-card p-6 transition hover:-translate-y-1 hover:border-primary/60 hover:shadow-red"
+            >
+              <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-primary/15 text-primary transition group-hover:scale-110 group-hover:bg-primary group-hover:text-primary-foreground">
+                <MapPin className="h-6 w-6" />
+              </div>
+              <div className="text-xs uppercase tracking-widest text-muted-foreground">Dirección</div>
+              <div className="mt-1 font-display text-2xl leading-tight">San Martín 1450</div>
+              <p className="mt-2 text-sm text-muted-foreground">Mendoza, Argentina</p>
+              <div className="mt-5 inline-flex items-center gap-2 text-sm font-bold uppercase tracking-widest text-primary">
+                <Navigation className="h-4 w-4" /> Cómo llegar
+              </div>
+            </a>
+
+            {/* Horarios */}
+            <div className="relative overflow-hidden rounded-2xl border border-border bg-card p-6">
+              <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-primary/15 text-primary">
+                <Clock className="h-6 w-6" />
+              </div>
+              <div className="text-xs uppercase tracking-widest text-muted-foreground">Horarios</div>
+              <div className="mt-1 font-display text-2xl">Atención</div>
+              <ul className="mt-3 space-y-1.5 text-sm text-muted-foreground">
+                <li className="flex justify-between gap-4"><span>Lunes a Viernes</span><span className="text-foreground">06–23h</span></li>
+                <li className="flex justify-between gap-4"><span>Sábados</span><span className="text-foreground">09–18h</span></li>
+                <li className="flex justify-between gap-4"><span>Domingos</span><span className="text-foreground">Cerrado</span></li>
+              </ul>
+            </div>
+          </div>
+
+          {/* Mapa + formulario */}
+          <div className="mt-8 grid gap-6 lg:grid-cols-2">
+            <div className="overflow-hidden rounded-2xl border border-border bg-card shadow-card">
+              <iframe
+                title="Ubicación de Pandolfino Box"
+                src={MAPS_EMBED}
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                allowFullScreen
+                className="h-[420px] w-full grayscale-[40%] contrast-110 transition hover:grayscale-0 lg:h-full"
+              />
+            </div>
+
+            <Card className="border-border bg-card p-6 sm:p-8">
+              <h3 className="font-display text-2xl">Mandanos un mensaje</h3>
+              <p className="mt-1 text-sm text-muted-foreground">Te respondemos en menos de 24 hs.</p>
+              <form className="mt-6 space-y-4" onSubmit={(e) => e.preventDefault()}>
+                <div className="grid gap-4 sm:grid-cols-2">
+                  <div>
+                    <label className="text-xs uppercase tracking-widest text-muted-foreground">Nombre</label>
+                    <Input className="mt-1 h-12 bg-background" placeholder="Tu nombre" />
+                  </div>
+                  <div>
+                    <label className="text-xs uppercase tracking-widest text-muted-foreground">Teléfono</label>
+                    <Input className="mt-1 h-12 bg-background" placeholder="+54 9 ..." />
+                  </div>
                 </div>
                 <div>
-                  <label className="text-xs uppercase tracking-widest text-muted-foreground">Teléfono</label>
-                  <Input className="mt-1 h-12 bg-background" placeholder="+54 9 ..." />
+                  <label className="text-xs uppercase tracking-widest text-muted-foreground">Email</label>
+                  <Input className="mt-1 h-12 bg-background" type="email" placeholder="tu@email.com" />
                 </div>
-              </div>
-              <div>
-                <label className="text-xs uppercase tracking-widest text-muted-foreground">Email</label>
-                <Input className="mt-1 h-12 bg-background" type="email" placeholder="tu@email.com" />
-              </div>
-              <div>
-                <label className="text-xs uppercase tracking-widest text-muted-foreground">Mensaje</label>
-                <Textarea className="mt-1 min-h-32 bg-background" placeholder="Contanos en qué te podemos ayudar..." />
-              </div>
-              <Button type="submit" className="h-12 w-full bg-gradient-red font-bold uppercase tracking-widest text-primary-foreground shadow-red hover:brightness-110">
-                Enviar mensaje <Send className="ml-2 h-4 w-4" />
-              </Button>
-            </form>
-          </Card>
+                <div>
+                  <label className="text-xs uppercase tracking-widest text-muted-foreground">Mensaje</label>
+                  <Textarea className="mt-1 min-h-32 bg-background" placeholder="Contanos en qué te podemos ayudar..." />
+                </div>
+                <Button type="submit" className="h-12 w-full bg-gradient-red font-bold uppercase tracking-widest text-primary-foreground shadow-red hover:brightness-110">
+                  Enviar mensaje <Send className="ml-2 h-4 w-4" />
+                </Button>
+              </form>
+            </Card>
+          </div>
         </div>
       </section>
+
+      {/* WhatsApp flotante */}
+      <a
+        href={WHATSAPP_URL}
+        target="_blank"
+        rel="noreferrer"
+        aria-label="Chatear por WhatsApp"
+        className="fixed bottom-5 right-5 z-50 inline-flex h-14 w-14 items-center justify-center rounded-full bg-gradient-red text-primary-foreground shadow-red transition hover:scale-110 sm:bottom-8 sm:right-8"
+      >
+        <MessageCircle className="h-7 w-7" />
+        <span className="absolute inset-0 -z-10 animate-ping rounded-full bg-primary/40" />
+      </a>
 
       <SiteFooter />
     </div>
