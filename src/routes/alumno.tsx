@@ -106,6 +106,30 @@ function AlumnoPage() {
             ))}
           </div>
         </Card>
+
+        {/* Datos Personales */}
+        <Card className="mt-8 border-border bg-card p-6">
+          <div className="mb-5 flex items-center justify-between">
+            <div>
+              <h2 className="font-display text-2xl">Datos Personales</h2>
+              <p className="text-sm text-muted-foreground">Información de contacto del socio</p>
+            </div>
+            <Button variant="outline" size="sm">Editar</Button>
+          </div>
+          <div className="grid gap-4 sm:grid-cols-2">
+            {DATOS.map((d) => (
+              <div key={d.label} className="flex items-center gap-4 rounded-xl border border-border bg-background/40 p-4">
+                <div className="grid h-11 w-11 shrink-0 place-items-center rounded-lg bg-primary/15 text-primary">
+                  <d.icon className="h-5 w-5" />
+                </div>
+                <div className="min-w-0">
+                  <div className="text-[10px] uppercase tracking-widest text-muted-foreground">{d.label}</div>
+                  <div className="font-semibold">{d.value}</div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </Card>
       </main>
       <SiteFooter />
     </div>
