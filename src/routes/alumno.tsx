@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { SiteNav } from "@/components/site-nav";
 import { SiteFooter } from "@/components/site-footer";
-import { CalendarDays, Check, CreditCard, Crown, Download, Flame, Trophy, User } from "lucide-react";
+import { CalendarDays, Check, CreditCard, Crown, Download, Flame, Mail, MapPin, Phone, Trophy, User } from "lucide-react";
 
 export const Route = createFileRoute("/alumno")({
   head: () => ({
@@ -17,10 +17,17 @@ export const Route = createFileRoute("/alumno")({
 });
 
 const PAGOS = [
-  { mes: "Junio 2026", monto: "$45.000", estado: "Pagado" },
-  { mes: "Mayo 2026", monto: "$45.000", estado: "Pagado" },
-  { mes: "Abril 2026", monto: "$45.000", estado: "Pagado" },
-  { mes: "Marzo 2026", monto: "$45.000", estado: "Pagado" },
+  { mes: "Junio 2026", monto: "$53.000", estado: "Pagado" },
+  { mes: "Mayo 2026", monto: "$53.000", estado: "Pagado" },
+  { mes: "Abril 2026", monto: "$53.000", estado: "Pagado" },
+  { mes: "Marzo 2026", monto: "$53.000", estado: "Pagado" },
+];
+
+const DATOS = [
+  { icon: User, label: "Nombre", value: "Juan Pérez" },
+  { icon: Mail, label: "Email", value: "juan.perez@email.com" },
+  { icon: Phone, label: "Teléfono", value: "+54 9 261 555-0123" },
+  { icon: MapPin, label: "Dirección", value: "San Martín 1450, Mendoza" },
 ];
 
 function AlumnoPage() {
@@ -64,7 +71,7 @@ function AlumnoPage() {
           <Card className="flex flex-col justify-between border-border bg-card p-6">
             <div>
               <div className="text-xs uppercase tracking-widest text-muted-foreground">Saldo del mes</div>
-              <div className="mt-2 font-display text-5xl">$45.000</div>
+              <div className="mt-2 font-display text-5xl">$53.000</div>
               <div className="mt-1 text-sm text-muted-foreground">Vence en 24 días</div>
             </div>
             <Button className="mt-6 h-12 w-full bg-gradient-red font-bold uppercase tracking-widest text-primary-foreground shadow-red hover:brightness-110">
@@ -95,6 +102,30 @@ function AlumnoPage() {
                 <Badge className="border border-emerald-500/30 bg-emerald-500/15 text-emerald-400 uppercase text-[10px] tracking-widest">
                   <Check className="mr-1 h-3 w-3" /> {p.estado}
                 </Badge>
+              </div>
+            ))}
+          </div>
+        </Card>
+
+        {/* Datos Personales */}
+        <Card className="mt-8 border-border bg-card p-6">
+          <div className="mb-5 flex items-center justify-between">
+            <div>
+              <h2 className="font-display text-2xl">Datos Personales</h2>
+              <p className="text-sm text-muted-foreground">Información de contacto del socio</p>
+            </div>
+            <Button variant="outline" size="sm">Editar</Button>
+          </div>
+          <div className="grid gap-4 sm:grid-cols-2">
+            {DATOS.map((d) => (
+              <div key={d.label} className="flex items-center gap-4 rounded-xl border border-border bg-background/40 p-4">
+                <div className="grid h-11 w-11 shrink-0 place-items-center rounded-lg bg-primary/15 text-primary">
+                  <d.icon className="h-5 w-5" />
+                </div>
+                <div className="min-w-0">
+                  <div className="text-[10px] uppercase tracking-widest text-muted-foreground">{d.label}</div>
+                  <div className="font-semibold">{d.value}</div>
+                </div>
               </div>
             ))}
           </div>
