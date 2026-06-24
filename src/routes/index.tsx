@@ -105,21 +105,21 @@ function Home() {
         <div className="mx-auto grid min-h-[calc(100vh-4rem)] max-w-7xl items-center px-5 py-16 sm:px-6 sm:py-24 lg:py-32">
           <div className="max-w-3xl animate-slide-up">
             <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-primary/40 bg-primary/10 px-3 py-1.5 text-[10px] uppercase tracking-[0.25em] text-primary sm:text-xs">
-              <Flame className="h-3.5 w-3.5" /> Mendoza · Argentina
+              <Flame className="h-3.5 w-3.5" /> Mendoza · Desde 2015
             </div>
             <h1 className="font-display leading-[0.85] tracking-tight text-[clamp(3rem,12vw,8rem)]">
               PANDOLFINO<br />
               <span className="text-primary">BOX</span>
             </h1>
             <p className="mt-5 max-w-xl text-base text-muted-foreground sm:mt-6 sm:text-xl">
-              Entrená como un campeón. <span className="text-foreground">Superá tus límites.</span>
+              Casa de <span className="text-foreground">boxeo, fuerza y comunidad</span> en el corazón de Mendoza. Entrenamiento serio, guiado por coaches con ring.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:mt-10 sm:flex-row sm:flex-wrap sm:gap-4">
-              <Button size="lg" className="h-14 w-full bg-gradient-red px-8 text-sm font-bold uppercase tracking-widest text-primary-foreground shadow-red hover:brightness-110 sm:w-auto sm:text-base">
-                Inscribirme <ArrowRight className="ml-1 h-5 w-5" />
+              <Button asChild size="lg" className="h-14 w-full bg-gradient-red px-8 text-sm font-bold uppercase tracking-widest text-primary-foreground shadow-red hover:brightness-110 sm:w-auto sm:text-base">
+                <a href="#prueba">Reservar clase de prueba <ArrowRight className="ml-1 h-5 w-5" /></a>
               </Button>
               <Button asChild size="lg" variant="outline" className="h-14 w-full border-foreground/30 bg-transparent px-8 text-sm font-bold uppercase tracking-widest hover:bg-foreground/10 sm:w-auto sm:text-base">
-                <a href="#actividades">Conocer actividades</a>
+                <a href="#historia">Conocé el box</a>
               </Button>
             </div>
           </div>
