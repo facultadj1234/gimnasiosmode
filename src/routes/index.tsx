@@ -198,10 +198,10 @@ function Home() {
       <section id="instalaciones" className="relative border-y border-border bg-card/40 py-20 sm:py-32">
         <div className="mx-auto max-w-7xl px-5 sm:px-6">
           <div className="mb-12 text-center sm:mb-14">
-            <div className="mb-3 text-xs uppercase tracking-[0.3em] text-primary">Instalaciones</div>
-            <h2 className="font-display text-4xl leading-none sm:text-6xl">Instalaciones de Primer Nivel</h2>
+            <div className="mb-3 text-xs uppercase tracking-[0.3em] text-primary">El espacio</div>
+            <h2 className="font-display text-4xl leading-none sm:text-6xl">Un box, cuatro mundos</h2>
             <p className="mx-auto mt-4 max-w-2xl text-muted-foreground">
-              Todo lo que necesitás para entrenar y superar tus límites.
+              Más de 600 m² distribuidos en ring, sala de musculación, zona funcional y vestuarios. Cada rincón pensado para entrenar bien.
             </p>
           </div>
 
