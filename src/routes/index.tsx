@@ -48,33 +48,33 @@ const STATS = [
 ];
 
 const INSTALACIONES = [
-  { name: "Ring de Boxeo", desc: "Ring profesional para sparring y técnica.", img: ringImg.url, icon: Target },
-  { name: "Área de Musculación", desc: "Máquinas de última generación y peso libre.", img: pesasImg.url, icon: Dumbbell },
-  { name: "Zona Funcional", desc: "Espacio amplio para entrenamiento de alta intensidad.", img: funcionalImg.url, icon: Zap },
-  { name: "Equipamiento Profesional", desc: "Bolsas, peras, racks y accesorios de competición.", img: equipoImg.url, icon: Award },
-  { name: "Vestuarios y Comodidades", desc: "Vestuarios amplios, duchas y lockers individuales.", img: gimnasioImg.url, icon: ShowerHead },
+  { name: "Ring central", desc: "Ring reglamentario de 5x5 m para sparring controlado y trabajo técnico.", img: ringImg.url, icon: Target },
+  { name: "Sala de musculación", desc: "Peso libre, racks olímpicos y máquinas seleccionadas pieza por pieza.", img: pesasImg.url, icon: Dumbbell },
+  { name: "Zona funcional", desc: "Pista de 20 m, kettlebells, sleds y rig para clases grupales.", img: funcionalImg.url, icon: Zap },
+  { name: "Bolsas y peras", desc: "12 bolsas de distintos pesos, peras locas y de velocidad.", img: equipoImg.url, icon: Award },
+  { name: "Vestuarios", desc: "Vestuarios separados, duchas calientes y lockers con llave.", img: gimnasioImg.url, icon: ShowerHead },
 ];
 
 const ACTIVIDADES = [
   {
     name: "Boxeo", img: boxeoImg.url,
-    desc: "Técnica, potencia y resistencia con coaches con experiencia competitiva.",
-    benefits: ["Resistencia cardiovascular", "Defensa personal", "Coordinación y reflejos"],
+    desc: "Desde la primera guardia hasta el sparring. Técnica, footwork y combinaciones, en grupos por nivel.",
+    benefits: ["Iniciación, intermedio y avanzado", "Sparring supervisado", "Coaches con paso por competencia"],
   },
   {
     name: "Musculación", img: pesasImg.url,
-    desc: "Sala equipada con máquinas de última generación y peso libre.",
-    benefits: ["Hipertrofia y fuerza", "Planes personalizados", "Asesoramiento permanente"],
+    desc: "Sala equipada para trabajar fuerza y composición corporal con planificación mensual.",
+    benefits: ["Rutinas armadas por coach", "Revisión cada 4 semanas", "Apoyo en técnica y carga"],
   },
   {
     name: "Funcional", img: funcionalImg.url,
-    desc: "Clases dinámicas de alta intensidad con metodología profesional.",
-    benefits: ["Quema de grasa", "Movilidad y core", "Energía explosiva"],
+    desc: "Clases de 50 minutos con bloque de fuerza, metabólico y movilidad. Cupos reducidos.",
+    benefits: ["Hasta 12 personas por clase", "Tres niveles de carga", "Movilidad y core en cada sesión"],
   },
   {
-    name: "Entrenamiento Personalizado", img: personalizadoImg.url,
-    desc: "1-a-1 con un coach dedicado para resultados garantizados.",
-    benefits: ["Plan a medida", "Seguimiento semanal", "Nutrición incluida"],
+    name: "Personalizado", img: personalizadoImg.url,
+    desc: "Uno a uno con tu coach. Para quien quiere objetivos claros y seguimiento semanal.",
+    benefits: ["Diagnóstico inicial", "Plan mensual a medida", "Pauta nutricional incluida"],
   },
 ];
 
