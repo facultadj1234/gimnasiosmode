@@ -33,48 +33,48 @@ const MAPS_EMBED = `https://www.google.com/maps?q=${ADDRESS_QUERY}&output=embed`
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "PANDOLFINO BOX — Entrená como un campeón" },
-      { name: "description", content: "Gimnasio de alto rendimiento en Mendoza. Boxeo, musculación, funcional y entrenamiento personalizado con entrenadores profesionales." },
+      { title: "PANDOLFINO BOX — Boxeo, fuerza y comunidad en Mendoza" },
+      { name: "description", content: "Casa de boxeo, musculación y entrenamiento funcional en Mendoza. Una comunidad real, entrenadores con trayectoria competitiva y un espacio pensado para entrenar en serio." },
     ],
   }),
   component: Home,
 });
 
 const STATS = [
-  { value: "+200", label: "Alumnos activos", icon: Users },
-  { value: "10+", label: "Años de experiencia", icon: Trophy },
-  { value: "4", label: "Disciplinas disponibles", icon: Dumbbell },
-  { value: "100%", label: "Entrenamiento profesional", icon: Shield },
+  { value: "+200", label: "Atletas en el box", icon: Users },
+  { value: "10", label: "Años de trayectoria", icon: Trophy },
+  { value: "4", label: "Disciplinas en sala", icon: Dumbbell },
+  { value: "7", label: "Coaches certificados", icon: Shield },
 ];
 
 const INSTALACIONES = [
-  { name: "Ring de Boxeo", desc: "Ring profesional para sparring y técnica.", img: ringImg.url, icon: Target },
-  { name: "Área de Musculación", desc: "Máquinas de última generación y peso libre.", img: pesasImg.url, icon: Dumbbell },
-  { name: "Zona Funcional", desc: "Espacio amplio para entrenamiento de alta intensidad.", img: funcionalImg.url, icon: Zap },
-  { name: "Equipamiento Profesional", desc: "Bolsas, peras, racks y accesorios de competición.", img: equipoImg.url, icon: Award },
-  { name: "Vestuarios y Comodidades", desc: "Vestuarios amplios, duchas y lockers individuales.", img: gimnasioImg.url, icon: ShowerHead },
+  { name: "Ring central", desc: "Ring reglamentario de 5x5 m para sparring controlado y trabajo técnico.", img: ringImg.url, icon: Target },
+  { name: "Sala de musculación", desc: "Peso libre, racks olímpicos y máquinas seleccionadas pieza por pieza.", img: pesasImg.url, icon: Dumbbell },
+  { name: "Zona funcional", desc: "Pista de 20 m, kettlebells, sleds y rig para clases grupales.", img: funcionalImg.url, icon: Zap },
+  { name: "Bolsas y peras", desc: "12 bolsas de distintos pesos, peras locas y de velocidad.", img: equipoImg.url, icon: Award },
+  { name: "Vestuarios", desc: "Vestuarios separados, duchas calientes y lockers con llave.", img: gimnasioImg.url, icon: ShowerHead },
 ];
 
 const ACTIVIDADES = [
   {
     name: "Boxeo", img: boxeoImg.url,
-    desc: "Técnica, potencia y resistencia con coaches con experiencia competitiva.",
-    benefits: ["Resistencia cardiovascular", "Defensa personal", "Coordinación y reflejos"],
+    desc: "Desde la primera guardia hasta el sparring. Técnica, footwork y combinaciones, en grupos por nivel.",
+    benefits: ["Iniciación, intermedio y avanzado", "Sparring supervisado", "Coaches con paso por competencia"],
   },
   {
     name: "Musculación", img: pesasImg.url,
-    desc: "Sala equipada con máquinas de última generación y peso libre.",
-    benefits: ["Hipertrofia y fuerza", "Planes personalizados", "Asesoramiento permanente"],
+    desc: "Sala equipada para trabajar fuerza y composición corporal con planificación mensual.",
+    benefits: ["Rutinas armadas por coach", "Revisión cada 4 semanas", "Apoyo en técnica y carga"],
   },
   {
     name: "Funcional", img: funcionalImg.url,
-    desc: "Clases dinámicas de alta intensidad con metodología profesional.",
-    benefits: ["Quema de grasa", "Movilidad y core", "Energía explosiva"],
+    desc: "Clases de 50 minutos con bloque de fuerza, metabólico y movilidad. Cupos reducidos.",
+    benefits: ["Hasta 12 personas por clase", "Tres niveles de carga", "Movilidad y core en cada sesión"],
   },
   {
-    name: "Entrenamiento Personalizado", img: personalizadoImg.url,
-    desc: "1-a-1 con un coach dedicado para resultados garantizados.",
-    benefits: ["Plan a medida", "Seguimiento semanal", "Nutrición incluida"],
+    name: "Personalizado", img: personalizadoImg.url,
+    desc: "Uno a uno con tu coach. Para quien quiere objetivos claros y seguimiento semanal.",
+    benefits: ["Diagnóstico inicial", "Plan mensual a medida", "Pauta nutricional incluida"],
   },
 ];
 
@@ -105,21 +105,21 @@ function Home() {
         <div className="mx-auto grid min-h-[calc(100vh-4rem)] max-w-7xl items-center px-5 py-16 sm:px-6 sm:py-24 lg:py-32">
           <div className="max-w-3xl animate-slide-up">
             <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-primary/40 bg-primary/10 px-3 py-1.5 text-[10px] uppercase tracking-[0.25em] text-primary sm:text-xs">
-              <Flame className="h-3.5 w-3.5" /> Mendoza · Argentina
+              <Flame className="h-3.5 w-3.5" /> Mendoza · Desde 2015
             </div>
             <h1 className="font-display leading-[0.85] tracking-tight text-[clamp(3rem,12vw,8rem)]">
               PANDOLFINO<br />
               <span className="text-primary">BOX</span>
             </h1>
             <p className="mt-5 max-w-xl text-base text-muted-foreground sm:mt-6 sm:text-xl">
-              Entrená como un campeón. <span className="text-foreground">Superá tus límites.</span>
+              Casa de <span className="text-foreground">boxeo, fuerza y comunidad</span> en el corazón de Mendoza. Entrenamiento serio, guiado por coaches con ring.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:mt-10 sm:flex-row sm:flex-wrap sm:gap-4">
-              <Button size="lg" className="h-14 w-full bg-gradient-red px-8 text-sm font-bold uppercase tracking-widest text-primary-foreground shadow-red hover:brightness-110 sm:w-auto sm:text-base">
-                Inscribirme <ArrowRight className="ml-1 h-5 w-5" />
+              <Button asChild size="lg" className="h-14 w-full bg-gradient-red px-8 text-sm font-bold uppercase tracking-widest text-primary-foreground shadow-red hover:brightness-110 sm:w-auto sm:text-base">
+                <a href="#prueba">Reservar clase de prueba <ArrowRight className="ml-1 h-5 w-5" /></a>
               </Button>
               <Button asChild size="lg" variant="outline" className="h-14 w-full border-foreground/30 bg-transparent px-8 text-sm font-bold uppercase tracking-widest hover:bg-foreground/10 sm:w-auto sm:text-base">
-                <a href="#actividades">Conocer actividades</a>
+                <a href="#historia">Conocé el box</a>
               </Button>
             </div>
           </div>
@@ -147,30 +147,41 @@ function Home() {
         </div>
       </section>
 
-      {/* NOSOTROS */}
-      <section id="nosotros" className="relative py-20 sm:py-32">
+      {/* HISTORIA */}
+      <section id="historia" className="relative py-20 sm:py-32">
         <div className="mx-auto grid max-w-7xl gap-12 px-5 sm:px-6 lg:grid-cols-2 lg:items-center lg:gap-16">
-          <div className="relative">
-            <img src={aboutImg.url} alt="Entrenamiento grupal" loading="lazy" className="aspect-square w-full rounded-2xl object-cover shadow-card" />
+          <div className="relative order-2 lg:order-1">
+            <div className="relative overflow-hidden rounded-2xl shadow-card">
+              <img src={aboutImg.url} alt="Sesión de boxeo en Pandolfino Box" loading="lazy" className="aspect-[4/5] w-full object-cover" />
+              <div className="absolute inset-0 bg-gradient-to-tr from-background/70 via-transparent to-transparent" />
+            </div>
             <div className="absolute -bottom-6 -right-6 hidden rounded-2xl border border-primary/30 bg-card p-6 shadow-red sm:block">
-              <div className="font-display text-5xl text-primary">10+</div>
-              <div className="text-xs uppercase tracking-widest text-muted-foreground">Años formando atletas</div>
+              <div className="font-display text-5xl text-primary">2015</div>
+              <div className="text-xs uppercase tracking-widest text-muted-foreground">Año de fundación</div>
             </div>
           </div>
-          <div>
-            <div className="mb-3 text-xs uppercase tracking-[0.3em] text-primary">Sobre Nosotros</div>
-            <h2 className="font-display text-4xl leading-none sm:text-6xl">
-              Disciplina.<br />Superación.<br /><span className="text-primary">Resultados.</span>
+          <div className="order-1 lg:order-2">
+            <div className="mb-3 text-xs uppercase tracking-[0.3em] text-primary">La historia</div>
+            <h2 className="font-display text-4xl leading-[0.95] sm:text-6xl">
+              Un box nacido<br /> entre <span className="text-primary">guantes</span><br /> y barras.
             </h2>
-            <p className="mt-6 max-w-xl text-muted-foreground">
-              En Pandolfino Box transformamos atletas. Combinamos boxeo profesional, fuerza y acondicionamiento físico en un espacio diseñado para quienes no se conforman.
-            </p>
+            <div className="mt-7 space-y-4 text-muted-foreground">
+              <p>
+                Pandolfino Box abrió sus puertas en 2015 con una idea simple: un lugar donde el boxeo se entrene en serio, sin perder el espíritu de barrio que nos formó. Lo que empezó con un ring, dos bolsas y un grupo de amigos, hoy es un espacio de más de 600 m² en el centro de Mendoza.
+              </p>
+              <p>
+                Detrás del proyecto está la familia Pandolfino y un equipo de coaches con paso por categorías amateur y profesional. Acá nadie es un número: se entrena con plan, con seguimiento y con la exigencia justa para cada nivel.
+              </p>
+              <p className="text-foreground/80">
+                Sumamos sala de musculación y funcional sin perder el ADN. Seguimos siendo, antes que nada, un box.
+              </p>
+            </div>
             <div className="mt-8 grid grid-cols-2 gap-3 sm:gap-4">
               {[
-                { icon: Target, t: "Disciplina", d: "Metodología profesional" },
-                { icon: Zap, t: "Superación", d: "Superá tu mejor versión" },
-                { icon: Shield, t: "Profesionalismo", d: "Coaches certificados" },
-                { icon: Users, t: "Comunidad", d: "Una familia deportiva" },
+                { icon: Target, t: "Método", d: "Planes por nivel y seguimiento real" },
+                { icon: Users, t: "Comunidad", d: "Grupos chicos, trato uno a uno" },
+                { icon: Shield, t: "Coaches con ring", d: "Trayectoria amateur y profesional" },
+                { icon: Zap, t: "Disciplina", d: "Cultura de trabajo y constancia" },
               ].map((b) => (
                 <div key={b.t} className="rounded-xl border border-border bg-card p-4 transition hover:border-primary/50 sm:p-5">
                   <b.icon className="mb-3 h-6 w-6 text-primary" />
@@ -187,10 +198,10 @@ function Home() {
       <section id="instalaciones" className="relative border-y border-border bg-card/40 py-20 sm:py-32">
         <div className="mx-auto max-w-7xl px-5 sm:px-6">
           <div className="mb-12 text-center sm:mb-14">
-            <div className="mb-3 text-xs uppercase tracking-[0.3em] text-primary">Instalaciones</div>
-            <h2 className="font-display text-4xl leading-none sm:text-6xl">Instalaciones de Primer Nivel</h2>
+            <div className="mb-3 text-xs uppercase tracking-[0.3em] text-primary">El espacio</div>
+            <h2 className="font-display text-4xl leading-none sm:text-6xl">Un box, cuatro mundos</h2>
             <p className="mx-auto mt-4 max-w-2xl text-muted-foreground">
-              Todo lo que necesitás para entrenar y superar tus límites.
+              Más de 600 m² distribuidos en ring, sala de musculación, zona funcional y vestuarios. Cada rincón pensado para entrenar bien.
             </p>
           </div>
 
@@ -226,11 +237,11 @@ function Home() {
         <div className="mx-auto max-w-7xl px-5 sm:px-6">
           <div className="mb-12 flex flex-col gap-4 sm:mb-14 md:flex-row md:items-end md:justify-between md:gap-6">
             <div>
-              <div className="mb-3 text-xs uppercase tracking-[0.3em] text-primary">Nuestras disciplinas</div>
-              <h2 className="font-display text-4xl leading-none sm:text-6xl">Actividades</h2>
+              <div className="mb-3 text-xs uppercase tracking-[0.3em] text-primary">La experiencia</div>
+              <h2 className="font-display text-4xl leading-none sm:text-6xl">Cómo se entrena<br />en el box</h2>
             </div>
             <p className="max-w-sm text-muted-foreground">
-              Cada disciplina, dictada por profesionales con trayectoria. Elegí tu camino.
+              Cuatro disciplinas, una misma metodología: planificación, técnica y trabajo sostenido. Elegí por dónde empezar.
             </p>
           </div>
           <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
