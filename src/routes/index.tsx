@@ -147,30 +147,41 @@ function Home() {
         </div>
       </section>
 
-      {/* NOSOTROS */}
-      <section id="nosotros" className="relative py-20 sm:py-32">
+      {/* HISTORIA */}
+      <section id="historia" className="relative py-20 sm:py-32">
         <div className="mx-auto grid max-w-7xl gap-12 px-5 sm:px-6 lg:grid-cols-2 lg:items-center lg:gap-16">
-          <div className="relative">
-            <img src={aboutImg.url} alt="Entrenamiento grupal" loading="lazy" className="aspect-square w-full rounded-2xl object-cover shadow-card" />
+          <div className="relative order-2 lg:order-1">
+            <div className="relative overflow-hidden rounded-2xl shadow-card">
+              <img src={aboutImg.url} alt="Sesión de boxeo en Pandolfino Box" loading="lazy" className="aspect-[4/5] w-full object-cover" />
+              <div className="absolute inset-0 bg-gradient-to-tr from-background/70 via-transparent to-transparent" />
+            </div>
             <div className="absolute -bottom-6 -right-6 hidden rounded-2xl border border-primary/30 bg-card p-6 shadow-red sm:block">
-              <div className="font-display text-5xl text-primary">10+</div>
-              <div className="text-xs uppercase tracking-widest text-muted-foreground">Años formando atletas</div>
+              <div className="font-display text-5xl text-primary">2015</div>
+              <div className="text-xs uppercase tracking-widest text-muted-foreground">Año de fundación</div>
             </div>
           </div>
-          <div>
-            <div className="mb-3 text-xs uppercase tracking-[0.3em] text-primary">Sobre Nosotros</div>
-            <h2 className="font-display text-4xl leading-none sm:text-6xl">
-              Disciplina.<br />Superación.<br /><span className="text-primary">Resultados.</span>
+          <div className="order-1 lg:order-2">
+            <div className="mb-3 text-xs uppercase tracking-[0.3em] text-primary">La historia</div>
+            <h2 className="font-display text-4xl leading-[0.95] sm:text-6xl">
+              Un box nacido<br /> entre <span className="text-primary">guantes</span><br /> y barras.
             </h2>
-            <p className="mt-6 max-w-xl text-muted-foreground">
-              En Pandolfino Box transformamos atletas. Combinamos boxeo profesional, fuerza y acondicionamiento físico en un espacio diseñado para quienes no se conforman.
-            </p>
+            <div className="mt-7 space-y-4 text-muted-foreground">
+              <p>
+                Pandolfino Box abrió sus puertas en 2015 con una idea simple: un lugar donde el boxeo se entrene en serio, sin perder el espíritu de barrio que nos formó. Lo que empezó con un ring, dos bolsas y un grupo de amigos, hoy es un espacio de más de 600 m² en el centro de Mendoza.
+              </p>
+              <p>
+                Detrás del proyecto está la familia Pandolfino y un equipo de coaches con paso por categorías amateur y profesional. Acá nadie es un número: se entrena con plan, con seguimiento y con la exigencia justa para cada nivel.
+              </p>
+              <p className="text-foreground/80">
+                Sumamos sala de musculación y funcional sin perder el ADN. Seguimos siendo, antes que nada, un box.
+              </p>
+            </div>
             <div className="mt-8 grid grid-cols-2 gap-3 sm:gap-4">
               {[
-                { icon: Target, t: "Disciplina", d: "Metodología profesional" },
-                { icon: Zap, t: "Superación", d: "Superá tu mejor versión" },
-                { icon: Shield, t: "Profesionalismo", d: "Coaches certificados" },
-                { icon: Users, t: "Comunidad", d: "Una familia deportiva" },
+                { icon: Target, t: "Método", d: "Planes por nivel y seguimiento real" },
+                { icon: Users, t: "Comunidad", d: "Grupos chicos, trato uno a uno" },
+                { icon: Shield, t: "Coaches con ring", d: "Trayectoria amateur y profesional" },
+                { icon: Zap, t: "Disciplina", d: "Cultura de trabajo y constancia" },
               ].map((b) => (
                 <div key={b.t} className="rounded-xl border border-border bg-card p-4 transition hover:border-primary/50 sm:p-5">
                   <b.icon className="mb-3 h-6 w-6 text-primary" />
