@@ -33,18 +33,18 @@ const MAPS_EMBED = `https://www.google.com/maps?q=${ADDRESS_QUERY}&output=embed`
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "PANDOLFINO BOX — Entrená como un campeón" },
-      { name: "description", content: "Gimnasio de alto rendimiento en Mendoza. Boxeo, musculación, funcional y entrenamiento personalizado con entrenadores profesionales." },
+      { title: "PANDOLFINO BOX — Boxeo, fuerza y comunidad en Mendoza" },
+      { name: "description", content: "Casa de boxeo, musculación y entrenamiento funcional en Mendoza. Una comunidad real, entrenadores con trayectoria competitiva y un espacio pensado para entrenar en serio." },
     ],
   }),
   component: Home,
 });
 
 const STATS = [
-  { value: "+200", label: "Alumnos activos", icon: Users },
-  { value: "10+", label: "Años de experiencia", icon: Trophy },
-  { value: "4", label: "Disciplinas disponibles", icon: Dumbbell },
-  { value: "100%", label: "Entrenamiento profesional", icon: Shield },
+  { value: "+200", label: "Atletas en el box", icon: Users },
+  { value: "10", label: "Años de trayectoria", icon: Trophy },
+  { value: "4", label: "Disciplinas en sala", icon: Dumbbell },
+  { value: "7", label: "Coaches certificados", icon: Shield },
 ];
 
 const INSTALACIONES = [
