@@ -237,11 +237,11 @@ function Home() {
         <div className="mx-auto max-w-7xl px-5 sm:px-6">
           <div className="mb-12 flex flex-col gap-4 sm:mb-14 md:flex-row md:items-end md:justify-between md:gap-6">
             <div>
-              <div className="mb-3 text-xs uppercase tracking-[0.3em] text-primary">Nuestras disciplinas</div>
-              <h2 className="font-display text-4xl leading-none sm:text-6xl">Actividades</h2>
+              <div className="mb-3 text-xs uppercase tracking-[0.3em] text-primary">La experiencia</div>
+              <h2 className="font-display text-4xl leading-none sm:text-6xl">Cómo se entrena<br />en el box</h2>
             </div>
             <p className="max-w-sm text-muted-foreground">
-              Cada disciplina, dictada por profesionales con trayectoria. Elegí tu camino.
+              Cuatro disciplinas, una misma metodología: planificación, técnica y trabajo sostenido. Elegí por dónde empezar.
             </p>
           </div>
           <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
