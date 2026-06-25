@@ -218,7 +218,7 @@ function Home() {
                   <div className="mb-3 inline-flex h-10 w-10 items-center justify-center rounded-lg bg-primary/20 text-primary backdrop-blur transition group-hover:bg-primary group-hover:text-primary-foreground">
                     <it.icon className="h-5 w-5" />
                   </div>
-                  <h3 className={`font-display tracking-wide ${i === 0 ? "text-3xl sm:text-5xl" : "text-xl sm:text-2xl"}`}>
+                  <h3 className="font-display text-2xl tracking-wide sm:text-3xl">
                     {it.name}
                   </h3>
                   <p className="mt-2 max-w-md text-xs text-muted-foreground sm:text-sm">{it.desc}</p>
