@@ -149,49 +149,85 @@ function Home() {
         </div>
       </section>
 
-      {/* HISTORIA */}
-      <section id="historia" className="relative py-20 sm:py-32">
-        <div className="mx-auto grid max-w-7xl gap-12 px-5 sm:px-6 lg:grid-cols-2 lg:items-center lg:gap-16">
-          <div className="relative order-2 lg:order-1">
-            <div className="relative overflow-hidden rounded-2xl shadow-card">
-              <img src={aboutImg.url} alt="Sesión de boxeo en Pandolfino Box" loading="lazy" className="aspect-[4/5] w-full object-cover" />
-              <div className="absolute inset-0 bg-gradient-to-tr from-background/70 via-transparent to-transparent" />
+      {/* ACTIVIDADES */}
+      <section id="actividades" className="relative py-20 sm:py-32">
+        <div className="pointer-events-none absolute inset-0 -z-10 noise-overlay opacity-20" />
+        <div className="mx-auto max-w-7xl px-5 sm:px-6">
+          <div className="mb-12 flex flex-col gap-4 sm:mb-14 md:flex-row md:items-end md:justify-between md:gap-6">
+            <div>
+              <div className="mb-3 text-xs uppercase tracking-[0.3em] text-primary">Actividades</div>
+              <h2 className="font-display text-4xl leading-none sm:text-6xl">Boxeo y fuerza,<br />el corazón del box</h2>
             </div>
-            <div className="absolute -bottom-6 -right-6 hidden rounded-2xl border border-primary/30 bg-card p-6 shadow-red sm:block">
-              <div className="font-display text-5xl text-primary">2015</div>
-              <div className="text-xs uppercase tracking-widest text-muted-foreground">Año de fundación</div>
-            </div>
+            <p className="max-w-sm text-muted-foreground">
+              El boxeo es nuestra actividad principal y el gimnasio el segundo pilar. Funcional y Full Pass completan la experiencia.
+            </p>
           </div>
-          <div className="order-1 lg:order-2">
-            <div className="mb-3 text-xs uppercase tracking-[0.3em] text-primary">La historia</div>
-            <h2 className="font-display text-4xl leading-[0.95] sm:text-6xl">
-              Un box nacido<br /> entre <span className="text-primary">guantes</span><br /> y barras.
-            </h2>
-            <div className="mt-7 space-y-4 text-muted-foreground">
-              <p>
-                Pandolfino Box abrió sus puertas en 2015 con una idea simple: un lugar donde el boxeo se entrene en serio, sin perder el espíritu de barrio que nos formó. Lo que empezó con un ring, dos bolsas y un grupo de amigos, hoy es un espacio de más de 600 m² en el centro de Mendoza.
-              </p>
-              <p>
-                Detrás del proyecto está la familia Pandolfino y un equipo de coaches con paso por categorías amateur y profesional. Acá nadie es un número: se entrena con plan, con seguimiento y con la exigencia justa para cada nivel.
-              </p>
-              <p className="text-foreground/80">
-                Sumamos sala de musculación y funcional sin perder el ADN. Seguimos siendo, antes que nada, un box.
-              </p>
-            </div>
-            <div className="mt-8 grid grid-cols-2 gap-3 sm:gap-4">
-              {[
-                { icon: Target, t: "Método", d: "Planes por nivel y seguimiento real" },
-                { icon: Users, t: "Comunidad", d: "Grupos chicos, trato uno a uno" },
-                { icon: Shield, t: "Coaches con ring", d: "Trayectoria amateur y profesional" },
-                { icon: Zap, t: "Disciplina", d: "Cultura de trabajo y constancia" },
-              ].map((b) => (
-                <div key={b.t} className="rounded-xl border border-border bg-card p-4 transition hover:border-primary/50 sm:p-5">
-                  <b.icon className="mb-3 h-6 w-6 text-primary" />
-                  <div className="font-display text-lg sm:text-xl">{b.t}</div>
-                  <div className="text-xs text-muted-foreground sm:text-sm">{b.d}</div>
+
+          {/* Principales: Boxeo + Gimnasio */}
+          <div className="grid gap-6 lg:grid-cols-2">
+            {ACTIVIDADES_PRINCIPALES.map((a, i) => (
+              <Card
+                key={a.name}
+                className="group relative overflow-hidden border-border bg-card p-8 transition hover:-translate-y-1 hover:border-primary/60 hover:shadow-red animate-slide-up sm:p-10"
+                style={{ animationDelay: `${i * 100}ms` }}
+              >
+                {/* fondo decorativo */}
+                <div className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-primary/15 blur-3xl transition group-hover:bg-primary/25" />
+                <div className="pointer-events-none absolute -left-20 -bottom-20 h-56 w-56 rounded-full bg-primary/5 blur-3xl" />
+                <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary/60 to-transparent opacity-0 transition group-hover:opacity-100" />
+
+                <div className="relative">
+                  <div className="mb-6 flex items-start justify-between gap-4">
+                    <div className="inline-flex h-16 w-16 items-center justify-center rounded-2xl border border-primary/40 bg-primary/10 text-primary shadow-red transition group-hover:scale-110 group-hover:bg-primary group-hover:text-primary-foreground sm:h-20 sm:w-20">
+                      <a.icon className="h-8 w-8 sm:h-10 sm:w-10" strokeWidth={1.75} />
+                    </div>
+                    <div className="inline-flex items-center gap-2 rounded-full border border-primary/40 bg-primary/10 px-3 py-1 text-[10px] uppercase tracking-[0.25em] text-primary">
+                      <Flame className="h-3 w-3" /> {a.tagline}
+                    </div>
+                  </div>
+
+                  <h3 className="font-display text-4xl leading-none tracking-wide sm:text-6xl">
+                    <span aria-hidden className="mr-2 align-middle text-3xl sm:text-4xl">{a.emoji}</span>
+                    {a.name.toUpperCase()}
+                  </h3>
+                  <p className="mt-5 text-base text-muted-foreground">{a.desc}</p>
+
+                  <ul className="mt-7 grid gap-2 sm:grid-cols-2">
+                    {a.points.map((b) => (
+                      <li key={b} className="flex items-start gap-2 text-sm">
+                        <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" /> {b}
+                      </li>
+                    ))}
+                  </ul>
                 </div>
-              ))}
-            </div>
+              </Card>
+            ))}
+          </div>
+
+          {/* Complementarias: Funcional + Full Pass */}
+          <div className="mt-6 grid gap-6 sm:grid-cols-2">
+            {ACTIVIDADES_COMPLEMENTARIAS.map((a, i) => (
+              <Card
+                key={a.name}
+                className="group relative overflow-hidden border-border bg-card/60 p-6 transition hover:-translate-y-1 hover:border-primary/50 hover:bg-card animate-slide-up"
+                style={{ animationDelay: `${i * 100}ms` }}
+              >
+                <div className="pointer-events-none absolute inset-y-0 left-0 w-1 bg-gradient-to-b from-primary/0 via-primary/60 to-primary/0 opacity-0 transition group-hover:opacity-100" />
+                <div className="flex items-start gap-4">
+                  <div className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-border bg-background text-primary transition group-hover:border-primary/60 group-hover:scale-110">
+                    <a.icon className="h-6 w-6" strokeWidth={1.75} />
+                  </div>
+                  <div className="min-w-0">
+                    <div className="flex items-baseline gap-2">
+                      <span aria-hidden className="text-xl">{a.emoji}</span>
+                      <h3 className="font-display text-2xl tracking-wide sm:text-3xl">{a.name}</h3>
+                    </div>
+                    <p className="mt-2 text-sm text-muted-foreground">{a.desc}</p>
+                    <div className="mt-3 text-[10px] uppercase tracking-[0.25em] text-muted-foreground/80">Complementaria</div>
+                  </div>
+                </div>
+              </Card>
+            ))}
           </div>
         </div>
       </section>
@@ -232,74 +268,6 @@ function Home() {
         </div>
       </section>
 
-      {/* ACTIVIDADES */}
-      <section id="actividades" className="relative py-20 sm:py-32">
-        <div className="mx-auto max-w-7xl px-5 sm:px-6">
-          <div className="mb-12 flex flex-col gap-4 sm:mb-14 md:flex-row md:items-end md:justify-between md:gap-6">
-            <div>
-              <div className="mb-3 text-xs uppercase tracking-[0.3em] text-primary">Actividades</div>
-              <h2 className="font-display text-4xl leading-none sm:text-6xl">Boxeo y fuerza,<br />el corazón del box</h2>
-            </div>
-            <p className="max-w-sm text-muted-foreground">
-              El boxeo es nuestra disciplina principal y el gimnasio nuestro segundo pilar. Funcional y Full Pass complementan la experiencia.
-            </p>
-          </div>
-
-          {/* Principales: Boxeo + Gimnasio (grandes) */}
-          <div className="grid gap-6 lg:grid-cols-2">
-            {ACTIVIDADES_PRINCIPALES.map((a, i) => (
-              <Card
-                key={a.name}
-                className="group relative overflow-hidden border-border bg-card p-0 transition hover:-translate-y-1 hover:border-primary/60 hover:shadow-red animate-slide-up"
-                style={{ animationDelay: `${i * 100}ms` }}
-              >
-                <div className="relative aspect-[16/10] overflow-hidden">
-                  <img src={a.img} alt={a.name} loading="lazy" className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-110" />
-                  <div className="absolute inset-0 bg-gradient-to-t from-card via-card/40 to-transparent" />
-                  <div className="absolute left-5 top-5 inline-flex items-center gap-2 rounded-full border border-primary/40 bg-background/60 px-3 py-1 text-[10px] uppercase tracking-[0.25em] text-primary backdrop-blur">
-                    Principal
-                  </div>
-                  <div className="absolute bottom-0 p-6 sm:p-8">
-                    <div className="mb-2 text-4xl">{a.emoji}</div>
-                    <h3 className="font-display text-4xl tracking-wide sm:text-6xl">{a.name.toUpperCase()}</h3>
-                  </div>
-                </div>
-                <div className="p-6 sm:p-8">
-                  <p className="text-base text-muted-foreground">{a.desc}</p>
-                  <ul className="my-6 grid gap-2 sm:grid-cols-2">
-                    {a.benefits.map((b) => (
-                      <li key={b} className="flex items-start gap-2 text-sm">
-                        <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" /> {b}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </Card>
-            ))}
-          </div>
-
-          {/* Complementarias: Funcional + Full Pass (pequeñas) */}
-          <div className="mt-6 grid gap-6 sm:grid-cols-2">
-            {ACTIVIDADES_COMPLEMENTARIAS.map((a, i) => (
-              <Card
-                key={a.name}
-                className="group relative flex items-stretch overflow-hidden border-border bg-card p-0 transition hover:-translate-y-1 hover:border-primary/60 hover:shadow-red animate-slide-up"
-                style={{ animationDelay: `${i * 100}ms` }}
-              >
-                <div className="relative w-32 shrink-0 overflow-hidden sm:w-44">
-                  <img src={a.img} alt={a.name} loading="lazy" className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-110" />
-                  <div className="absolute inset-0 bg-gradient-to-r from-transparent to-card/70" />
-                </div>
-                <div className="flex-1 p-5 sm:p-6">
-                  <div className="mb-1 text-2xl">{a.emoji}</div>
-                  <h3 className="font-display text-2xl tracking-wide sm:text-3xl">{a.name}</h3>
-                  <p className="mt-2 text-sm text-muted-foreground">{a.desc}</p>
-                </div>
-              </Card>
-            ))}
-          </div>
-        </div>
-      </section>
 
       {/* MEMBRESÍAS */}
       <section id="membresias" className="border-y border-border bg-card/40 py-20 sm:py-32">
