@@ -112,14 +112,14 @@ function Home() {
               <span className="text-primary">BOX</span>
             </h1>
             <p className="mt-5 max-w-xl text-base text-muted-foreground sm:mt-6 sm:text-xl">
-              Casa de <span className="text-foreground">boxeo, fuerza y comunidad</span> en el corazón de Mendoza. Entrenamiento serio, guiado por coaches con ring.
+              Un espacio donde el <span className="text-foreground">boxeo</span> y la <span className="text-foreground">preparación física</span> se combinan para crear una comunidad comprometida con el entrenamiento, el esfuerzo y la mejora constante.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:mt-10 sm:flex-row sm:flex-wrap sm:gap-4">
               <Button asChild size="lg" className="h-14 w-full bg-gradient-red px-8 text-sm font-bold uppercase tracking-widest text-primary-foreground shadow-red hover:brightness-110 sm:w-auto sm:text-base">
-                <a href="#prueba">Reservar clase de prueba <ArrowRight className="ml-1 h-5 w-5" /></a>
+                <a href="#actividades">Ver actividades <ArrowRight className="ml-1 h-5 w-5" /></a>
               </Button>
               <Button asChild size="lg" variant="outline" className="h-14 w-full border-foreground/30 bg-transparent px-8 text-sm font-bold uppercase tracking-widest hover:bg-foreground/10 sm:w-auto sm:text-base">
-                <a href="#historia">Conocé el box</a>
+                <a href="#contacto">Contactanos</a>
               </Button>
             </div>
           </div>
