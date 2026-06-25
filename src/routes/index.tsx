@@ -237,39 +237,63 @@ function Home() {
         <div className="mx-auto max-w-7xl px-5 sm:px-6">
           <div className="mb-12 flex flex-col gap-4 sm:mb-14 md:flex-row md:items-end md:justify-between md:gap-6">
             <div>
-              <div className="mb-3 text-xs uppercase tracking-[0.3em] text-primary">La experiencia</div>
-              <h2 className="font-display text-4xl leading-none sm:text-6xl">Cómo se entrena<br />en el box</h2>
+              <div className="mb-3 text-xs uppercase tracking-[0.3em] text-primary">Actividades</div>
+              <h2 className="font-display text-4xl leading-none sm:text-6xl">Boxeo y fuerza,<br />el corazón del box</h2>
             </div>
             <p className="max-w-sm text-muted-foreground">
-              Cuatro disciplinas, una misma metodología: planificación, técnica y trabajo sostenido. Elegí por dónde empezar.
+              El boxeo es nuestra disciplina principal y el gimnasio nuestro segundo pilar. Funcional y Full Pass complementan la experiencia.
             </p>
           </div>
-          <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
-            {ACTIVIDADES.map((a, i) => (
+
+          {/* Principales: Boxeo + Gimnasio (grandes) */}
+          <div className="grid gap-6 lg:grid-cols-2">
+            {ACTIVIDADES_PRINCIPALES.map((a, i) => (
               <Card
                 key={a.name}
                 className="group relative overflow-hidden border-border bg-card p-0 transition hover:-translate-y-1 hover:border-primary/60 hover:shadow-red animate-slide-up"
                 style={{ animationDelay: `${i * 100}ms` }}
               >
-                <div className="relative aspect-[4/5] overflow-hidden">
+                <div className="relative aspect-[16/10] overflow-hidden">
                   <img src={a.img} alt={a.name} loading="lazy" className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-110" />
-                  <div className="absolute inset-0 bg-gradient-to-t from-card via-card/60 to-transparent" />
-                  <div className="absolute bottom-0 p-5 sm:p-6">
-                    <h3 className="font-display text-2xl tracking-wide sm:text-3xl">{a.name.toUpperCase()}</h3>
+                  <div className="absolute inset-0 bg-gradient-to-t from-card via-card/40 to-transparent" />
+                  <div className="absolute left-5 top-5 inline-flex items-center gap-2 rounded-full border border-primary/40 bg-background/60 px-3 py-1 text-[10px] uppercase tracking-[0.25em] text-primary backdrop-blur">
+                    Principal
+                  </div>
+                  <div className="absolute bottom-0 p-6 sm:p-8">
+                    <div className="mb-2 text-4xl">{a.emoji}</div>
+                    <h3 className="font-display text-4xl tracking-wide sm:text-6xl">{a.name.toUpperCase()}</h3>
                   </div>
                 </div>
-                <div className="p-5 sm:p-6">
-                  <p className="text-sm text-muted-foreground">{a.desc}</p>
-                  <ul className="my-5 space-y-2">
+                <div className="p-6 sm:p-8">
+                  <p className="text-base text-muted-foreground">{a.desc}</p>
+                  <ul className="my-6 grid gap-2 sm:grid-cols-2">
                     {a.benefits.map((b) => (
                       <li key={b} className="flex items-start gap-2 text-sm">
                         <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" /> {b}
                       </li>
                     ))}
                   </ul>
-                  <Button variant="ghost" className="-mx-2 text-primary hover:bg-primary/10 hover:text-primary">
-                    Más información <ArrowRight className="ml-1 h-4 w-4" />
-                  </Button>
+                </div>
+              </Card>
+            ))}
+          </div>
+
+          {/* Complementarias: Funcional + Full Pass (pequeñas) */}
+          <div className="mt-6 grid gap-6 sm:grid-cols-2">
+            {ACTIVIDADES_COMPLEMENTARIAS.map((a, i) => (
+              <Card
+                key={a.name}
+                className="group relative flex items-stretch overflow-hidden border-border bg-card p-0 transition hover:-translate-y-1 hover:border-primary/60 hover:shadow-red animate-slide-up"
+                style={{ animationDelay: `${i * 100}ms` }}
+              >
+                <div className="relative w-32 shrink-0 overflow-hidden sm:w-44">
+                  <img src={a.img} alt={a.name} loading="lazy" className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-110" />
+                  <div className="absolute inset-0 bg-gradient-to-r from-transparent to-card/70" />
+                </div>
+                <div className="flex-1 p-5 sm:p-6">
+                  <div className="mb-1 text-2xl">{a.emoji}</div>
+                  <h3 className="font-display text-2xl tracking-wide sm:text-3xl">{a.name}</h3>
+                  <p className="mt-2 text-sm text-muted-foreground">{a.desc}</p>
                 </div>
               </Card>
             ))}
