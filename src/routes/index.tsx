@@ -56,25 +56,27 @@ const INSTALACIONES = [
 
 const ACTIVIDADES_PRINCIPALES = [
   {
-    name: "Boxeo", emoji: "🥊", img: boxeoImg.url,
-    desc: "Nuestra disciplina madre. Técnica, footwork, combinaciones y sparring supervisado, en grupos por nivel y con coaches con ring.",
-    benefits: ["Iniciación, intermedio y avanzado", "Sparring supervisado", "Coaches con trayectoria competitiva"],
+    name: "Boxeo", emoji: "🥊", icon: Swords,
+    tagline: "Actividad principal",
+    desc: "Entrenamiento técnico, físico y deportivo para todos los niveles. Footwork, combinaciones, sparring supervisado y planes de carga adaptados a cada atleta.",
+    points: ["Iniciación, intermedio y avanzado", "Sparring supervisado", "Coaches con trayectoria en el ring"],
   },
   {
-    name: "Gimnasio", emoji: "🏋️", img: pesasImg.url,
-    desc: "Sala completa para trabajar fuerza y composición corporal con planificación mensual y seguimiento real de cargas.",
-    benefits: ["Rutinas armadas por coach", "Revisión cada 4 semanas", "Apoyo permanente en técnica"],
+    name: "Gimnasio", emoji: "🏋️", icon: Dumbbell,
+    tagline: "Segundo pilar",
+    desc: "Musculación, fuerza y acondicionamiento físico en una sala completa, con planificación mensual y seguimiento real de cargas.",
+    points: ["Rutinas armadas por coach", "Revisión cada 4 semanas", "Sala con peso libre y máquinas"],
   },
 ];
 
 const ACTIVIDADES_COMPLEMENTARIAS = [
   {
-    name: "Funcional", emoji: "🔥", img: funcionalImg.url,
-    desc: "Clases de 50 minutos con bloque de fuerza, metabólico y movilidad. Cupos reducidos, tres niveles de carga.",
+    name: "Funcional", emoji: "🔥", icon: Flame,
+    desc: "Entrenamientos dinámicos orientados al rendimiento físico general. Bloques de fuerza, metabólico y movilidad en 50 minutos.",
   },
   {
-    name: "Full Pass", emoji: "⭐", img: equipoImg.url,
-    desc: "Acceso total: boxeo, gimnasio y funcional sin límites. La forma completa de vivir el box.",
+    name: "Full Pass", emoji: "⭐", icon: Crown,
+    desc: "Acceso completo a todas las actividades del box. La forma integral de entrenar con nosotros.",
   },
 ];
 
