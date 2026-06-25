@@ -48,33 +48,33 @@ const STATS = [
 ];
 
 const INSTALACIONES = [
-  { name: "Ring central", desc: "Ring reglamentario de 5x5 m para sparring controlado y trabajo técnico.", img: ringImg.url, icon: Target },
-  { name: "Sala de musculación", desc: "Peso libre, racks olímpicos y máquinas seleccionadas pieza por pieza.", img: pesasImg.url, icon: Dumbbell },
-  { name: "Zona funcional", desc: "Pista de 20 m, kettlebells, sleds y rig para clases grupales.", img: funcionalImg.url, icon: Zap },
-  { name: "Bolsas y peras", desc: "12 bolsas de distintos pesos, peras locas y de velocidad.", img: equipoImg.url, icon: Award },
-  { name: "Vestuarios", desc: "Vestuarios separados, duchas calientes y lockers con llave.", img: gimnasioImg.url, icon: ShowerHead },
+  { name: "Ring Profesional", desc: "Ring reglamentario de 5x5 m para sparring controlado y trabajo técnico.", img: ringImg.url, icon: Target },
+  { name: "Sala de Musculación", desc: "Peso libre, racks olímpicos y máquinas seleccionadas pieza por pieza.", img: pesasImg.url, icon: Dumbbell },
+  { name: "Área Funcional", desc: "Pista de 20 m, kettlebells, sleds y rig para clases grupales.", img: funcionalImg.url, icon: Zap },
+  { name: "Vestuarios y Comodidades", desc: "Vestuarios separados, duchas calientes y lockers con llave.", img: gimnasioImg.url, icon: ShowerHead },
 ];
 
-const ACTIVIDADES = [
+const ACTIVIDADES_PRINCIPALES = [
   {
-    name: "Boxeo", img: boxeoImg.url,
-    desc: "Desde la primera guardia hasta el sparring. Técnica, footwork y combinaciones, en grupos por nivel.",
-    benefits: ["Iniciación, intermedio y avanzado", "Sparring supervisado", "Coaches con paso por competencia"],
+    name: "Boxeo", emoji: "🥊", img: boxeoImg.url,
+    desc: "Nuestra disciplina madre. Técnica, footwork, combinaciones y sparring supervisado, en grupos por nivel y con coaches con ring.",
+    benefits: ["Iniciación, intermedio y avanzado", "Sparring supervisado", "Coaches con trayectoria competitiva"],
   },
   {
-    name: "Musculación", img: pesasImg.url,
-    desc: "Sala equipada para trabajar fuerza y composición corporal con planificación mensual.",
-    benefits: ["Rutinas armadas por coach", "Revisión cada 4 semanas", "Apoyo en técnica y carga"],
+    name: "Gimnasio", emoji: "🏋️", img: pesasImg.url,
+    desc: "Sala completa para trabajar fuerza y composición corporal con planificación mensual y seguimiento real de cargas.",
+    benefits: ["Rutinas armadas por coach", "Revisión cada 4 semanas", "Apoyo permanente en técnica"],
+  },
+];
+
+const ACTIVIDADES_COMPLEMENTARIAS = [
+  {
+    name: "Funcional", emoji: "🔥", img: funcionalImg.url,
+    desc: "Clases de 50 minutos con bloque de fuerza, metabólico y movilidad. Cupos reducidos, tres niveles de carga.",
   },
   {
-    name: "Funcional", img: funcionalImg.url,
-    desc: "Clases de 50 minutos con bloque de fuerza, metabólico y movilidad. Cupos reducidos.",
-    benefits: ["Hasta 12 personas por clase", "Tres niveles de carga", "Movilidad y core en cada sesión"],
-  },
-  {
-    name: "Personalizado", img: personalizadoImg.url,
-    desc: "Uno a uno con tu coach. Para quien quiere objetivos claros y seguimiento semanal.",
-    benefits: ["Diagnóstico inicial", "Plan mensual a medida", "Pauta nutricional incluida"],
+    name: "Full Pass", emoji: "⭐", img: equipoImg.url,
+    desc: "Acceso total: boxeo, gimnasio y funcional sin límites. La forma completa de vivir el box.",
   },
 ];
 
