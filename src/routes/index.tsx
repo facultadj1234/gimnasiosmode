@@ -48,33 +48,33 @@ const STATS = [
 ];
 
 const INSTALACIONES = [
-  { name: "Ring central", desc: "Ring reglamentario de 5x5 m para sparring controlado y trabajo técnico.", img: ringImg.url, icon: Target },
-  { name: "Sala de musculación", desc: "Peso libre, racks olímpicos y máquinas seleccionadas pieza por pieza.", img: pesasImg.url, icon: Dumbbell },
-  { name: "Zona funcional", desc: "Pista de 20 m, kettlebells, sleds y rig para clases grupales.", img: funcionalImg.url, icon: Zap },
-  { name: "Bolsas y peras", desc: "12 bolsas de distintos pesos, peras locas y de velocidad.", img: equipoImg.url, icon: Award },
-  { name: "Vestuarios", desc: "Vestuarios separados, duchas calientes y lockers con llave.", img: gimnasioImg.url, icon: ShowerHead },
+  { name: "Ring Profesional", desc: "Ring reglamentario de 5x5 m para sparring controlado y trabajo técnico.", img: ringImg.url, icon: Target },
+  { name: "Sala de Musculación", desc: "Peso libre, racks olímpicos y máquinas seleccionadas pieza por pieza.", img: pesasImg.url, icon: Dumbbell },
+  { name: "Área Funcional", desc: "Pista de 20 m, kettlebells, sleds y rig para clases grupales.", img: funcionalImg.url, icon: Zap },
+  { name: "Vestuarios y Comodidades", desc: "Vestuarios separados, duchas calientes y lockers con llave.", img: gimnasioImg.url, icon: ShowerHead },
 ];
 
-const ACTIVIDADES = [
+const ACTIVIDADES_PRINCIPALES = [
   {
-    name: "Boxeo", img: boxeoImg.url,
-    desc: "Desde la primera guardia hasta el sparring. Técnica, footwork y combinaciones, en grupos por nivel.",
-    benefits: ["Iniciación, intermedio y avanzado", "Sparring supervisado", "Coaches con paso por competencia"],
+    name: "Boxeo", emoji: "🥊", img: boxeoImg.url,
+    desc: "Nuestra disciplina madre. Técnica, footwork, combinaciones y sparring supervisado, en grupos por nivel y con coaches con ring.",
+    benefits: ["Iniciación, intermedio y avanzado", "Sparring supervisado", "Coaches con trayectoria competitiva"],
   },
   {
-    name: "Musculación", img: pesasImg.url,
-    desc: "Sala equipada para trabajar fuerza y composición corporal con planificación mensual.",
-    benefits: ["Rutinas armadas por coach", "Revisión cada 4 semanas", "Apoyo en técnica y carga"],
+    name: "Gimnasio", emoji: "🏋️", img: pesasImg.url,
+    desc: "Sala completa para trabajar fuerza y composición corporal con planificación mensual y seguimiento real de cargas.",
+    benefits: ["Rutinas armadas por coach", "Revisión cada 4 semanas", "Apoyo permanente en técnica"],
+  },
+];
+
+const ACTIVIDADES_COMPLEMENTARIAS = [
+  {
+    name: "Funcional", emoji: "🔥", img: funcionalImg.url,
+    desc: "Clases de 50 minutos con bloque de fuerza, metabólico y movilidad. Cupos reducidos, tres niveles de carga.",
   },
   {
-    name: "Funcional", img: funcionalImg.url,
-    desc: "Clases de 50 minutos con bloque de fuerza, metabólico y movilidad. Cupos reducidos.",
-    benefits: ["Hasta 12 personas por clase", "Tres niveles de carga", "Movilidad y core en cada sesión"],
-  },
-  {
-    name: "Personalizado", img: personalizadoImg.url,
-    desc: "Uno a uno con tu coach. Para quien quiere objetivos claros y seguimiento semanal.",
-    benefits: ["Diagnóstico inicial", "Plan mensual a medida", "Pauta nutricional incluida"],
+    name: "Full Pass", emoji: "⭐", img: equipoImg.url,
+    desc: "Acceso total: boxeo, gimnasio y funcional sin límites. La forma completa de vivir el box.",
   },
 ];
 
@@ -112,14 +112,14 @@ function Home() {
               <span className="text-primary">BOX</span>
             </h1>
             <p className="mt-5 max-w-xl text-base text-muted-foreground sm:mt-6 sm:text-xl">
-              Casa de <span className="text-foreground">boxeo, fuerza y comunidad</span> en el corazón de Mendoza. Entrenamiento serio, guiado por coaches con ring.
+              Un espacio donde el <span className="text-foreground">boxeo</span> y la <span className="text-foreground">preparación física</span> se combinan para crear una comunidad comprometida con el entrenamiento, el esfuerzo y la mejora constante.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:mt-10 sm:flex-row sm:flex-wrap sm:gap-4">
               <Button asChild size="lg" className="h-14 w-full bg-gradient-red px-8 text-sm font-bold uppercase tracking-widest text-primary-foreground shadow-red hover:brightness-110 sm:w-auto sm:text-base">
-                <a href="#prueba">Reservar clase de prueba <ArrowRight className="ml-1 h-5 w-5" /></a>
+                <a href="#actividades">Ver actividades <ArrowRight className="ml-1 h-5 w-5" /></a>
               </Button>
               <Button asChild size="lg" variant="outline" className="h-14 w-full border-foreground/30 bg-transparent px-8 text-sm font-bold uppercase tracking-widest hover:bg-foreground/10 sm:w-auto sm:text-base">
-                <a href="#historia">Conocé el box</a>
+                <a href="#contacto">Contactanos</a>
               </Button>
             </div>
           </div>
@@ -205,13 +205,11 @@ function Home() {
             </p>
           </div>
 
-          <div className="grid auto-rows-[240px] gap-4 sm:auto-rows-[280px] md:grid-cols-3 md:grid-rows-2">
+          <div className="grid auto-rows-[260px] gap-4 sm:auto-rows-[320px] md:grid-cols-2">
             {INSTALACIONES.map((it, i) => (
               <div
                 key={it.name}
-                className={`group relative overflow-hidden rounded-2xl border border-border bg-card animate-slide-up ${
-                  i === 0 ? "md:col-span-2 md:row-span-2" : ""
-                }`}
+                className="group relative overflow-hidden rounded-2xl border border-border bg-card animate-slide-up"
                 style={{ animationDelay: `${i * 90}ms` }}
               >
                 <img src={it.img} alt={it.name} loading="lazy" className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-110" />
@@ -220,7 +218,7 @@ function Home() {
                   <div className="mb-3 inline-flex h-10 w-10 items-center justify-center rounded-lg bg-primary/20 text-primary backdrop-blur transition group-hover:bg-primary group-hover:text-primary-foreground">
                     <it.icon className="h-5 w-5" />
                   </div>
-                  <h3 className={`font-display tracking-wide ${i === 0 ? "text-3xl sm:text-5xl" : "text-xl sm:text-2xl"}`}>
+                  <h3 className="font-display text-2xl tracking-wide sm:text-3xl">
                     {it.name}
                   </h3>
                   <p className="mt-2 max-w-md text-xs text-muted-foreground sm:text-sm">{it.desc}</p>
@@ -237,39 +235,63 @@ function Home() {
         <div className="mx-auto max-w-7xl px-5 sm:px-6">
           <div className="mb-12 flex flex-col gap-4 sm:mb-14 md:flex-row md:items-end md:justify-between md:gap-6">
             <div>
-              <div className="mb-3 text-xs uppercase tracking-[0.3em] text-primary">La experiencia</div>
-              <h2 className="font-display text-4xl leading-none sm:text-6xl">Cómo se entrena<br />en el box</h2>
+              <div className="mb-3 text-xs uppercase tracking-[0.3em] text-primary">Actividades</div>
+              <h2 className="font-display text-4xl leading-none sm:text-6xl">Boxeo y fuerza,<br />el corazón del box</h2>
             </div>
             <p className="max-w-sm text-muted-foreground">
-              Cuatro disciplinas, una misma metodología: planificación, técnica y trabajo sostenido. Elegí por dónde empezar.
+              El boxeo es nuestra disciplina principal y el gimnasio nuestro segundo pilar. Funcional y Full Pass complementan la experiencia.
             </p>
           </div>
-          <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
-            {ACTIVIDADES.map((a, i) => (
+
+          {/* Principales: Boxeo + Gimnasio (grandes) */}
+          <div className="grid gap-6 lg:grid-cols-2">
+            {ACTIVIDADES_PRINCIPALES.map((a, i) => (
               <Card
                 key={a.name}
                 className="group relative overflow-hidden border-border bg-card p-0 transition hover:-translate-y-1 hover:border-primary/60 hover:shadow-red animate-slide-up"
                 style={{ animationDelay: `${i * 100}ms` }}
               >
-                <div className="relative aspect-[4/5] overflow-hidden">
+                <div className="relative aspect-[16/10] overflow-hidden">
                   <img src={a.img} alt={a.name} loading="lazy" className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-110" />
-                  <div className="absolute inset-0 bg-gradient-to-t from-card via-card/60 to-transparent" />
-                  <div className="absolute bottom-0 p-5 sm:p-6">
-                    <h3 className="font-display text-2xl tracking-wide sm:text-3xl">{a.name.toUpperCase()}</h3>
+                  <div className="absolute inset-0 bg-gradient-to-t from-card via-card/40 to-transparent" />
+                  <div className="absolute left-5 top-5 inline-flex items-center gap-2 rounded-full border border-primary/40 bg-background/60 px-3 py-1 text-[10px] uppercase tracking-[0.25em] text-primary backdrop-blur">
+                    Principal
+                  </div>
+                  <div className="absolute bottom-0 p-6 sm:p-8">
+                    <div className="mb-2 text-4xl">{a.emoji}</div>
+                    <h3 className="font-display text-4xl tracking-wide sm:text-6xl">{a.name.toUpperCase()}</h3>
                   </div>
                 </div>
-                <div className="p-5 sm:p-6">
-                  <p className="text-sm text-muted-foreground">{a.desc}</p>
-                  <ul className="my-5 space-y-2">
+                <div className="p-6 sm:p-8">
+                  <p className="text-base text-muted-foreground">{a.desc}</p>
+                  <ul className="my-6 grid gap-2 sm:grid-cols-2">
                     {a.benefits.map((b) => (
                       <li key={b} className="flex items-start gap-2 text-sm">
                         <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" /> {b}
                       </li>
                     ))}
                   </ul>
-                  <Button variant="ghost" className="-mx-2 text-primary hover:bg-primary/10 hover:text-primary">
-                    Más información <ArrowRight className="ml-1 h-4 w-4" />
-                  </Button>
+                </div>
+              </Card>
+            ))}
+          </div>
+
+          {/* Complementarias: Funcional + Full Pass (pequeñas) */}
+          <div className="mt-6 grid gap-6 sm:grid-cols-2">
+            {ACTIVIDADES_COMPLEMENTARIAS.map((a, i) => (
+              <Card
+                key={a.name}
+                className="group relative flex items-stretch overflow-hidden border-border bg-card p-0 transition hover:-translate-y-1 hover:border-primary/60 hover:shadow-red animate-slide-up"
+                style={{ animationDelay: `${i * 100}ms` }}
+              >
+                <div className="relative w-32 shrink-0 overflow-hidden sm:w-44">
+                  <img src={a.img} alt={a.name} loading="lazy" className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-110" />
+                  <div className="absolute inset-0 bg-gradient-to-r from-transparent to-card/70" />
+                </div>
+                <div className="flex-1 p-5 sm:p-6">
+                  <div className="mb-1 text-2xl">{a.emoji}</div>
+                  <h3 className="font-display text-2xl tracking-wide sm:text-3xl">{a.name}</h3>
+                  <p className="mt-2 text-sm text-muted-foreground">{a.desc}</p>
                 </div>
               </Card>
             ))}
