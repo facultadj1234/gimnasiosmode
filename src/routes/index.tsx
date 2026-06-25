@@ -205,13 +205,11 @@ function Home() {
             </p>
           </div>
 
-          <div className="grid auto-rows-[240px] gap-4 sm:auto-rows-[280px] md:grid-cols-3 md:grid-rows-2">
+          <div className="grid auto-rows-[260px] gap-4 sm:auto-rows-[320px] md:grid-cols-2">
             {INSTALACIONES.map((it, i) => (
               <div
                 key={it.name}
-                className={`group relative overflow-hidden rounded-2xl border border-border bg-card animate-slide-up ${
-                  i === 0 ? "md:col-span-2 md:row-span-2" : ""
-                }`}
+                className="group relative overflow-hidden rounded-2xl border border-border bg-card animate-slide-up"
                 style={{ animationDelay: `${i * 90}ms` }}
               >
                 <img src={it.img} alt={it.name} loading="lazy" className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-110" />
