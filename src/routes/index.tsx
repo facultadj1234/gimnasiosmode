@@ -1,5 +1,7 @@
 import type * as React from "react";
+import { useRef, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
+import { Dialog, DialogContent } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -8,7 +10,7 @@ import { SiteNav } from "@/components/site-nav";
 import { SiteFooter } from "@/components/site-footer";
 import {
   ArrowRight, Award, Calendar, Check, Clock, Crown, Dumbbell, Flame, MapPin,
-  MessageCircle, Navigation, Send, Shield, ShowerHead, Sparkles, Target, Trophy, Users, Zap,
+  ChevronLeft, ChevronRight, MessageCircle, Navigation, Send, Shield, ShowerHead, Sparkles, Target, Trophy, Users, Zap,
 } from "lucide-react";
 
 import heroTurco from "@/assets/hero-turco.png.asset.json";
@@ -94,7 +96,121 @@ const PLANES = [
   { name: "Plan Full Pass", price: "$53.000", featured: true, features: ["Acceso TOTAL al gimnasio", "Boxeo + Gym + Funcional", "Entrenador personal mensual", "Plan nutricional", "Invitados gratis x2 al mes"] },
 ];
 
-const GALERIA = [equipoImg.url, ringImg.url, funcionalImg.url, pesasImg.url, boxeoImg.url, gimnasioImg.url];
+const GALERIA: { src: string; alt: string }[] = [
+  { src: equipoImg.url, alt: "Equipo entrenando en Pandolfino Box" },
+  { src: ringImg.url, alt: "Ring profesional del box" },
+  { src: funcionalImg.url, alt: "Clase de funcional en acción" },
+  { src: pesasImg.url, alt: "Sala de musculación con peso libre" },
+  { src: boxeoImg.url, alt: "Entrenamiento de boxeo técnico" },
+  { src: gimnasioImg.url, alt: "Área de gimnasio del box" },
+];
+
+function GaleriaCarousel() {
+  const trackRef = useRef<HTMLDivElement>(null);
+  const [open, setOpen] = useState<number | null>(null);
+
+  const scrollBy = (dir: 1 | -1) => {
+    const el = trackRef.current;
+    if (!el) return;
+    const card = el.querySelector<HTMLElement>("[data-gallery-item]");
+    const step = card ? card.offsetWidth + 16 : el.clientWidth * 0.6;
+    el.scrollBy({ left: step * dir, behavior: "smooth" });
+  };
+
+  return (
+    <>
+      <div className="relative">
+        <div
+          ref={trackRef}
+          className="flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth pb-4 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        >
+          {GALERIA.map((item, i) => (
+            <button
+              key={i}
+              type="button"
+              data-gallery-item
+              onClick={() => setOpen(i)}
+              className="group relative aspect-[4/5] w-[78%] shrink-0 snap-start overflow-hidden rounded-2xl border border-border bg-card transition duration-300 hover:border-primary/60 hover:shadow-red focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary sm:w-[46%] md:w-[31%] lg:w-[23%] xl:w-[19%]"
+            >
+              <img
+                src={item.src}
+                alt={item.alt}
+                loading="lazy"
+                className="h-full w-full object-cover transition duration-700 ease-out will-change-transform group-hover:scale-110"
+              />
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-background/85 via-background/10 to-transparent opacity-70 transition group-hover:opacity-90" />
+              <div className="absolute inset-x-0 bottom-0 flex items-end justify-between p-4">
+                <span className="text-left text-xs uppercase tracking-[0.25em] text-foreground/90">{item.alt}</span>
+                <span className="ml-2 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-primary/40 bg-background/60 text-primary opacity-0 backdrop-blur transition group-hover:opacity-100">
+                  <Sparkles className="h-4 w-4" />
+                </span>
+              </div>
+            </button>
+          ))}
+        </div>
+
+        <div className="pointer-events-none absolute inset-y-0 left-0 hidden w-16 bg-gradient-to-r from-card/80 to-transparent sm:block" />
+        <div className="pointer-events-none absolute inset-y-0 right-0 hidden w-16 bg-gradient-to-l from-card/80 to-transparent sm:block" />
+
+        <div className="mt-6 flex items-center justify-end gap-3">
+          <button
+            type="button"
+            onClick={() => scrollBy(-1)}
+            aria-label="Anterior"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-border bg-background text-foreground transition hover:border-primary/60 hover:bg-primary hover:text-primary-foreground"
+          >
+            <ChevronLeft className="h-5 w-5" />
+          </button>
+          <button
+            type="button"
+            onClick={() => scrollBy(1)}
+            aria-label="Siguiente"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-border bg-background text-foreground transition hover:border-primary/60 hover:bg-primary hover:text-primary-foreground"
+          >
+            <ChevronRight className="h-5 w-5" />
+          </button>
+        </div>
+      </div>
+
+      <Dialog open={open !== null} onOpenChange={(v) => !v && setOpen(null)}>
+        <DialogContent className="max-w-5xl border-border bg-background p-0 sm:rounded-2xl">
+          {open !== null && (
+            <div className="relative">
+              <img
+                src={GALERIA[open].src}
+                alt={GALERIA[open].alt}
+                className="max-h-[85vh] w-full rounded-2xl object-contain"
+              />
+              <div className="absolute inset-x-0 bottom-0 flex items-center justify-between rounded-b-2xl bg-gradient-to-t from-background/90 to-transparent p-5">
+                <span className="text-sm uppercase tracking-[0.25em] text-foreground/90">{GALERIA[open].alt}</span>
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    aria-label="Anterior"
+                    onClick={() => setOpen((v) => (v === null ? v : (v - 1 + GALERIA.length) % GALERIA.length))}
+                    className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-border bg-background/70 text-foreground backdrop-blur transition hover:border-primary/60 hover:bg-primary hover:text-primary-foreground"
+                  >
+                    <ChevronLeft className="h-5 w-5" />
+                  </button>
+                  <button
+                    type="button"
+                    aria-label="Siguiente"
+                    onClick={() => setOpen((v) => (v === null ? v : (v + 1) % GALERIA.length))}
+                    className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-border bg-background/70 text-foreground backdrop-blur transition hover:border-primary/60 hover:bg-primary hover:text-primary-foreground"
+                  >
+                    <ChevronRight className="h-5 w-5" />
+                  </button>
+                </div>
+              </div>
+            </div>
+          )}
+        </DialogContent>
+      </Dialog>
+    </>
+  );
+}
+
+
 
 function Home() {
   return (
@@ -318,19 +434,18 @@ function Home() {
       {/* GALERÍA */}
       <section id="galeria" className="border-y border-border bg-card/40 py-20 sm:py-32">
         <div className="mx-auto max-w-7xl px-5 sm:px-6">
-          <div className="mb-10 sm:mb-12">
-            <div className="mb-3 text-xs uppercase tracking-[0.3em] text-primary">Galería</div>
-            <h2 className="font-display text-4xl leading-none sm:text-6xl">El box por dentro</h2>
+          <div className="mb-10 flex flex-col gap-4 sm:mb-12 md:flex-row md:items-end md:justify-between">
+            <div>
+              <div className="mb-3 text-xs uppercase tracking-[0.3em] text-primary">Galería</div>
+              <h2 className="font-display text-4xl leading-none sm:text-6xl">El box por dentro</h2>
+            </div>
+            <p className="max-w-sm text-sm text-muted-foreground">
+              Deslizá para recorrer el box. Tocá una imagen para verla en grande.
+            </p>
           </div>
-          <div className="grid auto-rows-[160px] grid-cols-2 gap-3 sm:auto-rows-[220px] md:grid-cols-4">
-            {GALERIA.map((src, i) => (
-              <div key={i} className={`group relative overflow-hidden rounded-xl ${i === 0 ? "col-span-2 row-span-2" : i === 3 ? "md:row-span-2" : ""}`}>
-                <img src={src} alt="" loading="lazy" className="h-full w-full object-cover transition duration-700 group-hover:scale-110" />
-                <div className="absolute inset-0 bg-gradient-to-t from-background/70 via-transparent to-transparent opacity-0 transition group-hover:opacity-100" />
-              </div>
-            ))}
-          </div>
+          <GaleriaCarousel />
         </div>
+
       </section>
 
       {/* CONTACTO */}
