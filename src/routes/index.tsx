@@ -54,29 +54,35 @@ const INSTALACIONES = [
   { name: "Vestuarios y Comodidades", desc: "Vestuarios separados, duchas calientes y lockers con llave.", img: gimnasioImg.url, icon: ShowerHead },
 ];
 
-const ACTIVIDADES_PRINCIPALES = [
+const BoxingGlove = (props: React.SVGProps<SVGSVGElement>) => (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.75} strokeLinecap="round" strokeLinejoin="round" {...props}>
+    <path d="M7 10c0-2.8 2.2-5 5-5h1a4 4 0 0 1 4 4v3a3 3 0 0 1-3 3H10a3 3 0 0 1-3-3z" />
+    <path d="M7 13v3a3 3 0 0 0 3 3h4a3 3 0 0 0 3-3" />
+    <path d="M9 19v2h6v-2" />
+    <path d="M17 9h.5a1.5 1.5 0 0 1 0 3H17" />
+  </svg>
+);
+
+const ACTIVIDADES = [
   {
-    name: "Boxeo", emoji: "🥊", icon: Swords,
-    tagline: "Actividad principal",
-    desc: "Entrenamiento técnico, físico y deportivo para todos los niveles. Footwork, combinaciones, sparring supervisado y planes de carga adaptados a cada atleta.",
+    name: "Boxeo", icon: BoxingGlove,
+    desc: "Entrenamiento técnico, físico y deportivo para todos los niveles. Footwork, combinaciones y sparring supervisado.",
     points: ["Iniciación, intermedio y avanzado", "Sparring supervisado", "Coaches con trayectoria en el ring"],
   },
   {
-    name: "Gimnasio", emoji: "🏋️", icon: Dumbbell,
-    tagline: "Segundo pilar",
-    desc: "Musculación, fuerza y acondicionamiento físico en una sala completa, con planificación mensual y seguimiento real de cargas.",
-    points: ["Rutinas armadas por coach", "Revisión cada 4 semanas", "Sala con peso libre y máquinas"],
-  },
-];
-
-const ACTIVIDADES_COMPLEMENTARIAS = [
-  {
-    name: "Funcional", emoji: "🔥", icon: Flame,
-    desc: "Entrenamientos dinámicos orientados al rendimiento físico general. Bloques de fuerza, metabólico y movilidad en 50 minutos.",
+    name: "Gimnasio", icon: Dumbbell,
+    desc: "Musculación, fuerza y acondicionamiento físico en una sala completa, con planificación mensual y seguimiento de cargas.",
+    points: ["Rutinas armadas por coach", "Revisión cada 4 semanas", "Peso libre y máquinas"],
   },
   {
-    name: "Full Pass", emoji: "⭐", icon: Crown,
+    name: "Funcional", icon: Flame,
+    desc: "Entrenamientos dinámicos orientados al rendimiento general. Fuerza, metabólico y movilidad en 50 minutos.",
+    points: ["Clases de 50 minutos", "Bloques de fuerza y metcon", "Movilidad al cierre"],
+  },
+  {
+    name: "Full Pass", icon: Crown,
     desc: "Acceso completo a todas las actividades del box. La forma integral de entrenar con nosotros.",
+    points: ["Boxeo + Gimnasio + Funcional", "Acceso sin restricciones", "Beneficios exclusivos"],
   },
 ];
 
