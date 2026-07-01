@@ -169,36 +169,26 @@ function Home() {
             </p>
           </div>
 
-          {/* Principales: Boxeo + Gimnasio */}
-          <div className="grid gap-6 lg:grid-cols-2">
-            {ACTIVIDADES_PRINCIPALES.map((a, i) => (
+          {/* Grid unificado */}
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {ACTIVIDADES.map((a, i) => (
               <Card
                 key={a.name}
-                className="group relative overflow-hidden border-border bg-card p-8 transition hover:-translate-y-1 hover:border-primary/60 hover:shadow-red animate-slide-up sm:p-10"
-                style={{ animationDelay: `${i * 100}ms` }}
+                className="group relative flex h-full flex-col overflow-hidden border-border bg-card p-8 transition duration-300 hover:-translate-y-1 hover:border-primary/60 hover:shadow-red animate-slide-up"
+                style={{ animationDelay: `${i * 80}ms` }}
               >
-                {/* fondo decorativo */}
-                <div className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-primary/15 blur-3xl transition group-hover:bg-primary/25" />
-                <div className="pointer-events-none absolute -left-20 -bottom-20 h-56 w-56 rounded-full bg-primary/5 blur-3xl" />
                 <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary/60 to-transparent opacity-0 transition group-hover:opacity-100" />
+                <div className="pointer-events-none absolute -right-16 -top-16 h-40 w-40 rounded-full bg-primary/10 blur-3xl opacity-0 transition group-hover:opacity-100" />
 
-                <div className="relative">
-                  <div className="mb-6 flex items-start justify-between gap-4">
-                    <div className="inline-flex h-16 w-16 items-center justify-center rounded-2xl border border-primary/40 bg-primary/10 text-primary shadow-red transition group-hover:scale-110 group-hover:bg-primary group-hover:text-primary-foreground sm:h-20 sm:w-20">
-                      <a.icon className="h-8 w-8 sm:h-10 sm:w-10" strokeWidth={1.75} />
-                    </div>
-                    <div className="inline-flex items-center gap-2 rounded-full border border-primary/40 bg-primary/10 px-3 py-1 text-[10px] uppercase tracking-[0.25em] text-primary">
-                      <Flame className="h-3 w-3" /> {a.tagline}
-                    </div>
+                <div className="relative flex flex-1 flex-col">
+                  <div className="mb-6 inline-flex h-16 w-16 items-center justify-center rounded-2xl border border-primary/40 bg-primary/10 text-primary transition group-hover:bg-primary group-hover:text-primary-foreground">
+                    <a.icon className="h-8 w-8" strokeWidth={1.75} />
                   </div>
 
-                  <h3 className="font-display text-4xl leading-none tracking-wide sm:text-6xl">
-                    <span aria-hidden className="mr-2 align-middle text-3xl sm:text-4xl">{a.emoji}</span>
-                    {a.name.toUpperCase()}
-                  </h3>
-                  <p className="mt-5 text-base text-muted-foreground">{a.desc}</p>
+                  <h3 className="font-display text-3xl leading-none tracking-wide">{a.name.toUpperCase()}</h3>
+                  <p className="mt-4 text-sm text-muted-foreground">{a.desc}</p>
 
-                  <ul className="mt-7 grid gap-2 sm:grid-cols-2">
+                  <ul className="mt-6 flex flex-1 flex-col gap-2">
                     {a.points.map((b) => (
                       <li key={b} className="flex items-start gap-2 text-sm">
                         <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" /> {b}
@@ -209,34 +199,9 @@ function Home() {
               </Card>
             ))}
           </div>
-
-          {/* Complementarias: Funcional + Full Pass */}
-          <div className="mt-6 grid gap-6 sm:grid-cols-2">
-            {ACTIVIDADES_COMPLEMENTARIAS.map((a, i) => (
-              <Card
-                key={a.name}
-                className="group relative overflow-hidden border-border bg-card/60 p-6 transition hover:-translate-y-1 hover:border-primary/50 hover:bg-card animate-slide-up"
-                style={{ animationDelay: `${i * 100}ms` }}
-              >
-                <div className="pointer-events-none absolute inset-y-0 left-0 w-1 bg-gradient-to-b from-primary/0 via-primary/60 to-primary/0 opacity-0 transition group-hover:opacity-100" />
-                <div className="flex items-start gap-4">
-                  <div className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-border bg-background text-primary transition group-hover:border-primary/60 group-hover:scale-110">
-                    <a.icon className="h-6 w-6" strokeWidth={1.75} />
-                  </div>
-                  <div className="min-w-0">
-                    <div className="flex items-baseline gap-2">
-                      <span aria-hidden className="text-xl">{a.emoji}</span>
-                      <h3 className="font-display text-2xl tracking-wide sm:text-3xl">{a.name}</h3>
-                    </div>
-                    <p className="mt-2 text-sm text-muted-foreground">{a.desc}</p>
-                    <div className="mt-3 text-[10px] uppercase tracking-[0.25em] text-muted-foreground/80">Complementaria</div>
-                  </div>
-                </div>
-              </Card>
-            ))}
-          </div>
         </div>
       </section>
+
 
       {/* INSTALACIONES */}
       <section id="instalaciones" className="relative border-y border-border bg-card/40 py-20 sm:py-32">
