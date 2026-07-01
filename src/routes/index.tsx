@@ -434,19 +434,18 @@ function Home() {
       {/* GALERÍA */}
       <section id="galeria" className="border-y border-border bg-card/40 py-20 sm:py-32">
         <div className="mx-auto max-w-7xl px-5 sm:px-6">
-          <div className="mb-10 sm:mb-12">
-            <div className="mb-3 text-xs uppercase tracking-[0.3em] text-primary">Galería</div>
-            <h2 className="font-display text-4xl leading-none sm:text-6xl">El box por dentro</h2>
+          <div className="mb-10 flex flex-col gap-4 sm:mb-12 md:flex-row md:items-end md:justify-between">
+            <div>
+              <div className="mb-3 text-xs uppercase tracking-[0.3em] text-primary">Galería</div>
+              <h2 className="font-display text-4xl leading-none sm:text-6xl">El box por dentro</h2>
+            </div>
+            <p className="max-w-sm text-sm text-muted-foreground">
+              Deslizá para recorrer el box. Tocá una imagen para verla en grande.
+            </p>
           </div>
-          <div className="grid auto-rows-[160px] grid-cols-2 gap-3 sm:auto-rows-[220px] md:grid-cols-4">
-            {GALERIA.map((src, i) => (
-              <div key={i} className={`group relative overflow-hidden rounded-xl ${i === 0 ? "col-span-2 row-span-2" : i === 3 ? "md:row-span-2" : ""}`}>
-                <img src={src} alt="" loading="lazy" className="h-full w-full object-cover transition duration-700 group-hover:scale-110" />
-                <div className="absolute inset-0 bg-gradient-to-t from-background/70 via-transparent to-transparent opacity-0 transition group-hover:opacity-100" />
-              </div>
-            ))}
-          </div>
+          <GaleriaCarousel />
         </div>
+
       </section>
 
       {/* CONTACTO */}
