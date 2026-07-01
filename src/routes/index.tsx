@@ -7,7 +7,7 @@ import { SiteNav } from "@/components/site-nav";
 import { SiteFooter } from "@/components/site-footer";
 import {
   ArrowRight, Award, Calendar, Check, Clock, Crown, Dumbbell, Flame, MapPin,
-  MessageCircle, Navigation, Send, Shield, ShowerHead, Sparkles, Swords, Target, Trophy, Users, Zap,
+  MessageCircle, Navigation, Send, Shield, ShowerHead, Sparkles, Target, Trophy, Users, Zap,
 } from "lucide-react";
 
 import heroTurco from "@/assets/hero-turco.png.asset.json";
