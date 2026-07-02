@@ -13,7 +13,7 @@ import {
   ChevronLeft, ChevronRight, MessageCircle, Navigation, Send, Shield, ShowerHead, Sparkles, Target, Trophy, Users, Zap,
 } from "lucide-react";
 
-import heroTurco from "@/assets/hero-turco.png.asset.json";
+import heroTurco from "@/assets/pandolfino-fachada.png.asset.json";
 import boxeoImg from "@/assets/boxeo.jpg.asset.json";
 import funcionalImg from "@/assets/funcional.jpg.asset.json";
 import pesasImg from "@/assets/pesas.jpg.asset.json";
