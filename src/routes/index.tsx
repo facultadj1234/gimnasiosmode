@@ -13,7 +13,7 @@ import {
   ChevronLeft, ChevronRight, MessageCircle, Navigation, Send, Shield, ShowerHead, Sparkles, Target, Trophy, Users, Zap,
 } from "lucide-react";
 
-import heroTurco from "@/assets/hero-turco.png.asset.json";
+import heroTurco from "@/assets/pandolfino-fachada.png.asset.json";
 import boxeoImg from "@/assets/boxeo.jpg.asset.json";
 import funcionalImg from "@/assets/funcional.jpg.asset.json";
 import pesasImg from "@/assets/pesas.jpg.asset.json";
@@ -130,18 +130,19 @@ function GaleriaCarousel() {
               type="button"
               data-gallery-item
               onClick={() => setOpen(i)}
-              className="group relative aspect-[4/5] w-[78%] shrink-0 snap-start overflow-hidden rounded-2xl border border-border bg-card transition duration-300 hover:border-primary/60 hover:shadow-red focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary sm:w-[46%] md:w-[31%] lg:w-[23%] xl:w-[19%]"
+              className="group relative aspect-[4/5] w-[82%] shrink-0 snap-start overflow-hidden rounded-2xl border border-border bg-card transition duration-300 hover:border-primary/60 hover:shadow-red focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary sm:w-[55%] md:w-[40%] lg:w-[30%] xl:w-[23%]"
             >
               <img
                 src={item.src}
                 alt={item.alt}
                 loading="lazy"
-                className="h-full w-full object-cover transition duration-700 ease-out will-change-transform group-hover:scale-110"
+                className="h-full w-full object-cover transition duration-[900ms] ease-out will-change-transform group-hover:scale-105"
               />
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-background/85 via-background/10 to-transparent opacity-70 transition group-hover:opacity-90" />
-              <div className="absolute inset-x-0 bottom-0 flex items-end justify-between p-4">
-                <span className="text-left text-xs uppercase tracking-[0.25em] text-foreground/90">{item.alt}</span>
-                <span className="ml-2 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-primary/40 bg-background/60 text-primary opacity-0 backdrop-blur transition group-hover:opacity-100">
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-background/90 via-background/20 to-transparent" />
+              <div className="pointer-events-none absolute inset-0 opacity-0 ring-1 ring-inset ring-primary/40 transition duration-300 group-hover:opacity-100" />
+              <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-5">
+                <span className="text-left text-[11px] font-medium uppercase tracking-[0.28em] text-foreground/95">{item.alt}</span>
+                <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-primary/50 bg-background/50 text-primary opacity-0 backdrop-blur transition duration-300 group-hover:opacity-100">
                   <Sparkles className="h-4 w-4" />
                 </span>
               </div>
@@ -221,8 +222,8 @@ function Home() {
       <section className="relative isolate overflow-hidden pt-16">
         <img
           src={heroTurco.url}
-          alt="Pandolfino Box — boxeador profesional"
-          className="absolute inset-0 -z-20 h-full w-full object-cover object-[70%_center] opacity-50 sm:object-center sm:opacity-60"
+          alt="Fachada de Pandolfino Box en Mendoza"
+          className="absolute inset-0 -z-20 h-full w-full object-cover object-center opacity-55 sm:opacity-65"
         />
         <div className="absolute inset-0 -z-10 bg-gradient-to-br from-background via-background/85 to-background/40" />
         <div className="absolute inset-0 -z-10 bg-gradient-to-t from-background via-transparent to-background/40 sm:hidden" />
@@ -431,21 +432,22 @@ function Home() {
         </div>
       </section>
 
-      {/* GALERÍA */}
+      {/* VIVÍ PANDOLFINO BOX */}
       <section id="galeria" className="border-y border-border bg-card/40 py-20 sm:py-32">
         <div className="mx-auto max-w-7xl px-5 sm:px-6">
-          <div className="mb-10 flex flex-col gap-4 sm:mb-12 md:flex-row md:items-end md:justify-between">
+          <div className="mb-10 flex flex-col gap-4 sm:mb-14 md:flex-row md:items-end md:justify-between">
             <div>
-              <div className="mb-3 text-xs uppercase tracking-[0.3em] text-primary">Galería</div>
-              <h2 className="font-display text-4xl leading-none sm:text-6xl">El box por dentro</h2>
+              <div className="mb-3 text-xs uppercase tracking-[0.3em] text-primary">Experiencia</div>
+              <h2 className="font-display text-4xl leading-none sm:text-6xl">
+                Viví <span className="text-primary">Pandolfino Box</span>
+              </h2>
             </div>
-            <p className="max-w-sm text-sm text-muted-foreground">
-              Deslizá para recorrer el box. Tocá una imagen para verla en grande.
+            <p className="max-w-md text-sm text-muted-foreground sm:text-base">
+              Entrenamientos, boxeo, comunidad y el ambiente que se vive día a día en el box. Deslizá para recorrer, tocá una imagen para verla en grande.
             </p>
           </div>
           <GaleriaCarousel />
         </div>
-
       </section>
 
       {/* CONTACTO */}
