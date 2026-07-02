@@ -221,8 +221,8 @@ function Home() {
       <section className="relative isolate overflow-hidden pt-16">
         <img
           src={heroTurco.url}
-          alt="Pandolfino Box — boxeador profesional"
-          className="absolute inset-0 -z-20 h-full w-full object-cover object-[70%_center] opacity-50 sm:object-center sm:opacity-60"
+          alt="Fachada de Pandolfino Box en Mendoza"
+          className="absolute inset-0 -z-20 h-full w-full object-cover object-center opacity-55 sm:opacity-65"
         />
         <div className="absolute inset-0 -z-10 bg-gradient-to-br from-background via-background/85 to-background/40" />
         <div className="absolute inset-0 -z-10 bg-gradient-to-t from-background via-transparent to-background/40 sm:hidden" />
