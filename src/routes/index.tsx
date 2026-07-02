@@ -431,21 +431,22 @@ function Home() {
         </div>
       </section>
 
-      {/* GALERÍA */}
+      {/* VIVÍ PANDOLFINO BOX */}
       <section id="galeria" className="border-y border-border bg-card/40 py-20 sm:py-32">
         <div className="mx-auto max-w-7xl px-5 sm:px-6">
-          <div className="mb-10 flex flex-col gap-4 sm:mb-12 md:flex-row md:items-end md:justify-between">
+          <div className="mb-10 flex flex-col gap-4 sm:mb-14 md:flex-row md:items-end md:justify-between">
             <div>
-              <div className="mb-3 text-xs uppercase tracking-[0.3em] text-primary">Galería</div>
-              <h2 className="font-display text-4xl leading-none sm:text-6xl">El box por dentro</h2>
+              <div className="mb-3 text-xs uppercase tracking-[0.3em] text-primary">Experiencia</div>
+              <h2 className="font-display text-4xl leading-none sm:text-6xl">
+                Viví <span className="text-primary">Pandolfino Box</span>
+              </h2>
             </div>
-            <p className="max-w-sm text-sm text-muted-foreground">
-              Deslizá para recorrer el box. Tocá una imagen para verla en grande.
+            <p className="max-w-md text-sm text-muted-foreground sm:text-base">
+              Entrenamientos, boxeo, comunidad y el ambiente que se vive día a día en el box. Deslizá para recorrer, tocá una imagen para verla en grande.
             </p>
           </div>
           <GaleriaCarousel />
         </div>
-
       </section>
 
       {/* CONTACTO */}
