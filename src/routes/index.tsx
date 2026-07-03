@@ -28,7 +28,7 @@ const WHATSAPP_NUMBER = "5492615550123"; // sin signos ni espacios — formato i
 const WHATSAPP_DISPLAY = "+54 9 261 555-0123";
 const WHATSAPP_MSG = encodeURIComponent("Hola! Quiero info sobre Pandolfino Box.");
 const WHATSAPP_URL = `https://wa.me/${WHATSAPP_NUMBER}?text=${WHATSAPP_MSG}`;
-const ADDRESS = "San Martín 1450, Mendoza, Argentina";
+const ADDRESS = "San Miguel 543, Las Heras, Mendoza, Argentina";
 const ADDRESS_QUERY = encodeURIComponent(ADDRESS);
 const MAPS_LINK = `https://www.google.com/maps/search/?api=1&query=${ADDRESS_QUERY}`;
 const MAPS_EMBED = `https://www.google.com/maps?q=${ADDRESS_QUERY}&output=embed`;
@@ -58,8 +58,9 @@ export const Route = createFileRoute("/")({
           telephone: "+54 9 261 555-0123",
           address: {
             "@type": "PostalAddress",
-            streetAddress: "San Martín 1450",
-            addressLocality: "Mendoza",
+            streetAddress: "San Miguel 543",
+            addressLocality: "Las Heras",
+            addressRegion: "Mendoza",
             addressCountry: "AR",
           },
           openingHours: "Mo-Fr 07:00-22:00, Sa 09:00-14:00",
@@ -519,8 +520,8 @@ function Home() {
                 <MapPin className="h-6 w-6" />
               </div>
               <div className="text-xs uppercase tracking-widest text-muted-foreground">Dirección</div>
-              <div className="mt-1 font-display text-2xl leading-tight">San Martín 1450</div>
-              <p className="mt-2 text-sm text-muted-foreground">Mendoza, Argentina</p>
+              <div className="mt-1 font-display text-2xl leading-tight">San Miguel 543</div>
+              <p className="mt-2 text-sm text-muted-foreground">Las Heras, Mendoza, Argentina</p>
               <div className="mt-5 inline-flex items-center gap-2 text-sm font-bold uppercase tracking-widest text-primary">
                 <Navigation className="h-4 w-4" /> Cómo llegar
               </div>
