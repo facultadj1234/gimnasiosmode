@@ -37,7 +37,34 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "PANDOLFINO BOX — Boxeo, fuerza y comunidad en Mendoza" },
-      { name: "description", content: "Casa de boxeo, musculación y entrenamiento funcional en Mendoza. Una comunidad real, entrenadores con trayectoria competitiva y un espacio pensado para entrenar en serio." },
+      { name: "description", content: "Boxeo, musculación y entrenamiento funcional en Mendoza. Coaches con trayectoria competitiva y un espacio pensado para entrenar en serio." },
+      { property: "og:title", content: "PANDOLFINO BOX — Boxeo, fuerza y comunidad en Mendoza" },
+      { property: "og:description", content: "Boxeo, musculación y funcional en Mendoza. Comunidad real y coaches con trayectoria competitiva." },
+      { property: "og:url", content: "https://pandolfino-peak-performance.lovable.app/" },
+      { property: "og:type", content: "website" },
+    ],
+    links: [
+      { rel: "canonical", href: "https://pandolfino-peak-performance.lovable.app/" },
+    ],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "LocalBusiness",
+          name: "Pandolfino Box",
+          image: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/5832141a-260a-41ba-bcbc-3ebaf97a68bf/id-preview-521b2164--7843f265-9065-4b90-8e1d-c2cb8d51e28a.lovable.app-1782923378272.png",
+          url: "https://pandolfino-peak-performance.lovable.app/",
+          telephone: "+54 9 261 555-0123",
+          address: {
+            "@type": "PostalAddress",
+            streetAddress: "San Martín 1450",
+            addressLocality: "Mendoza",
+            addressCountry: "AR",
+          },
+          openingHours: "Mo-Fr 07:00-22:00, Sa 09:00-14:00",
+        }),
+      },
     ],
   }),
   component: Home,
@@ -236,6 +263,7 @@ function Home() {
             <h1 className="font-display leading-[0.85] tracking-tight text-[clamp(3rem,12vw,8rem)]">
               PANDOLFINO<br />
               <span className="text-primary">BOX</span>
+              <span className="sr-only"> — Boxeo y Fuerza en Mendoza</span>
             </h1>
             <p className="mt-5 max-w-xl text-base text-muted-foreground sm:mt-6 sm:text-xl">
               Un espacio donde el <span className="text-foreground">boxeo</span> y la <span className="text-foreground">preparación física</span> se combinan para crear una comunidad comprometida con el entrenamiento, el esfuerzo y la mejora constante.
@@ -532,21 +560,21 @@ function Home() {
               <form className="mt-6 space-y-4" onSubmit={(e) => e.preventDefault()}>
                 <div className="grid gap-4 sm:grid-cols-2">
                   <div>
-                    <label className="text-xs uppercase tracking-widest text-muted-foreground">Nombre</label>
-                    <Input className="mt-1 h-12 bg-background" placeholder="Tu nombre" />
+                    <label htmlFor="contact-nombre" className="text-xs uppercase tracking-widest text-muted-foreground">Nombre</label>
+                    <Input id="contact-nombre" name="nombre" className="mt-1 h-12 bg-background" placeholder="Tu nombre" />
                   </div>
                   <div>
-                    <label className="text-xs uppercase tracking-widest text-muted-foreground">Teléfono</label>
-                    <Input className="mt-1 h-12 bg-background" placeholder="+54 9 ..." />
+                    <label htmlFor="contact-telefono" className="text-xs uppercase tracking-widest text-muted-foreground">Teléfono</label>
+                    <Input id="contact-telefono" name="telefono" className="mt-1 h-12 bg-background" placeholder="+54 9 ..." />
                   </div>
                 </div>
                 <div>
-                  <label className="text-xs uppercase tracking-widest text-muted-foreground">Email</label>
-                  <Input className="mt-1 h-12 bg-background" type="email" placeholder="tu@email.com" />
+                  <label htmlFor="contact-email" className="text-xs uppercase tracking-widest text-muted-foreground">Email</label>
+                  <Input id="contact-email" name="email" className="mt-1 h-12 bg-background" type="email" placeholder="tu@email.com" />
                 </div>
                 <div>
-                  <label className="text-xs uppercase tracking-widest text-muted-foreground">Mensaje</label>
-                  <Textarea className="mt-1 min-h-32 bg-background" placeholder="Contanos en qué te podemos ayudar..." />
+                  <label htmlFor="contact-mensaje" className="text-xs uppercase tracking-widest text-muted-foreground">Mensaje</label>
+                  <Textarea id="contact-mensaje" name="mensaje" className="mt-1 min-h-32 bg-background" placeholder="Contanos en qué te podemos ayudar..." />
                 </div>
                 <Button type="submit" className="h-12 w-full bg-gradient-red font-bold uppercase tracking-widest text-primary-foreground shadow-red hover:brightness-110">
                   Enviar mensaje <Send className="ml-2 h-4 w-4" />

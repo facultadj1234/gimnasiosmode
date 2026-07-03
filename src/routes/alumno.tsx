@@ -10,7 +10,10 @@ export const Route = createFileRoute("/alumno")({
   head: () => ({
     meta: [
       { title: "Mi Cuenta · PANDOLFINO BOX" },
-      { name: "description", content: "Acceso de alumnos a Pandolfino Box." },
+      { name: "description", content: "Portal privado de alumnos de Pandolfino Box: membresía, pagos y datos personales." },
+      { name: "robots", content: "noindex, nofollow" },
+      { property: "og:title", content: "Mi Cuenta · PANDOLFINO BOX" },
+      { property: "og:description", content: "Portal privado de alumnos de Pandolfino Box." },
     ],
   }),
   component: AlumnoPage,
@@ -37,8 +40,8 @@ function AlumnoPage() {
       <main className="mx-auto max-w-6xl px-4 pb-20 pt-28 sm:px-6">
         <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
           <div>
-            <div className="text-xs uppercase tracking-[0.3em] text-primary">Mi Cuenta</div>
-            <h1 className="mt-1 font-display text-5xl">Hola, Juan</h1>
+            <div className="text-xs uppercase tracking-[0.3em] text-primary">Hola, Juan</div>
+            <h1 className="mt-1 font-display text-5xl">Perfil de Alumno</h1>
           </div>
           <Badge className="bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 px-3 py-1.5 text-xs uppercase tracking-widest">
             <span className="mr-2 inline-block h-2 w-2 animate-pulse rounded-full bg-emerald-400" />
