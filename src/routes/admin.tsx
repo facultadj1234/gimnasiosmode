@@ -19,7 +19,10 @@ export const Route = createFileRoute("/admin")({
   head: () => ({
     meta: [
       { title: "Panel Admin · PANDOLFINO BOX" },
-      { name: "description", content: "Panel administrativo de Pandolfino Box." },
+      { name: "description", content: "Panel administrativo interno de Pandolfino Box: alumnos, pagos, membresías y estadísticas." },
+      { name: "robots", content: "noindex, nofollow" },
+      { property: "og:title", content: "Panel Admin · PANDOLFINO BOX" },
+      { property: "og:description", content: "Herramienta interna de gestión de Pandolfino Box." },
     ],
   }),
   component: AdminPage,
