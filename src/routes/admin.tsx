@@ -9,15 +9,18 @@ import { Textarea } from "@/components/ui/textarea";
 import {
   Select, SelectContent, SelectItem, SelectTrigger, SelectValue,
 } from "@/components/ui/select";
-import { SiteFooter } from "@/components/site-footer";
 import {
-  Area, AreaChart, Bar, BarChart, CartesianGrid, Cell, Pie, PieChart,
-  ResponsiveContainer, Tooltip, XAxis, YAxis,
+  Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription,
+} from "@/components/ui/dialog";
+import {
+  Bar, BarChart, CartesianGrid, Cell, Pie, PieChart,
+  ResponsiveContainer, Tooltip, XAxis, YAxis, Legend,
 } from "recharts";
 import {
-  ArrowUpRight, BarChart3, Bell, CalendarClock, CreditCard, DollarSign,
-  LayoutDashboard, MessageSquare, Package, Search, Send, Settings,
-  Tag, UserPlus, Users, Wallet, Check, Copy, LogOut,
+  AlertTriangle, ArrowUpRight, Bell, CalendarClock, CreditCard, DollarSign,
+  Eye, KeyRound, LayoutDashboard, Mail, MessageSquare, Package, Pencil,
+  Search, Send, Settings, UserCog, UserPlus, Users, Wallet, Check, Copy,
+  LogOut,
 } from "lucide-react";
 import pbLogo from "@/assets/pb-logo.png.asset.json";
 
@@ -35,26 +38,127 @@ export const Route = createFileRoute("/admin")({
 });
 
 // ─────────────────────────── Types & mock ───────────────────────────
-type Estado = "Activo" | "Inactivo";
+type Estado = "Activo" | "Pendiente" | "Inactivo";
 type Actividad = "Boxeo" | "Gimnasio" | "Funcional" | "Full Pass";
+type MetodoPago = "Mercado Pago" | "Efectivo";
+type EstadoCuota = "Pagada" | "Pendiente" | "Vencida";
+
+interface Pago {
+  id: string;
+  fecha: string; // ISO
+  metodo: MetodoPago;
+  monto: number;
+  concepto: string;
+}
+interface EventoHistorial {
+  id: string;
+  fecha: string;
+  tipo: "Alta" | "Pago" | "Membresía" | "Estado" | "Observación";
+  detalle: string;
+}
 interface Alumno {
   id: string; nombre: string; apellido: string; dni: string;
   email: string; telefono: string; actividad: Actividad; estado: Estado;
   inicio: string; vencimiento: string; monto: number;
+  cuotaPagada: boolean;
+  pagos: Pago[];
+  historial: EventoHistorial[];
+  observaciones?: string;
 }
 
 const PRECIOS: Record<Actividad | "Clase de Prueba", number> = {
   Boxeo: 36000, Gimnasio: 45000, Funcional: 45000, "Full Pass": 53000, "Clase de Prueba": 0,
 };
 
+const TEMP_PASSWORD = "Pandolfino2026";
+
+const ACTIVIDAD_COLORS: Record<Actividad, string> = {
+  Boxeo: "#ef4444",
+  Gimnasio: "#3b82f6",
+  Funcional: "#10b981",
+  "Full Pass": "#f59e0b",
+};
+
 const INITIAL_ALUMNOS: Alumno[] = [
-  { id: "a1", nombre: "Joaquin", apellido: "Oviedo", dni: "47725121", email: "oviedojoaquin962@gmail.com", telefono: "2615722072", actividad: "Full Pass", estado: "Activo", inicio: "2024-03-01", vencimiento: "2026-07-15", monto: 53000 },
-  { id: "a2", nombre: "Ana", apellido: "Gómez", dni: "38112547", email: "ana.gomez@mail.com", telefono: "2615550111", actividad: "Boxeo", estado: "Activo", inicio: "2025-01-10", vencimiento: "2026-07-05", monto: 36000 },
-  { id: "a3", nombre: "Pedro", apellido: "Ruiz", dni: "40221876", email: "pedro.ruiz@mail.com", telefono: "2615550222", actividad: "Gimnasio", estado: "Inactivo", inicio: "2024-08-15", vencimiento: "2026-06-30", monto: 45000 },
-  { id: "a4", nombre: "Lucía", apellido: "Fernández", dni: "42558931", email: "lucia.f@mail.com", telefono: "2615550333", actividad: "Full Pass", estado: "Activo", inicio: "2024-11-20", vencimiento: "2026-07-04", monto: 53000 },
-  { id: "a5", nombre: "Mateo", apellido: "Silva", dni: "44112009", email: "mateo.silva@mail.com", telefono: "2615550444", actividad: "Boxeo", estado: "Activo", inicio: "2025-04-01", vencimiento: "2026-07-10", monto: 36000 },
-  { id: "a6", nombre: "Camila", apellido: "Torres", dni: "45889221", email: "cami.torres@mail.com", telefono: "2615550555", actividad: "Funcional", estado: "Activo", inicio: "2025-05-11", vencimiento: "2026-07-20", monto: 45000 },
-  { id: "a7", nombre: "Diego", apellido: "Romero", dni: "39774102", email: "diego.romero@mail.com", telefono: "2615550666", actividad: "Full Pass", estado: "Activo", inicio: "2024-06-05", vencimiento: "2026-07-03", monto: 53000 },
+  {
+    id: "a1", nombre: "Joaquin", apellido: "Oviedo", dni: "47725121",
+    email: "oviedojoaquin962@gmail.com", telefono: "2615722072",
+    actividad: "Full Pass", estado: "Activo", inicio: "2024-03-01",
+    vencimiento: "2026-07-15", monto: 53000, cuotaPagada: true,
+    pagos: [
+      { id: "p1", fecha: "2026-06-15", metodo: "Mercado Pago", monto: 53000, concepto: "Cuota Julio" },
+      { id: "p2", fecha: "2026-05-14", metodo: "Efectivo", monto: 53000, concepto: "Cuota Junio" },
+      { id: "p3", fecha: "2026-04-15", metodo: "Mercado Pago", monto: 51000, concepto: "Cuota Mayo" },
+    ],
+    historial: [
+      { id: "h1", fecha: "2024-03-01", tipo: "Alta", detalle: "Ingresó al sistema — Plan Full Pass" },
+      { id: "h2", fecha: "2026-06-15", tipo: "Pago", detalle: "Cuota Julio abonada por Mercado Pago" },
+      { id: "h3", fecha: "2026-05-14", tipo: "Pago", detalle: "Cuota Junio abonada en efectivo" },
+    ],
+  },
+  {
+    id: "a2", nombre: "Ana", apellido: "Gómez", dni: "38112547",
+    email: "ana.gomez@mail.com", telefono: "2615550111",
+    actividad: "Boxeo", estado: "Activo", inicio: "2025-01-10",
+    vencimiento: "2026-07-05", monto: 36000, cuotaPagada: true,
+    pagos: [
+      { id: "p1", fecha: "2026-06-05", metodo: "Mercado Pago", monto: 36000, concepto: "Cuota Julio" },
+    ],
+    historial: [
+      { id: "h1", fecha: "2025-01-10", tipo: "Alta", detalle: "Ingresó al sistema — Plan Boxeo" },
+    ],
+  },
+  {
+    id: "a3", nombre: "Pedro", apellido: "Ruiz", dni: "40221876",
+    email: "pedro.ruiz@mail.com", telefono: "2615550222",
+    actividad: "Gimnasio", estado: "Inactivo", inicio: "2024-08-15",
+    vencimiento: "2026-04-30", monto: 45000, cuotaPagada: false,
+    pagos: [
+      { id: "p1", fecha: "2026-03-30", metodo: "Efectivo", monto: 45000, concepto: "Cuota Abril" },
+    ],
+    historial: [
+      { id: "h1", fecha: "2024-08-15", tipo: "Alta", detalle: "Ingresó al sistema" },
+      { id: "h2", fecha: "2026-06-01", tipo: "Estado", detalle: "Cambio de estado a Inactivo (confirmado por admin)" },
+    ],
+  },
+  {
+    id: "a4", nombre: "Lucía", apellido: "Fernández", dni: "42558931",
+    email: "lucia.f@mail.com", telefono: "2615550333",
+    actividad: "Full Pass", estado: "Activo", inicio: "2024-11-20",
+    vencimiento: "2026-07-04", monto: 53000, cuotaPagada: true,
+    pagos: [
+      { id: "p1", fecha: "2026-06-04", metodo: "Mercado Pago", monto: 53000, concepto: "Cuota Julio" },
+    ],
+    historial: [{ id: "h1", fecha: "2024-11-20", tipo: "Alta", detalle: "Ingresó al sistema — Full Pass" }],
+  },
+  {
+    id: "a5", nombre: "Mateo", apellido: "Silva", dni: "44112009",
+    email: "mateo.silva@mail.com", telefono: "2615550444",
+    actividad: "Boxeo", estado: "Activo", inicio: "2025-04-01",
+    vencimiento: "2026-07-10", monto: 36000, cuotaPagada: false,
+    pagos: [],
+    historial: [{ id: "h1", fecha: "2025-04-01", tipo: "Alta", detalle: "Ingresó al sistema — Plan Boxeo" }],
+  },
+  {
+    id: "a6", nombre: "Camila", apellido: "Torres", dni: "45889221",
+    email: "cami.torres@mail.com", telefono: "2615550555",
+    actividad: "Funcional", estado: "Pendiente", inicio: "2025-05-11",
+    vencimiento: "2026-05-20", monto: 45000, cuotaPagada: false,
+    pagos: [
+      { id: "p1", fecha: "2026-04-20", metodo: "Mercado Pago", monto: 45000, concepto: "Cuota Mayo" },
+    ],
+    historial: [{ id: "h1", fecha: "2025-05-11", tipo: "Alta", detalle: "Ingresó al sistema" }],
+  },
+  {
+    id: "a7", nombre: "Diego", apellido: "Romero", dni: "39774102",
+    email: "diego.romero@mail.com", telefono: "2615550666",
+    actividad: "Full Pass", estado: "Activo", inicio: "2024-06-05",
+    vencimiento: "2026-07-03", monto: 53000, cuotaPagada: true,
+    pagos: [
+      { id: "p1", fecha: "2026-06-03", metodo: "Efectivo", monto: 53000, concepto: "Cuota Julio" },
+    ],
+    historial: [{ id: "h1", fecha: "2024-06-05", tipo: "Alta", detalle: "Ingresó al sistema — Full Pass" }],
+  },
 ];
 
 const NAV = [
@@ -75,8 +179,9 @@ const cleanPhone = (t: string) => t.replace(/\D/g, "").replace(/^0+/, "");
 const waLink = (tel: string, msg: string) =>
   `${WHATSAPP_BASE}54${cleanPhone(tel)}?text=${encodeURIComponent(msg)}`;
 const money = (n: number) => "$" + n.toLocaleString("es-AR");
+const fmtDate = (iso: string) =>
+  new Date(iso + "T00:00:00").toLocaleDateString("es-AR", { day: "2-digit", month: "short", year: "numeric" });
 
-// Días hasta vencimiento (positivo = futuro, negativo = vencido)
 function daysUntil(iso: string): number {
   const d = new Date(iso + "T00:00:00");
   const today = new Date(); today.setHours(0, 0, 0, 0);
@@ -87,6 +192,14 @@ function daysUntil(iso: string): number {
 function AdminPage() {
   const [tab, setTab] = useState<NavId>("dashboard");
   const [alumnos, setAlumnos] = useState<Alumno[]>(INITIAL_ALUMNOS);
+  const [fichaId, setFichaId] = useState<string | null>(null);
+
+  const openFicha = (id: string) => setFichaId(id);
+  const ficha = alumnos.find((a) => a.id === fichaId) || null;
+
+  const updateAlumno = (id: string, patch: Partial<Alumno>) => {
+    setAlumnos((prev) => prev.map((a) => (a.id === id ? { ...a, ...patch } : a)));
+  };
 
   return (
     <div className="min-h-screen bg-background">
@@ -95,9 +208,13 @@ function AdminPage() {
         <div className="flex min-h-screen flex-col">
           <Topbar tab={tab} />
           <main className="flex-1 px-4 py-6 sm:px-8">
-            {tab === "dashboard" && <DashboardView alumnos={alumnos} />}
-            {tab === "alumnos" && <AlumnosView alumnos={alumnos} setAlumnos={setAlumnos} />}
-            {tab === "nuevo" && <NuevoAlumnoView onCreate={(a) => { setAlumnos((prev) => [a, ...prev]); setTab("alumnos"); }} />}
+            {tab === "dashboard" && <DashboardView alumnos={alumnos} onVer={openFicha} onGoTab={setTab} />}
+            {tab === "alumnos" && <AlumnosView alumnos={alumnos} onVer={openFicha} />}
+            {tab === "nuevo" && (
+              <NuevoAlumnoView
+                onCreate={(a) => { setAlumnos((prev) => [a, ...prev]); setTab("alumnos"); }}
+              />
+            )}
             {tab === "cuotas" && <CuotasView alumnos={alumnos} setAlumnos={setAlumnos} />}
             {tab === "pagos" && <PagosView alumnos={alumnos} />}
             {tab === "vencimientos" && <VencimientosView alumnos={alumnos} />}
@@ -105,9 +222,14 @@ function AdminPage() {
             {tab === "mensajes" && <MensajesView alumnos={alumnos} />}
             {tab === "config" && <ConfigView />}
           </main>
-          <SiteFooter />
         </div>
       </div>
+
+      <FichaAlumnoDialog
+        alumno={ficha}
+        onClose={() => setFichaId(null)}
+        onUpdate={updateAlumno}
+      />
     </div>
   );
 }
@@ -178,69 +300,122 @@ function Topbar({ tab }: { tab: NavId }) {
 }
 
 // ─────────────────────────── Dashboard ───────────────────────────
-const REV_DATA = [
-  { m: "Ene", v: 4800000 }, { m: "Feb", v: 5300000 }, { m: "Mar", v: 5800000 },
-  { m: "Abr", v: 6100000 }, { m: "May", v: 6800000 }, { m: "Jun", v: 7500000 },
-];
-const GROWTH = [
-  { m: "Ene", v: 160 }, { m: "Feb", v: 172 }, { m: "Mar", v: 185 },
-  { m: "Abr", v: 195 }, { m: "May", v: 208 }, { m: "Jun", v: 220 },
+const REV_12M = [
+  { m: "Ago", v: 3900000 }, { m: "Sep", v: 4200000 }, { m: "Oct", v: 4600000 },
+  { m: "Nov", v: 4800000 }, { m: "Dic", v: 5200000 }, { m: "Ene", v: 4800000 },
+  { m: "Feb", v: 5300000 }, { m: "Mar", v: 5800000 }, { m: "Abr", v: 6100000 },
+  { m: "May", v: 6800000 }, { m: "Jun", v: 7100000 }, { m: "Jul", v: 7500000 },
 ];
 
-function DashboardView({ alumnos }: { alumnos: Alumno[] }) {
+function DashboardView({
+  alumnos, onVer, onGoTab,
+}: { alumnos: Alumno[]; onVer: (id: string) => void; onGoTab: (t: NavId) => void }) {
   const activos = alumnos.filter((a) => a.estado === "Activo").length;
-  const pendientes = alumnos.filter((a) => daysUntil(a.vencimiento) <= 5 && a.estado === "Activo").length;
+  const pendientesCuota = alumnos.filter((a) => !a.cuotaPagada && a.estado !== "Inactivo").length;
   const hoy = alumnos.filter((a) => daysUntil(a.vencimiento) === 0).length;
-  const recaudacion = alumnos.filter((a) => a.estado === "Activo").reduce((s, a) => s + a.monto, 0);
+  const recaudacion = alumnos.reduce(
+    (s, a) => s + a.pagos.filter((p) => sameMonth(p.fecha, new Date())).reduce((x, p) => x + p.monto, 0), 0,
+  );
   const nuevos = 15;
+  const paraRevisar = alumnos.filter((a) => a.estado === "Pendiente" || daysUntil(a.vencimiento) < -30);
 
-  const planes = (["Boxeo", "Gimnasio", "Funcional", "Full Pass"] as Actividad[]).map((k, i) => ({
+  const planes = (["Boxeo", "Gimnasio", "Funcional", "Full Pass"] as Actividad[]).map((k) => ({
     name: k,
     value: alumnos.filter((a) => a.actividad === k).length,
-    color: `var(--color-chart-${i + 1})`,
+    color: ACTIVIDAD_COLORS[k],
   }));
+
+  const cuotasStats = [
+    {
+      name: "Pagadas", value: alumnos.filter((a) => a.cuotaPagada).length, color: "#10b981",
+    },
+    {
+      name: "Pendientes",
+      value: alumnos.filter((a) => !a.cuotaPagada && daysUntil(a.vencimiento) >= 0).length,
+      color: "#f59e0b",
+    },
+    {
+      name: "Vencidas",
+      value: alumnos.filter((a) => !a.cuotaPagada && daysUntil(a.vencimiento) < 0).length,
+      color: "#ef4444",
+    },
+  ];
 
   return (
     <div className="space-y-6">
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
         <KPI icon={Users} label="Alumnos activos" value={String(activos)} delta="+8.4%" />
         <KPI icon={DollarSign} label="Recaudación del mes" value={money(recaudacion)} delta="+10.3%" accent="bg-emerald-500/15 text-emerald-400" />
-        <KPI icon={Wallet} label="Cuotas pendientes" value={String(pendientes)} delta="-2.1%" accent="bg-amber-500/15 text-amber-400" />
+        <KPI icon={Wallet} label="Cuotas pendientes" value={String(pendientesCuota)} delta="Al día de hoy" accent="bg-amber-500/15 text-amber-400" />
         <KPI icon={CalendarClock} label="Vencen hoy" value={String(hoy)} delta="Hoy" accent="bg-primary/15 text-primary" />
         <KPI icon={UserPlus} label="Nuevos del mes" value={String(nuevos)} delta="+12%" />
       </div>
 
+      {/* Alumnos para Revisar */}
+      <Card className="border-amber-500/30 bg-card p-0 overflow-hidden">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border px-6 py-4">
+          <div className="flex items-center gap-3">
+            <div className="grid h-10 w-10 place-items-center rounded-lg bg-amber-500/15 text-amber-400">
+              <AlertTriangle className="h-5 w-5" />
+            </div>
+            <div>
+              <h3 className="font-display text-xl leading-tight">Alumnos para revisar</h3>
+              <p className="text-xs text-muted-foreground">Cuotas vencidas hace más de 30 días — contactalos para confirmar continuidad.</p>
+            </div>
+          </div>
+          <Badge className="border border-amber-500/30 bg-amber-500/15 text-amber-400">{paraRevisar.length}</Badge>
+        </div>
+        {paraRevisar.length === 0 ? (
+          <div className="px-6 py-8 text-center text-sm text-muted-foreground">Ningún alumno requiere revisión.</div>
+        ) : (
+          <ul className="divide-y divide-border">
+            {paraRevisar.map((a) => (
+              <li key={a.id} className="grid grid-cols-[1fr_auto] items-center gap-3 px-6 py-4">
+                <div className="min-w-0">
+                  <div className="truncate font-semibold">{a.nombre} {a.apellido}</div>
+                  <div className="truncate text-xs text-muted-foreground">
+                    DNI {a.dni} · {a.actividad} · Vencía {fmtDate(a.vencimiento)} ({Math.abs(daysUntil(a.vencimiento))} días)
+                  </div>
+                </div>
+                <Button variant="outline" size="sm" onClick={() => onVer(a.id)}>
+                  <Eye className="mr-2 h-3.5 w-3.5" /> Ver ficha
+                </Button>
+              </li>
+            ))}
+          </ul>
+        )}
+      </Card>
+
+      {/* Charts */}
       <div className="grid gap-6 lg:grid-cols-3">
         <Card className="border-border bg-card p-6 lg:col-span-2">
           <div className="mb-4 flex items-center justify-between">
             <div>
               <h3 className="font-display text-2xl">Ingresos mensuales</h3>
-              <p className="text-sm text-muted-foreground">Últimos 6 meses</p>
+              <p className="text-sm text-muted-foreground">Últimos 12 meses</p>
             </div>
             <Badge className="border border-primary/30 bg-primary/15 text-primary">+56% YoY</Badge>
           </div>
           <div className="h-72">
             <ResponsiveContainer>
-              <AreaChart data={REV_DATA}>
-                <defs>
-                  <linearGradient id="rev" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor="var(--color-primary)" stopOpacity={0.5} />
-                    <stop offset="100%" stopColor="var(--color-primary)" stopOpacity={0} />
-                  </linearGradient>
-                </defs>
+              <BarChart data={REV_12M}>
                 <CartesianGrid strokeDasharray="3 3" stroke="var(--color-border)" />
                 <XAxis dataKey="m" stroke="var(--color-muted-foreground)" tick={{ fontSize: 12 }} />
                 <YAxis stroke="var(--color-muted-foreground)" tick={{ fontSize: 12 }} tickFormatter={(v) => `$${(v / 1000000).toFixed(1)}M`} />
-                <Tooltip contentStyle={{ background: "var(--color-card)", border: "1px solid var(--color-border)", borderRadius: 8 }} />
-                <Area type="monotone" dataKey="v" stroke="var(--color-primary)" strokeWidth={3} fill="url(#rev)" />
-              </AreaChart>
+                <Tooltip
+                  contentStyle={{ background: "var(--color-card)", border: "1px solid var(--color-border)", borderRadius: 8 }}
+                  cursor={{ fill: "var(--color-muted)" }}
+                  formatter={(v: number) => money(v)}
+                />
+                <Bar dataKey="v" fill="var(--color-primary)" radius={[6, 6, 0, 0]} />
+              </BarChart>
             </ResponsiveContainer>
           </div>
         </Card>
 
         <Card className="border-border bg-card p-6">
-          <h3 className="font-display text-2xl">Distribución de planes</h3>
-          <p className="text-sm text-muted-foreground">Alumnos por actividad</p>
+          <h3 className="font-display text-2xl">Alumnos por actividad</h3>
+          <p className="text-sm text-muted-foreground">Distribución actual</p>
           <div className="h-56">
             <ResponsiveContainer>
               <PieChart>
@@ -266,17 +441,26 @@ function DashboardView({ alumnos }: { alumnos: Alumno[] }) {
 
       <Card className="border-border bg-card p-6">
         <div className="mb-4 flex items-center justify-between">
-          <h3 className="font-display text-2xl">Crecimiento de alumnos</h3>
-          <Badge className="border border-emerald-500/30 bg-emerald-500/15 text-emerald-400">+37%</Badge>
+          <div>
+            <h3 className="font-display text-2xl">Estado de las cuotas</h3>
+            <p className="text-sm text-muted-foreground">Pagadas · Pendientes · Vencidas</p>
+          </div>
+          <Button variant="outline" size="sm" onClick={() => onGoTab("cuotas")}>Ver cuotas</Button>
         </div>
         <div className="h-64">
           <ResponsiveContainer>
-            <BarChart data={GROWTH}>
-              <CartesianGrid strokeDasharray="3 3" stroke="var(--color-border)" />
-              <XAxis dataKey="m" stroke="var(--color-muted-foreground)" tick={{ fontSize: 12 }} />
-              <YAxis stroke="var(--color-muted-foreground)" tick={{ fontSize: 12 }} />
-              <Tooltip contentStyle={{ background: "var(--color-card)", border: "1px solid var(--color-border)", borderRadius: 8 }} cursor={{ fill: "var(--color-muted)" }} />
-              <Bar dataKey="v" fill="var(--color-primary)" radius={[6, 6, 0, 0]} />
+            <BarChart data={cuotasStats} layout="vertical" margin={{ left: 20 }}>
+              <CartesianGrid strokeDasharray="3 3" stroke="var(--color-border)" horizontal={false} />
+              <XAxis type="number" stroke="var(--color-muted-foreground)" tick={{ fontSize: 12 }} allowDecimals={false} />
+              <YAxis type="category" dataKey="name" stroke="var(--color-muted-foreground)" tick={{ fontSize: 12 }} width={90} />
+              <Tooltip
+                contentStyle={{ background: "var(--color-card)", border: "1px solid var(--color-border)", borderRadius: 8 }}
+                cursor={{ fill: "var(--color-muted)" }}
+              />
+              <Legend wrapperStyle={{ fontSize: 12 }} />
+              <Bar dataKey="value" name="Cuotas" radius={[0, 6, 6, 0]}>
+                {cuotasStats.map((c, i) => (<Cell key={i} fill={c.color} />))}
+              </Bar>
             </BarChart>
           </ResponsiveContainer>
         </div>
@@ -302,10 +486,15 @@ function KPI({ icon: Icon, label, value, delta, accent }: { icon: any; label: st
   );
 }
 
-// ─────────────────────────── Alumnos ───────────────────────────
-type Filtro = "todos" | "activos" | "inactivos" | Actividad;
+function sameMonth(iso: string, d: Date) {
+  const x = new Date(iso + "T00:00:00");
+  return x.getMonth() === d.getMonth() && x.getFullYear() === d.getFullYear();
+}
 
-function AlumnosView({ alumnos, setAlumnos }: { alumnos: Alumno[]; setAlumnos: (a: Alumno[]) => void }) {
+// ─────────────────────────── Alumnos ───────────────────────────
+type Filtro = "todos" | "Activo" | "Pendiente" | "Inactivo" | Actividad;
+
+function AlumnosView({ alumnos, onVer }: { alumnos: Alumno[]; onVer: (id: string) => void }) {
   const [q, setQ] = useState("");
   const [filtro, setFiltro] = useState<Filtro>("todos");
 
@@ -315,21 +504,17 @@ function AlumnosView({ alumnos, setAlumnos }: { alumnos: Alumno[]; setAlumnos: (
       const matchQ = !t || a.dni.includes(t) || a.nombre.toLowerCase().includes(t) || a.apellido.toLowerCase().includes(t);
       const matchF =
         filtro === "todos" ? true :
-        filtro === "activos" ? a.estado === "Activo" :
-        filtro === "inactivos" ? a.estado === "Inactivo" :
+        (filtro === "Activo" || filtro === "Pendiente" || filtro === "Inactivo") ? a.estado === filtro :
         a.actividad === filtro;
       return matchQ && matchF;
     });
   }, [alumnos, q, filtro]);
 
-  const toggleEstado = (id: string) => {
-    setAlumnos(alumnos.map((a) => a.id === id ? { ...a, estado: a.estado === "Activo" ? "Inactivo" : "Activo" } : a));
-  };
-
   const FILTROS: { id: Filtro; label: string }[] = [
     { id: "todos", label: "Todos" },
-    { id: "activos", label: "Activos" },
-    { id: "inactivos", label: "Inactivos" },
+    { id: "Activo", label: "Activos" },
+    { id: "Pendiente", label: "Pendientes" },
+    { id: "Inactivo", label: "Inactivos" },
     { id: "Boxeo", label: "Boxeo" },
     { id: "Gimnasio", label: "Gimnasio" },
     { id: "Funcional", label: "Funcional" },
@@ -374,33 +559,30 @@ function AlumnosView({ alumnos, setAlumnos }: { alumnos: Alumno[]; setAlumnos: (
             </tr>
           </thead>
           <tbody>
-            {filtered.map((a) => {
-              const nombreCompleto = `${a.nombre} ${a.apellido}`;
-              return (
-                <tr key={a.id} className="border-b border-border/60 transition hover:bg-muted/40">
-                  <td className="px-6 py-4">
-                    <div className="flex items-center gap-3">
-                      <div className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-primary/15 text-xs font-bold text-primary">
-                        {(a.nombre[0] || "") + (a.apellido[0] || "")}
-                      </div>
-                      <div className="min-w-0">
-                        <div className="truncate font-semibold">{nombreCompleto}</div>
-                        <div className="truncate text-xs text-muted-foreground">{a.email}</div>
-                      </div>
+            {filtered.map((a) => (
+              <tr key={a.id} className="border-b border-border/60 transition hover:bg-muted/40">
+                <td className="px-6 py-4">
+                  <div className="flex items-center gap-3">
+                    <div className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-primary/15 text-xs font-bold text-primary">
+                      {(a.nombre[0] || "") + (a.apellido[0] || "")}
                     </div>
-                  </td>
-                  <td className="px-6 py-4 font-mono text-sm">{a.dni}</td>
-                  <td className="px-6 py-4 text-sm text-muted-foreground">{a.actividad}</td>
-                  <td className="px-6 py-4 text-sm">{a.vencimiento}</td>
-                  <td className="px-6 py-4"><EstadoBadge s={a.estado} /></td>
-                  <td className="px-6 py-4 text-right">
-                    <Button variant="ghost" size="sm" onClick={() => toggleEstado(a.id)}>
-                      {a.estado === "Activo" ? "Desactivar" : "Reactivar"}
-                    </Button>
-                  </td>
-                </tr>
-              );
-            })}
+                    <div className="min-w-0">
+                      <div className="truncate font-semibold">{a.nombre} {a.apellido}</div>
+                      <div className="truncate text-xs text-muted-foreground">{a.email}</div>
+                    </div>
+                  </div>
+                </td>
+                <td className="px-6 py-4 font-mono text-sm">{a.dni}</td>
+                <td className="px-6 py-4 text-sm text-muted-foreground">{a.actividad}</td>
+                <td className="px-6 py-4 text-sm">{fmtDate(a.vencimiento)}</td>
+                <td className="px-6 py-4"><EstadoBadge s={a.estado} /></td>
+                <td className="px-6 py-4 text-right">
+                  <Button variant="outline" size="sm" onClick={() => onVer(a.id)}>
+                    <Eye className="mr-2 h-3.5 w-3.5" /> Ver
+                  </Button>
+                </td>
+              </tr>
+            ))}
             {filtered.length === 0 && (
               <tr><td colSpan={6} className="px-6 py-12 text-center text-sm text-muted-foreground">No hay alumnos que coincidan con la búsqueda.</td></tr>
             )}
@@ -412,20 +594,283 @@ function AlumnosView({ alumnos, setAlumnos }: { alumnos: Alumno[]; setAlumnos: (
 }
 
 function EstadoBadge({ s }: { s: Estado }) {
-  const active = s === "Activo";
+  const cls =
+    s === "Activo" ? "border-emerald-500/30 bg-emerald-500/15 text-emerald-400"
+    : s === "Pendiente" ? "border-amber-500/30 bg-amber-500/15 text-amber-400"
+    : "border-destructive/30 bg-destructive/15 text-destructive";
   return (
-    <Badge className={`border uppercase text-[10px] tracking-widest ${active ? "border-emerald-500/30 bg-emerald-500/15 text-emerald-400" : "border-amber-500/30 bg-amber-500/15 text-amber-400"}`}>
-      {s}
-    </Badge>
+    <Badge className={`border uppercase text-[10px] tracking-widest ${cls}`}>{s}</Badge>
+  );
+}
+
+// ─────────────────────── Ficha Alumno (Dialog) ───────────────────────
+function FichaAlumnoDialog({
+  alumno, onClose, onUpdate,
+}: {
+  alumno: Alumno | null;
+  onClose: () => void;
+  onUpdate: (id: string, patch: Partial<Alumno>) => void;
+}) {
+  const open = !!alumno;
+  const [editando, setEditando] = useState(false);
+  const [form, setForm] = useState<Alumno | null>(null);
+
+  const startEdit = () => { if (alumno) { setForm({ ...alumno }); setEditando(true); } };
+  const saveEdit = () => {
+    if (form && alumno) {
+      onUpdate(alumno.id, {
+        nombre: form.nombre, apellido: form.apellido, dni: form.dni,
+        email: form.email, telefono: form.telefono, actividad: form.actividad,
+        inicio: form.inicio, vencimiento: form.vencimiento,
+        observaciones: form.observaciones,
+      });
+      setEditando(false);
+    }
+  };
+
+  const registrarEfectivo = () => {
+    if (!alumno) return;
+    const nuevoPago: Pago = {
+      id: "p" + Date.now(),
+      fecha: new Date().toISOString().slice(0, 10),
+      metodo: "Efectivo", monto: alumno.monto,
+      concepto: "Cuota — pago en efectivo",
+    };
+    const evento: EventoHistorial = {
+      id: "h" + Date.now(),
+      fecha: nuevoPago.fecha,
+      tipo: "Pago",
+      detalle: `Pago en efectivo por ${money(alumno.monto)} registrado por admin`,
+    };
+    onUpdate(alumno.id, {
+      cuotaPagada: true,
+      pagos: [nuevoPago, ...alumno.pagos],
+      historial: [evento, ...alumno.historial],
+    });
+  };
+
+  const cambiarEstado = (nuevo: Estado) => {
+    if (!alumno) return;
+    const evento: EventoHistorial = {
+      id: "h" + Date.now(),
+      fecha: new Date().toISOString().slice(0, 10),
+      tipo: "Estado",
+      detalle: `Estado cambiado a ${nuevo}`,
+    };
+    onUpdate(alumno.id, { estado: nuevo, historial: [evento, ...alumno.historial] });
+  };
+
+  const resetPass = () => {
+    if (!alumno) return;
+    const evento: EventoHistorial = {
+      id: "h" + Date.now(),
+      fecha: new Date().toISOString().slice(0, 10),
+      tipo: "Observación",
+      detalle: `Contraseña restablecida a temporal (${TEMP_PASSWORD})`,
+    };
+    onUpdate(alumno.id, { historial: [evento, ...alumno.historial] });
+    alert(`Contraseña temporal enviada al alumno: ${TEMP_PASSWORD}`);
+  };
+
+  return (
+    <Dialog open={open} onOpenChange={(v) => { if (!v) { setEditando(false); onClose(); } }}>
+      <DialogContent className="max-h-[92vh] max-w-4xl overflow-y-auto bg-card">
+        {alumno && (
+          <>
+            <DialogHeader>
+              <div className="flex flex-wrap items-center gap-3">
+                <div className="grid h-12 w-12 place-items-center rounded-full bg-primary/15 text-sm font-bold text-primary">
+                  {(alumno.nombre[0] || "") + (alumno.apellido[0] || "")}
+                </div>
+                <div className="min-w-0">
+                  <DialogTitle className="font-display text-2xl">{alumno.nombre} {alumno.apellido}</DialogTitle>
+                  <DialogDescription>DNI {alumno.dni} · {alumno.actividad}</DialogDescription>
+                </div>
+                <div className="ml-auto"><EstadoBadge s={alumno.estado} /></div>
+              </div>
+            </DialogHeader>
+
+            {/* Acciones */}
+            <div className="flex flex-wrap gap-2 border-b border-border pb-4">
+              {!editando ? (
+                <Button size="sm" variant="outline" onClick={startEdit}><Pencil className="mr-1.5 h-3.5 w-3.5" /> Editar</Button>
+              ) : (
+                <>
+                  <Button size="sm" onClick={saveEdit}><Check className="mr-1.5 h-3.5 w-3.5" /> Guardar</Button>
+                  <Button size="sm" variant="outline" onClick={() => setEditando(false)}>Cancelar</Button>
+                </>
+              )}
+              {!alumno.cuotaPagada && (
+                <Button size="sm" variant="outline" onClick={registrarEfectivo}>
+                  <DollarSign className="mr-1.5 h-3.5 w-3.5" /> Registrar pago en efectivo
+                </Button>
+              )}
+              <Select value={alumno.estado} onValueChange={(v) => cambiarEstado(v as Estado)}>
+                <SelectTrigger className="h-8 w-auto min-w-[170px] text-xs">
+                  <UserCog className="mr-1.5 h-3.5 w-3.5" />
+                  <SelectValue placeholder="Cambiar estado" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="Activo">Activo</SelectItem>
+                  <SelectItem value="Pendiente">Pendiente</SelectItem>
+                  <SelectItem value="Inactivo">Inactivo</SelectItem>
+                </SelectContent>
+              </Select>
+              <Button size="sm" variant="outline" onClick={resetPass}>
+                <KeyRound className="mr-1.5 h-3.5 w-3.5" /> Restablecer contraseña
+              </Button>
+              <a
+                href={waLink(alumno.telefono, `Hola ${alumno.nombre}. Te escribimos desde Pandolfino Box.`)}
+                target="_blank" rel="noreferrer"
+                className="inline-flex h-8 items-center rounded-md bg-emerald-500/15 px-3 text-xs font-semibold text-emerald-400 transition hover:bg-emerald-500/25"
+              >
+                <Send className="mr-1.5 h-3.5 w-3.5" /> WhatsApp
+              </a>
+              <a
+                href={`mailto:${alumno.email}`}
+                className="inline-flex h-8 items-center rounded-md border border-border px-3 text-xs font-semibold transition hover:bg-muted"
+              >
+                <Mail className="mr-1.5 h-3.5 w-3.5" /> Correo
+              </a>
+            </div>
+
+            <div className="grid gap-6 lg:grid-cols-2">
+              {/* Datos personales */}
+              <section>
+                <h3 className="mb-3 text-xs font-bold uppercase tracking-widest text-primary">Datos personales</h3>
+                {editando && form ? (
+                  <div className="grid gap-3 sm:grid-cols-2">
+                    <MiniField label="Nombre"><Input value={form.nombre} onChange={(e) => setForm({ ...form, nombre: e.target.value })} /></MiniField>
+                    <MiniField label="Apellido"><Input value={form.apellido} onChange={(e) => setForm({ ...form, apellido: e.target.value })} /></MiniField>
+                    <MiniField label="DNI"><Input value={form.dni} onChange={(e) => setForm({ ...form, dni: e.target.value })} /></MiniField>
+                    <MiniField label="Teléfono"><Input value={form.telefono} onChange={(e) => setForm({ ...form, telefono: e.target.value })} /></MiniField>
+                    <MiniField label="Correo" className="sm:col-span-2"><Input type="email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} /></MiniField>
+                  </div>
+                ) : (
+                  <dl className="space-y-2 text-sm">
+                    <Row k="Nombre" v={alumno.nombre} />
+                    <Row k="Apellido" v={alumno.apellido} />
+                    <Row k="DNI" v={alumno.dni} />
+                    <Row k="Correo" v={alumno.email} />
+                    <Row k="Teléfono" v={alumno.telefono} />
+                  </dl>
+                )}
+              </section>
+
+              {/* Membresía */}
+              <section>
+                <h3 className="mb-3 text-xs font-bold uppercase tracking-widest text-primary">Membresía</h3>
+                {editando && form ? (
+                  <div className="grid gap-3 sm:grid-cols-2">
+                    <MiniField label="Actividad">
+                      <Select value={form.actividad} onValueChange={(v) => setForm({ ...form, actividad: v as Actividad, monto: PRECIOS[v as Actividad] })}>
+                        <SelectTrigger><SelectValue /></SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="Boxeo">Boxeo</SelectItem>
+                          <SelectItem value="Gimnasio">Gimnasio</SelectItem>
+                          <SelectItem value="Funcional">Funcional</SelectItem>
+                          <SelectItem value="Full Pass">Full Pass</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </MiniField>
+                    <MiniField label="Monto"><Input value={money(form.monto)} disabled /></MiniField>
+                    <MiniField label="Inicio"><Input type="date" value={form.inicio} onChange={(e) => setForm({ ...form, inicio: e.target.value })} /></MiniField>
+                    <MiniField label="Vencimiento"><Input type="date" value={form.vencimiento} onChange={(e) => setForm({ ...form, vencimiento: e.target.value })} /></MiniField>
+                  </div>
+                ) : (
+                  <dl className="space-y-2 text-sm">
+                    <Row k="Actividad" v={alumno.actividad} />
+                    <Row k="Tipo de membresía" v={`${alumno.actividad} — ${money(alumno.monto)}/mes`} />
+                    <Row k="Inicio" v={fmtDate(alumno.inicio)} />
+                    <Row k="Próximo vencimiento" v={fmtDate(alumno.vencimiento)} />
+                    <Row k="Cuota actual" v={alumno.cuotaPagada ? "Pagada" : "Pendiente"} />
+                  </dl>
+                )}
+              </section>
+            </div>
+
+            {/* Historial de pagos */}
+            <section>
+              <h3 className="mb-3 text-xs font-bold uppercase tracking-widest text-primary">Historial de pagos</h3>
+              {alumno.pagos.length === 0 ? (
+                <div className="rounded-lg border border-dashed border-border p-4 text-sm text-muted-foreground">Sin pagos registrados.</div>
+              ) : (
+                <div className="overflow-x-auto rounded-lg border border-border">
+                  <table className="w-full text-sm">
+                    <thead className="bg-muted/40">
+                      <tr className="text-left text-[10px] uppercase tracking-widest text-muted-foreground">
+                        <th className="px-3 py-2">Fecha</th>
+                        <th className="px-3 py-2">Concepto</th>
+                        <th className="px-3 py-2">Método</th>
+                        <th className="px-3 py-2 text-right">Monto</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {alumno.pagos.map((p) => (
+                        <tr key={p.id} className="border-t border-border/60">
+                          <td className="px-3 py-2">{fmtDate(p.fecha)}</td>
+                          <td className="px-3 py-2">{p.concepto}</td>
+                          <td className="px-3 py-2">
+                            <Badge variant="outline" className="text-[10px]">{p.metodo}</Badge>
+                          </td>
+                          <td className="px-3 py-2 text-right font-semibold">{money(p.monto)}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              )}
+            </section>
+
+            {/* Historial del alumno */}
+            <section>
+              <h3 className="mb-3 text-xs font-bold uppercase tracking-widest text-primary">Historial del alumno</h3>
+              <ol className="space-y-3">
+                {alumno.historial.map((h) => (
+                  <li key={h.id} className="flex gap-3 rounded-lg border border-border bg-background/40 p-3 text-sm">
+                    <span className="grid h-8 w-16 shrink-0 place-items-center rounded-md bg-primary/10 text-[10px] font-bold uppercase tracking-widest text-primary">
+                      {h.tipo}
+                    </span>
+                    <div className="min-w-0 flex-1">
+                      <div className="text-xs text-muted-foreground">{fmtDate(h.fecha)}</div>
+                      <div>{h.detalle}</div>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </section>
+          </>
+        )}
+      </DialogContent>
+    </Dialog>
+  );
+}
+
+function Row({ k, v }: { k: string; v: string }) {
+  return (
+    <div className="grid grid-cols-[140px_1fr] gap-2 border-b border-border/40 py-1.5">
+      <dt className="text-xs uppercase tracking-widest text-muted-foreground">{k}</dt>
+      <dd className="text-sm font-medium">{v}</dd>
+    </div>
+  );
+}
+
+function MiniField({ label, children, className }: { label: string; children: React.ReactNode; className?: string }) {
+  return (
+    <div className={`space-y-1.5 ${className || ""}`}>
+      <Label className="text-[10px] uppercase tracking-widest text-muted-foreground">{label}</Label>
+      {children}
+    </div>
   );
 }
 
 // ─────────────────────────── Nuevo Alumno ───────────────────────────
 function NuevoAlumnoView({ onCreate }: { onCreate: (a: Alumno) => void }) {
   const [form, setForm] = useState({
-    nombre: "", apellido: "", dni: "", email: "", telefono: "", nacimiento: "",
-    actividad: "Full Pass" as Actividad, inicio: new Date().toISOString().slice(0, 10),
-    vencimiento: "", estado: "Activo" as Estado,
+    nombre: "", apellido: "", dni: "", email: "", telefono: "",
+    actividad: "Full Pass" as Actividad,
+    inicio: new Date().toISOString().slice(0, 10),
+    vencimiento: "",
   });
   const [creado, setCreado] = useState<null | { email: string; pass: string }>(null);
   const [copiado, setCopiado] = useState(false);
@@ -434,17 +879,21 @@ function NuevoAlumnoView({ onCreate }: { onCreate: (a: Alumno) => void }) {
 
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
-    const pass = "PB" + Math.random().toString(36).slice(2, 8).toUpperCase();
+    const hoy = new Date().toISOString().slice(0, 10);
     const nuevo: Alumno = {
       id: "a" + Date.now(),
       nombre: form.nombre, apellido: form.apellido, dni: form.dni,
       email: form.email, telefono: form.telefono, actividad: form.actividad,
-      estado: form.estado, inicio: form.inicio,
+      estado: "Activo", inicio: form.inicio,
       vencimiento: form.vencimiento || form.inicio,
-      monto: PRECIOS[form.actividad],
+      monto: PRECIOS[form.actividad], cuotaPagada: false,
+      pagos: [],
+      historial: [
+        { id: "h" + Date.now(), fecha: hoy, tipo: "Alta", detalle: `Ingresó al sistema — Plan ${form.actividad}` },
+      ],
     };
-    setCreado({ email: form.email, pass });
-    setTimeout(() => onCreate(nuevo), 4000);
+    setCreado({ email: form.email, pass: TEMP_PASSWORD });
+    setTimeout(() => onCreate(nuevo), 4500);
   };
 
   if (creado) {
@@ -476,6 +925,10 @@ function NuevoAlumnoView({ onCreate }: { onCreate: (a: Alumno) => void }) {
                 <Copy className="mr-2 h-3.5 w-3.5" /> {copiado ? "Copiado" : "Copiar"}
               </Button>
             </div>
+            <div>
+              <div className="text-[10px] uppercase tracking-widest text-muted-foreground">Enlace de acceso</div>
+              <div className="truncate font-mono text-xs text-primary">/alumno</div>
+            </div>
           </div>
           <p className="mt-4 text-xs text-muted-foreground">Redirigiendo al listado de alumnos...</p>
         </Card>
@@ -486,7 +939,9 @@ function NuevoAlumnoView({ onCreate }: { onCreate: (a: Alumno) => void }) {
   return (
     <Card className="mx-auto max-w-4xl border-border bg-card p-6 sm:p-8">
       <h2 className="font-display text-3xl">Registrar Nuevo Alumno</h2>
-      <p className="mt-1 text-sm text-muted-foreground">Completá los datos. Se generará automáticamente su cuenta.</p>
+      <p className="mt-1 text-sm text-muted-foreground">
+        Se generará automáticamente la cuenta con contraseña temporal <span className="font-mono font-semibold text-foreground">{TEMP_PASSWORD}</span>. El alumno deberá cambiarla al iniciar sesión.
+      </p>
 
       <form className="mt-8 grid gap-5 sm:grid-cols-2" onSubmit={submit}>
         <Field label="Nombre"><Input required value={form.nombre} onChange={(e) => setF("nombre", e.target.value)} /></Field>
@@ -494,7 +949,6 @@ function NuevoAlumnoView({ onCreate }: { onCreate: (a: Alumno) => void }) {
         <Field label="DNI"><Input required inputMode="numeric" value={form.dni} onChange={(e) => setF("dni", e.target.value)} /></Field>
         <Field label="Correo electrónico"><Input required type="email" value={form.email} onChange={(e) => setF("email", e.target.value)} /></Field>
         <Field label="Teléfono"><Input required value={form.telefono} onChange={(e) => setF("telefono", e.target.value)} /></Field>
-        <Field label="Fecha de nacimiento (opcional)"><Input type="date" value={form.nacimiento} onChange={(e) => setF("nacimiento", e.target.value)} /></Field>
 
         <Field label="Actividad">
           <Select value={form.actividad} onValueChange={(v) => setF("actividad", v as Actividad)}>
@@ -521,22 +975,12 @@ function NuevoAlumnoView({ onCreate }: { onCreate: (a: Alumno) => void }) {
         <Field label="Fecha de inicio"><Input type="date" required value={form.inicio} onChange={(e) => setF("inicio", e.target.value)} /></Field>
         <Field label="Fecha de vencimiento"><Input type="date" required value={form.vencimiento} onChange={(e) => setF("vencimiento", e.target.value)} /></Field>
 
-        <Field label="Estado">
-          <Select value={form.estado} onValueChange={(v) => setF("estado", v as Estado)}>
-            <SelectTrigger><SelectValue /></SelectTrigger>
-            <SelectContent>
-              <SelectItem value="Activo">Activo</SelectItem>
-              <SelectItem value="Inactivo">Inactivo</SelectItem>
-            </SelectContent>
-          </Select>
-        </Field>
-
         <div className="sm:col-span-2 pt-2">
           <Button type="submit" className="h-12 w-full bg-gradient-red font-bold uppercase tracking-widest text-primary-foreground shadow-red hover:brightness-110">
             <UserPlus className="mr-2 h-4 w-4" /> Crear Cuenta
           </Button>
           <p className="mt-3 text-xs text-muted-foreground">
-            Se creará el usuario con el correo indicado, se generará una contraseña temporal y se simulará el envío del email de bienvenida.
+            Se creará el usuario con el correo indicado y se simulará el envío del email de bienvenida con la contraseña temporal.
           </p>
         </div>
       </form>
@@ -554,18 +998,43 @@ function Field({ label, children }: { label: string; children: React.ReactNode }
 }
 
 // ─────────────────────────── Cuotas ───────────────────────────
-type PagoRow = { id: string; alumnoId: string; nombre: string; dni: string; membresia: Actividad; monto: number; vencimiento: string; pagado: boolean; fecha: string };
-
 function CuotasView({ alumnos, setAlumnos }: { alumnos: Alumno[]; setAlumnos: (a: Alumno[]) => void }) {
-  const [pagadas, setPagadas] = useState<Record<string, boolean>>({});
+  const marcarPagada = (id: string, metodo: MetodoPago) => {
+    setAlumnos(alumnos.map((a) => {
+      if (a.id !== id) return a;
+      const pago: Pago = {
+        id: "p" + Date.now(),
+        fecha: new Date().toISOString().slice(0, 10),
+        metodo, monto: a.monto,
+        concepto: metodo === "Mercado Pago" ? "Cuota — Mercado Pago" : "Cuota — pago en efectivo",
+      };
+      const evento: EventoHistorial = {
+        id: "h" + Date.now(),
+        fecha: pago.fecha,
+        tipo: "Pago",
+        detalle: `Pago registrado (${metodo}) por ${money(a.monto)}`,
+      };
+      return { ...a, cuotaPagada: true, pagos: [pago, ...a.pagos], historial: [evento, ...a.historial] };
+    }));
+  };
 
-  const marcarPagada = (id: string) => setPagadas((p) => ({ ...p, [id]: true }));
+  const getEstadoCuota = (a: Alumno): EstadoCuota => {
+    if (a.cuotaPagada) return "Pagada";
+    return daysUntil(a.vencimiento) < 0 ? "Vencida" : "Pendiente";
+  };
+
+  const estadoColor = (e: EstadoCuota) =>
+    e === "Pagada" ? "border-emerald-500/30 bg-emerald-500/15 text-emerald-400"
+    : e === "Pendiente" ? "border-amber-500/30 bg-amber-500/15 text-amber-400"
+    : "border-destructive/30 bg-destructive/15 text-destructive";
 
   return (
     <Card className="overflow-hidden border-border bg-card p-0">
       <div className="border-b border-border px-6 py-4">
         <h2 className="font-display text-2xl">Cuotas del período</h2>
-        <p className="text-sm text-muted-foreground">Marcá una cuota como pagada para actualizar el estado del alumno.</p>
+        <p className="text-sm text-muted-foreground">
+          Los pagos por Mercado Pago se marcan automáticamente. Registrá manualmente los pagos en efectivo.
+        </p>
       </div>
       <div className="overflow-x-auto">
         <table className="w-full">
@@ -582,24 +1051,27 @@ function CuotasView({ alumnos, setAlumnos }: { alumnos: Alumno[]; setAlumnos: (a
           </thead>
           <tbody>
             {alumnos.map((a) => {
-              const isPagada = pagadas[a.id];
+              const est = getEstadoCuota(a);
               return (
                 <tr key={a.id} className="border-b border-border/60">
                   <td className="px-6 py-4 font-semibold">{a.nombre} {a.apellido}</td>
                   <td className="px-6 py-4 font-mono text-sm">{a.dni}</td>
                   <td className="px-6 py-4 text-sm text-muted-foreground">{a.actividad}</td>
                   <td className="px-6 py-4 font-display text-lg">{money(a.monto)}</td>
-                  <td className="px-6 py-4 text-sm">{a.vencimiento}</td>
+                  <td className="px-6 py-4 text-sm">{fmtDate(a.vencimiento)}</td>
                   <td className="px-6 py-4">
-                    <Badge className={`border uppercase text-[10px] tracking-widest ${isPagada ? "border-emerald-500/30 bg-emerald-500/15 text-emerald-400" : "border-amber-500/30 bg-amber-500/15 text-amber-400"}`}>
-                      {isPagada ? "Pagada" : "Pendiente"}
-                    </Badge>
+                    <Badge className={`border uppercase text-[10px] tracking-widest ${estadoColor(est)}`}>{est}</Badge>
                   </td>
                   <td className="px-6 py-4 text-right">
-                    {!isPagada && (
-                      <Button size="sm" onClick={() => marcarPagada(a.id)}>
-                        <Check className="mr-2 h-3.5 w-3.5" /> Marcar pagada
-                      </Button>
+                    {est !== "Pagada" && (
+                      <div className="flex justify-end gap-2">
+                        <Button size="sm" variant="outline" onClick={() => marcarPagada(a.id, "Mercado Pago")} title="Simular pago Mercado Pago">
+                          <CreditCard className="mr-1.5 h-3.5 w-3.5" /> MP
+                        </Button>
+                        <Button size="sm" onClick={() => marcarPagada(a.id, "Efectivo")}>
+                          <DollarSign className="mr-1.5 h-3.5 w-3.5" /> Efectivo
+                        </Button>
+                      </div>
                     )}
                   </td>
                 </tr>
@@ -614,24 +1086,88 @@ function CuotasView({ alumnos, setAlumnos }: { alumnos: Alumno[]; setAlumnos: (a
 
 // ─────────────────────────── Pagos ───────────────────────────
 function PagosView({ alumnos }: { alumnos: Alumno[] }) {
-  const totalMes = alumnos.filter((a) => a.estado === "Activo").reduce((s, a) => s + a.monto, 0);
-  const PERIODOS = [
-    { label: "Pagos de hoy", monto: 265000, cant: 5 },
-    { label: "Pagos de ayer", monto: 371000, cant: 7 },
-    { label: "Últimos 7 días", monto: 1985000, cant: 42 },
-    { label: "Este mes", monto: totalMes, cant: alumnos.filter((a) => a.estado === "Activo").length },
-    { label: "Mes pasado", monto: 6800000, cant: 208 },
-    { label: "Este año", monto: 36300000, cant: 1150 },
+  // Aggregate pagos across alumnos
+  const rows = useMemo(() => {
+    const list: Array<Pago & { alumno: string; dni: string }> = [];
+    for (const a of alumnos) {
+      for (const p of a.pagos) list.push({ ...p, alumno: `${a.nombre} ${a.apellido}`, dni: a.dni });
+    }
+    return list.sort((a, b) => (a.fecha < b.fecha ? 1 : -1));
+  }, [alumnos]);
+
+  const now = new Date();
+  const startOfWeek = new Date(now);
+  startOfWeek.setDate(now.getDate() - ((now.getDay() + 6) % 7)); // lunes
+  startOfWeek.setHours(0, 0, 0, 0);
+  const todayISO = now.toISOString().slice(0, 10);
+
+  const hoy = rows.filter((p) => p.fecha === todayISO);
+  const semana = rows.filter((p) => new Date(p.fecha + "T00:00:00") >= startOfWeek);
+  const mes = rows.filter((p) => sameMonth(p.fecha, now));
+  const anio = rows.filter((p) => new Date(p.fecha + "T00:00:00").getFullYear() === now.getFullYear());
+
+  const sum = (arr: Pago[]) => arr.reduce((s, p) => s + p.monto, 0);
+
+  const TARJETAS = [
+    { label: "Pagos de hoy", monto: sum(hoy), cant: hoy.length },
+    { label: "Pagos de esta semana", monto: sum(semana), cant: semana.length },
+    { label: "Pagos de este mes", monto: sum(mes), cant: mes.length },
+    { label: "Pagos de este año", monto: sum(anio), cant: anio.length },
   ];
+
   return (
-    <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-      {PERIODOS.map((p) => (
-        <Card key={p.label} className="border-border bg-card p-6">
-          <div className="text-xs uppercase tracking-widest text-muted-foreground">{p.label}</div>
-          <div className="mt-2 font-display text-4xl">{money(p.monto)}</div>
-          <div className="mt-1 text-sm text-muted-foreground">{p.cant} operaciones</div>
-        </Card>
-      ))}
+    <div className="space-y-6">
+      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        {TARJETAS.map((t) => (
+          <Card key={t.label} className="border-border bg-card p-6">
+            <div className="text-xs uppercase tracking-widest text-muted-foreground">{t.label}</div>
+            <div className="mt-2 font-display text-3xl">{money(t.monto)}</div>
+            <div className="mt-1 text-sm text-muted-foreground">{t.cant} operaciones</div>
+          </Card>
+        ))}
+      </div>
+
+      <Card className="overflow-hidden border-border bg-card p-0">
+        <div className="border-b border-border px-6 py-4">
+          <h2 className="font-display text-2xl">Movimientos de pagos</h2>
+          <p className="text-sm text-muted-foreground">Historial completo ordenado por fecha.</p>
+        </div>
+        <div className="overflow-x-auto">
+          <table className="w-full">
+            <thead>
+              <tr className="border-b border-border text-left text-[10px] uppercase tracking-widest text-muted-foreground">
+                <th className="px-6 py-3">Fecha</th>
+                <th className="px-6 py-3">Alumno</th>
+                <th className="px-6 py-3">DNI</th>
+                <th className="px-6 py-3">Método</th>
+                <th className="px-6 py-3">Concepto</th>
+                <th className="px-6 py-3 text-right">Monto</th>
+                <th className="px-6 py-3">Estado</th>
+              </tr>
+            </thead>
+            <tbody>
+              {rows.map((p) => (
+                <tr key={p.alumno + p.id} className="border-b border-border/60">
+                  <td className="px-6 py-3 text-sm">{fmtDate(p.fecha)}</td>
+                  <td className="px-6 py-3 font-semibold">{p.alumno}</td>
+                  <td className="px-6 py-3 font-mono text-sm">{p.dni}</td>
+                  <td className="px-6 py-3">
+                    <Badge variant="outline" className="text-[10px]">{p.metodo}</Badge>
+                  </td>
+                  <td className="px-6 py-3 text-sm text-muted-foreground">{p.concepto}</td>
+                  <td className="px-6 py-3 text-right font-semibold">{money(p.monto)}</td>
+                  <td className="px-6 py-3">
+                    <Badge className="border border-emerald-500/30 bg-emerald-500/15 text-[10px] uppercase tracking-widest text-emerald-400">Confirmado</Badge>
+                  </td>
+                </tr>
+              ))}
+              {rows.length === 0 && (
+                <tr><td colSpan={7} className="px-6 py-12 text-center text-sm text-muted-foreground">Sin pagos registrados aún.</td></tr>
+              )}
+            </tbody>
+          </table>
+        </div>
+      </Card>
     </div>
   );
 }
@@ -660,12 +1196,12 @@ function VencimientosView({ alumnos }: { alumnos: Alumno[] }) {
             ) : (
               <ul className="divide-y divide-border">
                 {rows.map((a) => {
-                  const msg = `Hola ${a.nombre}. Tu membresía en Pandolfino Box vence el ${a.vencimiento}. Te esperamos en el box.`;
+                  const msg = `Hola ${a.nombre}. Tu membresía en Pandolfino Box vence el ${fmtDate(a.vencimiento)}. Te esperamos en el box.`;
                   return (
                     <li key={a.id} className="grid grid-cols-[1fr_auto] items-center gap-4 px-6 py-4">
                       <div className="min-w-0">
                         <div className="truncate font-semibold">{a.nombre} {a.apellido}</div>
-                        <div className="truncate text-xs text-muted-foreground">DNI {a.dni} · {a.actividad} · Vence {a.vencimiento}</div>
+                        <div className="truncate text-xs text-muted-foreground">DNI {a.dni} · {a.actividad} · Vence {fmtDate(a.vencimiento)}</div>
                       </div>
                       <a
                         href={waLink(a.telefono, msg)}
@@ -738,7 +1274,7 @@ function MensajesView({ alumnos }: { alumnos: Alumno[] }) {
   const [selectedId, setSelectedId] = useState<string>(alumnos[0]?.id ?? "");
   const selected = alumnos.find((a) => a.id === selectedId) ?? alumnos[0];
   const defaultMsg = selected
-    ? `Hola ${selected.nombre}. Tu membresía vence el ${selected.vencimiento}. Te esperamos en Pandolfino Box.`
+    ? `Hola ${selected.nombre}. Tu membresía vence el ${fmtDate(selected.vencimiento)}. Te esperamos en Pandolfino Box.`
     : "";
   const [msg, setMsg] = useState(defaultMsg);
 
@@ -755,7 +1291,7 @@ function MensajesView({ alumnos }: { alumnos: Alumno[] }) {
               onValueChange={(v) => {
                 setSelectedId(v);
                 const a = alumnos.find((x) => x.id === v);
-                if (a) setMsg(`Hola ${a.nombre}. Tu membresía vence el ${a.vencimiento}. Te esperamos en Pandolfino Box.`);
+                if (a) setMsg(`Hola ${a.nombre}. Tu membresía vence el ${fmtDate(a.vencimiento)}. Te esperamos en Pandolfino Box.`);
               }}
             >
               <SelectTrigger><SelectValue /></SelectTrigger>
