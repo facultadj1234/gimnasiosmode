@@ -51,7 +51,7 @@
 
 :root {
   --radius: 0.5rem;
-  /* PB palette: black base, red accent, white text */
+  /* Neutral fitness palette: black base, red accent, white text */
   --background: oklch(0.13 0.005 0);
   --foreground: oklch(0.985 0 0);
   --card: oklch(0.17 0.008 0);

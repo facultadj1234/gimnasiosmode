@@ -1,9 +1,11 @@
-# Pandolfino Box
+# GIMNASIOS
 
-> Casa de boxeo, musculación y entrenamiento funcional en Mendoza, Argentina. Comunidad real y coaches con trayectoria competitiva.
+> Plataforma genérica para la gestión y experiencia digital de gimnasios modernos.
 
-Pandolfino Box es un centro de entrenamiento en Mendoza especializado en boxeo, con áreas de musculación y funcional. Fundado en 2015, combina técnica competitiva, preparación física y una comunidad comprometida con el entrenamiento serio.
+GIMNASIOS reúne la experiencia pública de un centro de entrenamiento con portal de alumnos, membresías, pagos, reservas y panel administrativo configurable.
 
 ## Pages
 
-- [Inicio](/): Actividades, instalaciones, planes y contacto de Pandolfino Box en Mendoza.
+- [Inicio](/): Actividades, instalaciones, membresías, inscripción demo y contacto.
+- [Mi Cuenta](/alumno): Portal de alumnos.
+- [Admin](/admin): Gestión del gimnasio.

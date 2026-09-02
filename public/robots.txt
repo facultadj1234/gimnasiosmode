@@ -3,4 +3,4 @@ Allow: /
 Disallow: /admin
 Disallow: /alumno
 
-Sitemap: https://pandolfino-peak-performance.lovable.app/sitemap.xml
+Sitemap: https://gimnasiosmode.lovable.app/sitemap.xml
