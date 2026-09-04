@@ -82,12 +82,8 @@ const INSTALACIONES = [
   { name: "Vestuarios Premium", desc: "Lockers con llave, duchas calientes y espacios amplios.", img: vestuariosImg.url, icon: ShowerHead },
 ];
 
-const PLANES = [
-  { name: "Plan Básico", price: "$45.000", features: ["Sala de musculación", "Zona de cardio", "Asesoramiento inicial", "Vestuarios y duchas"] },
-  { name: "Plan Clases", price: "$36.000", features: ["Clases funcionales", "Movilidad y recuperación", "Coach a cargo", "Vestuarios y duchas"] },
-  { name: "Plan Fuerza", price: "$45.000", features: ["Programa de fuerza", "Revisión cada 4 semanas", "Seguimiento de cargas", "Vestuarios y duchas"] },
-  { name: "Plan Full Pass", price: "$53.000", featured: true, features: ["Acceso TOTAL al gimnasio", "Todas las disciplinas", "Entrenador personal mensual", "Plan nutricional", "Invitados gratis x2 al mes"] },
-];
+/* Los planes provienen de la configuración genérica (src/lib/gym-config.ts) */
+
 
 const GALERIA = [
   { src: comunidadImg.url, alt: "Clase grupal entrenando" },
