@@ -8,6 +8,9 @@ import { Textarea } from "@/components/ui/textarea";
 import { SiteNav } from "@/components/site-nav";
 import { SiteFooter } from "@/components/site-footer";
 import { Reveal, useScrollProgress } from "@/components/scroll-fx";
+import { InscriptionFlow } from "@/components/inscription-flow";
+import { PLANES, money, type Plan } from "@/lib/gym-config";
+
 import {
   ArrowRight, Activity, Calendar, Check, Clock, Crown, Dumbbell, Flame, HeartPulse,
   ChevronLeft, ChevronRight, MapPin, MessageCircle, Navigation, Send, Shield,
@@ -82,12 +85,8 @@ const INSTALACIONES = [
   { name: "Vestuarios Premium", desc: "Lockers con llave, duchas calientes y espacios amplios.", img: vestuariosImg.url, icon: ShowerHead },
 ];
 
-const PLANES = [
-  { name: "Plan Básico", price: "$45.000", features: ["Sala de musculación", "Zona de cardio", "Asesoramiento inicial", "Vestuarios y duchas"] },
-  { name: "Plan Clases", price: "$36.000", features: ["Clases funcionales", "Movilidad y recuperación", "Coach a cargo", "Vestuarios y duchas"] },
-  { name: "Plan Fuerza", price: "$45.000", features: ["Programa de fuerza", "Revisión cada 4 semanas", "Seguimiento de cargas", "Vestuarios y duchas"] },
-  { name: "Plan Full Pass", price: "$53.000", featured: true, features: ["Acceso TOTAL al gimnasio", "Todas las disciplinas", "Entrenador personal mensual", "Plan nutricional", "Invitados gratis x2 al mes"] },
-];
+/* Los planes provienen de la configuración genérica (src/lib/gym-config.ts) */
+
 
 const GALERIA = [
   { src: comunidadImg.url, alt: "Clase grupal entrenando" },
@@ -388,9 +387,17 @@ function GaleriaCarousel() {
 /* ---------------- PAGE ---------------- */
 
 function Home() {
+  const [planSel, setPlanSel] = useState<Plan | null>(null);
+  const [reservaOpen, setReservaOpen] = useState(false);
+  const onInscribirme = (p: Plan) => setPlanSel(p);
+  const onReservar = () => setReservaOpen(true);
+
   return (
     <div className="min-h-screen bg-background">
       <SiteNav />
+      <InscriptionFlow plan={planSel} onClose={() => setPlanSel(null)} />
+      <ReservaClaseGratis open={reservaOpen} onClose={() => setReservaOpen(false)} />
+
 
       <Hero />
 
@@ -510,12 +517,16 @@ function Home() {
                       <Crown className="mr-1 inline h-3 w-3" /> Recomendado
                     </div>
                   )}
-                  <div className="mb-6">
+                  <div className="mb-5">
                     <div className="text-xs uppercase tracking-widest text-muted-foreground">{p.name}</div>
                     <div className="mt-3 flex items-baseline gap-1">
-                      <span className="font-display text-4xl sm:text-5xl">{p.price}</span>
+                      <span className="font-display text-4xl sm:text-5xl">{money(p.price)}</span>
                       <span className="text-sm text-muted-foreground">/mes</span>
                     </div>
+                  </div>
+                  <div className="mb-6 rounded-lg border border-border bg-background/50 px-3 py-2.5">
+                    <div className="text-[10px] uppercase tracking-widest text-muted-foreground">Inscripción</div>
+                    <div className="text-sm font-semibold">{money(p.inscripcion)} <span className="font-normal text-muted-foreground">— pago único</span></div>
                   </div>
                   <ul className="mb-8 flex-1 space-y-3">
                     {p.features.map((f) => (
@@ -524,8 +535,11 @@ function Home() {
                       </li>
                     ))}
                   </ul>
-                  <Button className={`h-12 w-full font-bold uppercase tracking-widest ${p.featured ? "bg-gradient-red text-primary-foreground shadow-red hover:brightness-110" : "bg-foreground text-background hover:bg-foreground/90"}`}>
-                    Quiero inscribirme
+                  <Button
+                    onClick={() => onInscribirme(p)}
+                    className={`h-12 w-full font-bold uppercase tracking-widest ${p.featured ? "bg-gradient-red text-primary-foreground shadow-red hover:brightness-110" : "bg-foreground text-background hover:bg-foreground/90"}`}
+                  >
+                    Inscribirme
                   </Button>
                 </Card>
               </Reveal>
@@ -534,7 +548,7 @@ function Home() {
         </div>
       </section>
 
-      {/* CLASE DE PRUEBA */}
+      {/* CLASE DE PRUEBA GRATIS */}
       <section id="prueba" className="relative overflow-hidden border-y border-border py-24 sm:py-32">
         <div className="absolute inset-0 -z-10 bg-gradient-to-br from-primary/20 via-background to-background" />
         <div className="absolute inset-0 -z-10 noise-overlay opacity-30" />
@@ -548,26 +562,26 @@ function Home() {
                     <Sparkles className="h-3.5 w-3.5" /> Primera vez
                   </div>
                   <h2 className="font-display text-4xl leading-none sm:text-6xl">
-                    Probá una <span className="text-primary">clase</span>
+                    Probá una clase <span className="text-primary">gratis</span>
                   </h2>
                   <p className="mt-5 max-w-xl text-base text-muted-foreground sm:text-lg">
-                    Reservá tu clase de prueba por <span className="font-bold text-foreground">$12.000</span>. Si decidís continuar,
-                    ese valor se descuenta de tu primera membresía.
+                    Elegí la actividad, el día y el horario que te queden cómodos. Sin costo y sin compromiso.
                   </p>
                 </div>
                 <div className="flex flex-col items-start gap-4 lg:items-end">
-                  <div className="rounded-2xl border border-border bg-background/60 p-5 text-center">
-                    <div className="text-xs uppercase tracking-widest text-muted-foreground">Costo de prueba</div>
-                    <div className="font-display text-4xl text-primary sm:text-5xl">$12.000</div>
-                  </div>
-                  <Button size="lg" className="h-14 w-full bg-gradient-red px-8 text-sm font-bold uppercase tracking-widest text-primary-foreground shadow-red hover:brightness-110 sm:w-auto">
-                    <Calendar className="mr-2 h-5 w-5" /> Reservar clase de prueba
+                  <Button
+                    size="lg"
+                    onClick={onReservar}
+                    className="h-14 w-full bg-gradient-red px-8 text-sm font-bold uppercase tracking-widest text-primary-foreground shadow-red hover:brightness-110 sm:w-auto"
+                  >
+                    <Calendar className="mr-2 h-5 w-5" /> Reservar clase gratis
                   </Button>
                 </div>
               </div>
             </Card>
           </Reveal>
         </div>
+
       </section>
 
       {/* GALERÍA */}
@@ -720,5 +734,107 @@ function Home() {
 
       <SiteFooter />
     </div>
+  );
+}
+
+/* ---------------- RESERVA DE CLASE GRATIS (sin pago) ---------------- */
+
+const DIAS = ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado"];
+const HORARIOS = ["08:00", "10:00", "12:00", "16:00", "18:00", "20:00"];
+
+function ReservaClaseGratis({ open, onClose }: { open: boolean; onClose: () => void }) {
+  const [actividad, setActividad] = useState(ACTIVIDADES[0].name);
+  const [dia, setDia] = useState(DIAS[0]);
+  const [hora, setHora] = useState(HORARIOS[0]);
+  const [nombre, setNombre] = useState("");
+  const [telefono, setTelefono] = useState("");
+  const [email, setEmail] = useState("");
+  const [error, setError] = useState("");
+  const [done, setDone] = useState(false);
+
+  function close() {
+    onClose();
+    window.setTimeout(() => { setDone(false); setError(""); }, 200);
+  }
+
+  function submit(e: React.FormEvent) {
+    e.preventDefault();
+    if (!nombre.trim()) return setError("Ingresá tu nombre.");
+    if (!/^[\d\s+()-]{8,20}$/.test(telefono.trim())) return setError("Ingresá un teléfono válido.");
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.trim())) return setError("Ingresá un correo válido.");
+    setError("");
+    setDone(true);
+  }
+
+  const chip = (active: boolean) =>
+    `rounded-full border px-3.5 py-2 text-xs font-semibold uppercase tracking-widest transition ${
+      active ? "border-primary bg-primary/15 text-primary" : "border-border text-muted-foreground hover:border-primary/50"
+    }`;
+
+  return (
+    <Dialog open={open} onOpenChange={(o) => !o && close()}>
+      <DialogContent className="max-h-[92vh] w-[calc(100vw-1.5rem)] max-w-xl overflow-y-auto p-5 sm:w-full sm:p-8">
+        {done ? (
+          <div className="space-y-5 py-6 text-center">
+            <div className="mx-auto grid h-16 w-16 place-items-center rounded-full bg-emerald-500/15 text-emerald-400">
+              <Check className="h-8 w-8" />
+            </div>
+            <div>
+              <h2 className="font-display text-3xl leading-none">¡Reserva confirmada!</h2>
+              <p className="mt-2 text-sm text-muted-foreground">
+                Te esperamos el {dia} a las {hora} para tu clase de {actividad.toLowerCase()}. Sin costo.
+              </p>
+            </div>
+            <Button onClick={close} className="h-12 w-full bg-gradient-red font-bold uppercase tracking-widest text-primary-foreground">Listo</Button>
+          </div>
+        ) : (
+          <form onSubmit={submit} className="space-y-6">
+            <div>
+              <h2 className="font-display text-3xl leading-none">Reservá tu clase gratis</h2>
+              <p className="mt-2 text-sm text-muted-foreground">Elegí actividad, día y horario. No se solicita ningún pago.</p>
+            </div>
+
+            <div className="space-y-2">
+              <div className="text-[10px] uppercase tracking-widest text-muted-foreground">Actividad</div>
+              <div className="flex flex-wrap gap-2">
+                {ACTIVIDADES.map((a) => (
+                  <button type="button" key={a.name} onClick={() => setActividad(a.name)} className={chip(actividad === a.name)}>{a.name}</button>
+                ))}
+              </div>
+            </div>
+
+            <div className="space-y-2">
+              <div className="text-[10px] uppercase tracking-widest text-muted-foreground">Día</div>
+              <div className="flex flex-wrap gap-2">
+                {DIAS.map((d) => (
+                  <button type="button" key={d} onClick={() => setDia(d)} className={chip(dia === d)}>{d}</button>
+                ))}
+              </div>
+            </div>
+
+            <div className="space-y-2">
+              <div className="text-[10px] uppercase tracking-widest text-muted-foreground">Horario</div>
+              <div className="flex flex-wrap gap-2">
+                {HORARIOS.map((h) => (
+                  <button type="button" key={h} onClick={() => setHora(h)} className={chip(hora === h)}>{h}</button>
+                ))}
+              </div>
+            </div>
+
+            <div className="grid gap-3 sm:grid-cols-2">
+              <Input value={nombre} onChange={(e) => setNombre(e.target.value)} placeholder="Nombre y apellido" aria-label="Nombre y apellido" className="h-12 bg-background/60 sm:col-span-2" />
+              <Input value={telefono} onChange={(e) => setTelefono(e.target.value)} placeholder="Teléfono / WhatsApp" aria-label="Teléfono" inputMode="tel" className="h-12 bg-background/60" />
+              <Input value={email} onChange={(e) => setEmail(e.target.value)} placeholder="Correo electrónico" aria-label="Correo electrónico" type="email" className="h-12 bg-background/60" />
+            </div>
+
+            {error && <p className="text-sm text-destructive">{error}</p>}
+
+            <Button type="submit" className="h-13 w-full bg-gradient-red py-4 font-bold uppercase tracking-widest text-primary-foreground shadow-red hover:brightness-110">
+              Confirmar reserva
+            </Button>
+          </form>
+        )}
+      </DialogContent>
+    </Dialog>
   );
 }
