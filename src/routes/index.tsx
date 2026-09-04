@@ -384,9 +384,17 @@ function GaleriaCarousel() {
 /* ---------------- PAGE ---------------- */
 
 function Home() {
+  const [planSel, setPlanSel] = useState<Plan | null>(null);
+  const [reservaOpen, setReservaOpen] = useState(false);
+  const onInscribirme = (p: Plan) => setPlanSel(p);
+  const onReservar = () => setReservaOpen(true);
+
   return (
     <div className="min-h-screen bg-background">
       <SiteNav />
+      <InscriptionFlow plan={planSel} onClose={() => setPlanSel(null)} />
+      <ReservaClaseGratis open={reservaOpen} onClose={() => setReservaOpen(false)} />
+
 
       <Hero />
 
