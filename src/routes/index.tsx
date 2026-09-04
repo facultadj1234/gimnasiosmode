@@ -736,3 +736,105 @@ function Home() {
     </div>
   );
 }
+
+/* ---------------- RESERVA DE CLASE GRATIS (sin pago) ---------------- */
+
+const DIAS = ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado"];
+const HORARIOS = ["08:00", "10:00", "12:00", "16:00", "18:00", "20:00"];
+
+function ReservaClaseGratis({ open, onClose }: { open: boolean; onClose: () => void }) {
+  const [actividad, setActividad] = useState(ACTIVIDADES[0].name);
+  const [dia, setDia] = useState(DIAS[0]);
+  const [hora, setHora] = useState(HORARIOS[0]);
+  const [nombre, setNombre] = useState("");
+  const [telefono, setTelefono] = useState("");
+  const [email, setEmail] = useState("");
+  const [error, setError] = useState("");
+  const [done, setDone] = useState(false);
+
+  function close() {
+    onClose();
+    window.setTimeout(() => { setDone(false); setError(""); }, 200);
+  }
+
+  function submit(e: React.FormEvent) {
+    e.preventDefault();
+    if (!nombre.trim()) return setError("Ingresá tu nombre.");
+    if (!/^[\d\s+()-]{8,20}$/.test(telefono.trim())) return setError("Ingresá un teléfono válido.");
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.trim())) return setError("Ingresá un correo válido.");
+    setError("");
+    setDone(true);
+  }
+
+  const chip = (active: boolean) =>
+    `rounded-full border px-3.5 py-2 text-xs font-semibold uppercase tracking-widest transition ${
+      active ? "border-primary bg-primary/15 text-primary" : "border-border text-muted-foreground hover:border-primary/50"
+    }`;
+
+  return (
+    <Dialog open={open} onOpenChange={(o) => !o && close()}>
+      <DialogContent className="max-h-[92vh] w-[calc(100vw-1.5rem)] max-w-xl overflow-y-auto p-5 sm:w-full sm:p-8">
+        {done ? (
+          <div className="space-y-5 py-6 text-center">
+            <div className="mx-auto grid h-16 w-16 place-items-center rounded-full bg-emerald-500/15 text-emerald-400">
+              <Check className="h-8 w-8" />
+            </div>
+            <div>
+              <h2 className="font-display text-3xl leading-none">¡Reserva confirmada!</h2>
+              <p className="mt-2 text-sm text-muted-foreground">
+                Te esperamos el {dia} a las {hora} para tu clase de {actividad.toLowerCase()}. Sin costo.
+              </p>
+            </div>
+            <Button onClick={close} className="h-12 w-full bg-gradient-red font-bold uppercase tracking-widest text-primary-foreground">Listo</Button>
+          </div>
+        ) : (
+          <form onSubmit={submit} className="space-y-6">
+            <div>
+              <h2 className="font-display text-3xl leading-none">Reservá tu clase gratis</h2>
+              <p className="mt-2 text-sm text-muted-foreground">Elegí actividad, día y horario. No se solicita ningún pago.</p>
+            </div>
+
+            <div className="space-y-2">
+              <div className="text-[10px] uppercase tracking-widest text-muted-foreground">Actividad</div>
+              <div className="flex flex-wrap gap-2">
+                {ACTIVIDADES.map((a) => (
+                  <button type="button" key={a.name} onClick={() => setActividad(a.name)} className={chip(actividad === a.name)}>{a.name}</button>
+                ))}
+              </div>
+            </div>
+
+            <div className="space-y-2">
+              <div className="text-[10px] uppercase tracking-widest text-muted-foreground">Día</div>
+              <div className="flex flex-wrap gap-2">
+                {DIAS.map((d) => (
+                  <button type="button" key={d} onClick={() => setDia(d)} className={chip(dia === d)}>{d}</button>
+                ))}
+              </div>
+            </div>
+
+            <div className="space-y-2">
+              <div className="text-[10px] uppercase tracking-widest text-muted-foreground">Horario</div>
+              <div className="flex flex-wrap gap-2">
+                {HORARIOS.map((h) => (
+                  <button type="button" key={h} onClick={() => setHora(h)} className={chip(hora === h)}>{h}</button>
+                ))}
+              </div>
+            </div>
+
+            <div className="grid gap-3 sm:grid-cols-2">
+              <Input value={nombre} onChange={(e) => setNombre(e.target.value)} placeholder="Nombre y apellido" aria-label="Nombre y apellido" className="h-12 bg-background/60 sm:col-span-2" />
+              <Input value={telefono} onChange={(e) => setTelefono(e.target.value)} placeholder="Teléfono / WhatsApp" aria-label="Teléfono" inputMode="tel" className="h-12 bg-background/60" />
+              <Input value={email} onChange={(e) => setEmail(e.target.value)} placeholder="Correo electrónico" aria-label="Correo electrónico" type="email" className="h-12 bg-background/60" />
+            </div>
+
+            {error && <p className="text-sm text-destructive">{error}</p>}
+
+            <Button type="submit" className="h-13 w-full bg-gradient-red py-4 font-bold uppercase tracking-widest text-primary-foreground shadow-red hover:brightness-110">
+              Confirmar reserva
+            </Button>
+          </form>
+        )}
+      </DialogContent>
+    </Dialog>
+  );
+}
