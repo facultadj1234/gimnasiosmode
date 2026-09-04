@@ -506,12 +506,16 @@ function Home() {
                       <Crown className="mr-1 inline h-3 w-3" /> Recomendado
                     </div>
                   )}
-                  <div className="mb-6">
+                  <div className="mb-5">
                     <div className="text-xs uppercase tracking-widest text-muted-foreground">{p.name}</div>
                     <div className="mt-3 flex items-baseline gap-1">
-                      <span className="font-display text-4xl sm:text-5xl">{p.price}</span>
+                      <span className="font-display text-4xl sm:text-5xl">{money(p.price)}</span>
                       <span className="text-sm text-muted-foreground">/mes</span>
                     </div>
+                  </div>
+                  <div className="mb-6 rounded-lg border border-border bg-background/50 px-3 py-2.5">
+                    <div className="text-[10px] uppercase tracking-widest text-muted-foreground">Inscripción</div>
+                    <div className="text-sm font-semibold">{money(p.inscripcion)} <span className="font-normal text-muted-foreground">— pago único</span></div>
                   </div>
                   <ul className="mb-8 flex-1 space-y-3">
                     {p.features.map((f) => (
@@ -520,8 +524,11 @@ function Home() {
                       </li>
                     ))}
                   </ul>
-                  <Button className={`h-12 w-full font-bold uppercase tracking-widest ${p.featured ? "bg-gradient-red text-primary-foreground shadow-red hover:brightness-110" : "bg-foreground text-background hover:bg-foreground/90"}`}>
-                    Quiero inscribirme
+                  <Button
+                    onClick={() => onInscribirme(p)}
+                    className={`h-12 w-full font-bold uppercase tracking-widest ${p.featured ? "bg-gradient-red text-primary-foreground shadow-red hover:brightness-110" : "bg-foreground text-background hover:bg-foreground/90"}`}
+                  >
+                    Inscribirme
                   </Button>
                 </Card>
               </Reveal>
@@ -530,7 +537,7 @@ function Home() {
         </div>
       </section>
 
-      {/* CLASE DE PRUEBA */}
+      {/* CLASE DE PRUEBA GRATIS */}
       <section id="prueba" className="relative overflow-hidden border-y border-border py-24 sm:py-32">
         <div className="absolute inset-0 -z-10 bg-gradient-to-br from-primary/20 via-background to-background" />
         <div className="absolute inset-0 -z-10 noise-overlay opacity-30" />
@@ -544,26 +551,26 @@ function Home() {
                     <Sparkles className="h-3.5 w-3.5" /> Primera vez
                   </div>
                   <h2 className="font-display text-4xl leading-none sm:text-6xl">
-                    Probá una <span className="text-primary">clase</span>
+                    Probá una clase <span className="text-primary">gratis</span>
                   </h2>
                   <p className="mt-5 max-w-xl text-base text-muted-foreground sm:text-lg">
-                    Reservá tu clase de prueba por <span className="font-bold text-foreground">$12.000</span>. Si decidís continuar,
-                    ese valor se descuenta de tu primera membresía.
+                    Elegí la actividad, el día y el horario que te queden cómodos. Sin costo y sin compromiso.
                   </p>
                 </div>
                 <div className="flex flex-col items-start gap-4 lg:items-end">
-                  <div className="rounded-2xl border border-border bg-background/60 p-5 text-center">
-                    <div className="text-xs uppercase tracking-widest text-muted-foreground">Costo de prueba</div>
-                    <div className="font-display text-4xl text-primary sm:text-5xl">$12.000</div>
-                  </div>
-                  <Button size="lg" className="h-14 w-full bg-gradient-red px-8 text-sm font-bold uppercase tracking-widest text-primary-foreground shadow-red hover:brightness-110 sm:w-auto">
-                    <Calendar className="mr-2 h-5 w-5" /> Reservar clase de prueba
+                  <Button
+                    size="lg"
+                    onClick={onReservar}
+                    className="h-14 w-full bg-gradient-red px-8 text-sm font-bold uppercase tracking-widest text-primary-foreground shadow-red hover:brightness-110 sm:w-auto"
+                  >
+                    <Calendar className="mr-2 h-5 w-5" /> Reservar clase gratis
                   </Button>
                 </div>
               </div>
             </Card>
           </Reveal>
         </div>
+
       </section>
 
       {/* GALERÍA */}
