@@ -8,6 +8,9 @@ import { Textarea } from "@/components/ui/textarea";
 import { SiteNav } from "@/components/site-nav";
 import { SiteFooter } from "@/components/site-footer";
 import { Reveal, useScrollProgress } from "@/components/scroll-fx";
+import { InscriptionFlow } from "@/components/inscription-flow";
+import { PLANES, money, type Plan } from "@/lib/gym-config";
+
 import {
   ArrowRight, Activity, Calendar, Check, Clock, Crown, Dumbbell, Flame, HeartPulse,
   ChevronLeft, ChevronRight, MapPin, MessageCircle, Navigation, Send, Shield,
