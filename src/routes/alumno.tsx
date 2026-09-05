@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { getUltimaInscripcion, onDemoUpdate, type DemoInscripcion } from "@/lib/demo-store";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -11,16 +12,15 @@ import {
   CalendarDays, Check, CreditCard, Crown, Download, Mail,
   Phone, User, IdCard, Lock, LogOut, ShieldCheck,
 } from "lucide-react";
-import pbLogo from "@/assets/pb-logo.png.asset.json";
 
 export const Route = createFileRoute("/alumno")({
   head: () => ({
     meta: [
-      { title: "Mi Cuenta · PANDOLFINO BOX" },
-      { name: "description", content: "Portal privado de alumnos de Pandolfino Box: membresía, pagos y datos personales." },
+      { title: "Mi Cuenta · GIMNASIOS" },
+      { name: "description", content: "Portal privado de alumnos: membresía, pagos y datos personales." },
       { name: "robots", content: "noindex, nofollow" },
-      { property: "og:title", content: "Mi Cuenta · PANDOLFINO BOX" },
-      { property: "og:description", content: "Portal privado de alumnos de Pandolfino Box." },
+      { property: "og:title", content: "Mi Cuenta · GIMNASIOS" },
+      { property: "og:description", content: "Portal privado de alumnos del gimnasio." },
     ],
   }),
   component: AlumnoPage,
@@ -34,10 +34,10 @@ const PAGOS = [
 ];
 
 const DATOS = [
-  { icon: User, label: "Nombre y Apellido", value: "JOAQUIN OVIEDO" },
-  { icon: IdCard, label: "DNI", value: "47725121" },
-  { icon: Mail, label: "Correo", value: "oviedojoaquin962@gmail.com" },
-  { icon: Phone, label: "Teléfono", value: "2615722072" },
+  { icon: User, label: "Nombre y Apellido", value: "ALEX MARTINEZ" },
+  { icon: IdCard, label: "DNI", value: "35123456" },
+  { icon: Mail, label: "Correo", value: "alex.martinez@email.com" },
+  { icon: Phone, label: "Teléfono", value: "+54 9 000 000-0000" },
 ];
 
 function AlumnoPage() {
@@ -62,7 +62,7 @@ function LoginScreen({ onLogin }: { onLogin: () => void }) {
       />
       <Card className="w-full border-border/70 bg-card/80 p-8 shadow-card backdrop-blur">
         <div className="flex flex-col items-center text-center">
-          <img src={pbLogo.url} alt="Pandolfino Box" className="h-16 w-16 object-contain" />
+          <div className="grid h-16 w-16 place-items-center rounded-xl bg-gradient-red font-display text-2xl text-primary-foreground">G</div>
           <div className="mt-4 text-[10px] uppercase tracking-[0.35em] text-primary">Portal de Alumnos</div>
           <h1 className="mt-1 font-display text-4xl">Iniciar Sesión</h1>
           <p className="mt-2 text-sm text-muted-foreground">Ingresá con tu correo y contraseña.</p>
@@ -126,7 +126,7 @@ function Perfil({ onLogout }: { onLogout: () => void }) {
     <main className="mx-auto max-w-6xl px-4 pb-20 pt-28 sm:px-6">
       <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
         <div>
-          <div className="text-xs uppercase tracking-[0.3em] text-primary">Hola, Joaquin</div>
+          <div className="text-xs uppercase tracking-[0.3em] text-primary">Hola, Alex</div>
           <h1 className="mt-1 font-display text-5xl">Perfil de Alumno</h1>
         </div>
         <div className="flex items-center gap-3">
@@ -147,8 +147,8 @@ function Perfil({ onLogout }: { onLogout: () => void }) {
               <div className="flex items-center gap-2 text-xs uppercase tracking-widest text-primary">
                 <Crown className="h-3.5 w-3.5" /> Plan Full Pass
               </div>
-              <div className="mt-2 font-display text-4xl">JOAQUIN OVIEDO</div>
-              <div className="mt-1 text-sm text-muted-foreground">Socio desde Marzo 2024 · DNI 47.725.121</div>
+              <div className="mt-2 font-display text-4xl">ALEX MARTINEZ</div>
+              <div className="mt-1 text-sm text-muted-foreground">Socio desde Marzo 2024 · DNI 35.123.456</div>
             </div>
             <div className="hidden h-16 w-16 place-items-center rounded-xl bg-background/50 grid">
               <User className="h-7 w-7 text-primary" />
