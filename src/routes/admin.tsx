@@ -191,6 +191,40 @@ function daysUntil(iso: string): number {
 function AdminPage() {
   const [tab, setTab] = useState<NavId>("dashboard");
   const [alumnos, setAlumnos] = useState<Alumno[]>(INITIAL_ALUMNOS);
+
+  // Inscripciones generadas por el flujo online (demo, en el navegador)
+  useEffect(() => {
+    const sync = () => {
+      const demo = getInscripciones().map<Alumno>((i) => ({
+        id: i.id,
+        nombre: i.nombre,
+        apellido: i.apellido,
+        dni: i.dni,
+        email: i.email,
+        telefono: i.telefono,
+        actividad: (i.actividad as Actividad) ?? "Gimnasio",
+        estado: i.estadoPago === "Aprobado" ? "Activo" : "Pendiente",
+        inicio: i.fechaInscripcion,
+        vencimiento: i.fechaVencimiento,
+        monto: i.precio,
+        cuotaPagada: i.estadoPago === "Aprobado",
+        pagos: i.estadoPago === "Aprobado"
+          ? [{ id: `${i.id}-p1`, fecha: i.fechaInscripcion, metodo: "Mercado Pago", monto: i.total, concepto: "Inscripción + primera cuota" }]
+          : [],
+        historial: [
+          { id: `${i.id}-h1`, fecha: i.fechaInscripcion, tipo: "Alta", detalle: `Inscripción online — ${i.planName}` },
+        ],
+      }));
+      setAlumnos((prev) => {
+        const manuales = prev.filter((a) => !a.id.startsWith("SOC-"));
+        return [...demo, ...manuales];
+      });
+    };
+    sync();
+    return onDemoUpdate(sync);
+  }, []);
+
+
   const [fichaId, setFichaId] = useState<string | null>(null);
 
   const openFicha = (id: string) => setFichaId(id);
