@@ -22,16 +22,15 @@ import {
   Search, Send, Settings, UserCog, UserPlus, Users, Wallet, Check, Copy,
   LogOut,
 } from "lucide-react";
-import pbLogo from "@/assets/pb-logo.png.asset.json";
 
 export const Route = createFileRoute("/admin")({
   head: () => ({
     meta: [
-      { title: "Panel Admin · PANDOLFINO BOX" },
-      { name: "description", content: "Sistema integral de gestión de Pandolfino Box: alumnos, cuotas, pagos, vencimientos y membresías." },
+      { title: "Panel Admin · GIMNASIOS" },
+      { name: "description", content: "Sistema integral de gestión: alumnos, cuotas, pagos, vencimientos y membresías." },
       { name: "robots", content: "noindex, nofollow" },
-      { property: "og:title", content: "Panel Admin · PANDOLFINO BOX" },
-      { property: "og:description", content: "Sistema integral de gestión de Pandolfino Box." },
+      { property: "og:title", content: "Panel Admin · GIMNASIOS" },
+      { property: "og:description", content: "Sistema integral de gestión del gimnasio." },
     ],
   }),
   component: AdminPage,
@@ -70,7 +69,7 @@ const PRECIOS: Record<Actividad | "Clase de Prueba", number> = {
   Boxeo: 36000, Gimnasio: 45000, Funcional: 45000, "Full Pass": 53000, "Clase de Prueba": 0,
 };
 
-const TEMP_PASSWORD = "Pandolfino2026";
+const TEMP_PASSWORD = "Gimnasios2026";
 
 const ACTIVIDAD_COLORS: Record<Actividad, string> = {
   Boxeo: "#ef4444",
@@ -239,10 +238,10 @@ function Sidebar({ tab, setTab }: { tab: NavId; setTab: (t: NavId) => void }) {
   return (
     <aside className="sticky top-0 z-20 flex h-16 w-full items-center gap-2 overflow-x-auto border-b border-border bg-card/95 px-3 backdrop-blur lg:h-screen lg:w-[260px] lg:flex-col lg:items-stretch lg:gap-1 lg:overflow-y-auto lg:border-b-0 lg:border-r lg:px-4 lg:py-6">
       <div className="hidden items-center gap-3 border-b border-border pb-5 lg:flex">
-        <img src={pbLogo.url} alt="Pandolfino Box" className="h-10 w-10 object-contain" />
+        <div className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-gradient-red font-display text-lg text-primary-foreground">G</div>
         <div className="min-w-0">
           <div className="text-[10px] uppercase tracking-[0.3em] text-primary">Admin</div>
-          <div className="truncate font-display text-lg leading-tight">Pandolfino Box</div>
+          <div className="truncate font-display text-lg leading-tight">GIMNASIOS</div>
         </div>
       </div>
 
@@ -291,7 +290,7 @@ function Topbar({ tab }: { tab: NavId }) {
           <div className="grid h-7 w-7 place-items-center rounded-full bg-primary/15 text-[10px] font-bold text-primary">PB</div>
           <div className="text-xs leading-tight">
             <div className="font-semibold">Administrador</div>
-            <div className="text-muted-foreground">Pandolfino Box</div>
+            <div className="text-muted-foreground">GIMNASIOS</div>
           </div>
         </div>
       </div>
@@ -720,7 +719,7 @@ function FichaAlumnoDialog({
                 <KeyRound className="mr-1.5 h-3.5 w-3.5" /> Restablecer contraseña
               </Button>
               <a
-                href={waLink(alumno.telefono, `Hola ${alumno.nombre}. Te escribimos desde Pandolfino Box.`)}
+                href={waLink(alumno.telefono, `Hola ${alumno.nombre}. Te escribimos desde GIMNASIOS.`)}
                 target="_blank" rel="noreferrer"
                 className="inline-flex h-8 items-center rounded-md bg-emerald-500/15 px-3 text-xs font-semibold text-emerald-400 transition hover:bg-emerald-500/25"
               >
@@ -1196,7 +1195,7 @@ function VencimientosView({ alumnos }: { alumnos: Alumno[] }) {
             ) : (
               <ul className="divide-y divide-border">
                 {rows.map((a) => {
-                  const msg = `Hola ${a.nombre}. Tu membresía en Pandolfino Box vence el ${fmtDate(a.vencimiento)}. Te esperamos en el box.`;
+                  const msg = `Hola ${a.nombre}. Tu membresía en GIMNASIOS vence el ${fmtDate(a.vencimiento)}. Te esperamos en el gimnasio.`;
                   return (
                     <li key={a.id} className="grid grid-cols-[1fr_auto] items-center gap-4 px-6 py-4">
                       <div className="min-w-0">
@@ -1274,7 +1273,7 @@ function MensajesView({ alumnos }: { alumnos: Alumno[] }) {
   const [selectedId, setSelectedId] = useState<string>(alumnos[0]?.id ?? "");
   const selected = alumnos.find((a) => a.id === selectedId) ?? alumnos[0];
   const defaultMsg = selected
-    ? `Hola ${selected.nombre}. Tu membresía vence el ${fmtDate(selected.vencimiento)}. Te esperamos en Pandolfino Box.`
+    ? `Hola ${selected.nombre}. Tu membresía vence el ${fmtDate(selected.vencimiento)}. Te esperamos en GIMNASIOS.`
     : "";
   const [msg, setMsg] = useState(defaultMsg);
 
@@ -1291,7 +1290,7 @@ function MensajesView({ alumnos }: { alumnos: Alumno[] }) {
               onValueChange={(v) => {
                 setSelectedId(v);
                 const a = alumnos.find((x) => x.id === v);
-                if (a) setMsg(`Hola ${a.nombre}. Tu membresía vence el ${fmtDate(a.vencimiento)}. Te esperamos en Pandolfino Box.`);
+                if (a) setMsg(`Hola ${a.nombre}. Tu membresía vence el ${fmtDate(a.vencimiento)}. Te esperamos en GIMNASIOS.`);
               }}
             >
               <SelectTrigger><SelectValue /></SelectTrigger>
@@ -1324,10 +1323,10 @@ function MensajesView({ alumnos }: { alumnos: Alumno[] }) {
         <p className="text-sm text-muted-foreground">Tocá una para cargarla en el mensaje.</p>
         <ul className="mt-4 space-y-3">
           {[
-            "Hola {nombre}. Tu membresía vence mañana. Te esperamos en Pandolfino Box.",
+            "Hola {nombre}. Tu membresía vence mañana. Te esperamos en GIMNASIOS.",
             "Hola {nombre}. Registramos tu pago. ¡Gracias por seguir entrenando con nosotros!",
             "Hola {nombre}. Esta semana sumamos horarios nuevos de boxeo. Consultanos por WhatsApp.",
-            "Hola {nombre}. Notamos que hace un tiempo no venís al box. ¿Todo bien? Te esperamos.",
+            "Hola {nombre}. Notamos que hace un tiempo no venís al gimnasio. ¿Todo bien? Te esperamos.",
           ].map((t, i) => (
             <li key={i}>
               <button
@@ -1347,12 +1346,12 @@ function MensajesView({ alumnos }: { alumnos: Alumno[] }) {
 // ─────────────────────────── Config ───────────────────────────
 function ConfigView() {
   const [config, setConfig] = useState({
-    nombre: "Pandolfino Box",
-    whatsapp: "+54 9 261 555-0123",
-    correo: "info@pandolfinobox.com",
-    direccion: "San Miguel 543, Las Heras, Mendoza",
-    instagram: "@pandolfinobox",
-    facebook: "PandolfinoBox",
+    nombre: "GIMNASIOS",
+    whatsapp: "+54 9 000 000-0000",
+    correo: "info@gimnasios.com",
+    direccion: "Av. Principal 1000, Ciudad",
+    instagram: "@gimnasios",
+    facebook: "gimnasios",
     precioBoxeo: PRECIOS.Boxeo,
     precioGimnasio: PRECIOS.Gimnasio,
     precioFuncional: PRECIOS.Funcional,
@@ -1380,7 +1379,7 @@ function ConfigView() {
           </div>
           <Field label="Logo">
             <div className="flex items-center gap-4 rounded-lg border border-dashed border-border bg-background/40 p-4">
-              <img src={pbLogo.url} alt="Logo" className="h-12 w-12 object-contain" />
+              <div className="grid h-12 w-12 place-items-center rounded-lg bg-gradient-red font-display text-xl text-primary-foreground">G</div>
               <Button type="button" variant="outline" size="sm">Cambiar logo</Button>
             </div>
           </Field>
